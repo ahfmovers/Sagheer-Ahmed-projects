@@ -1,0 +1,8 @@
+{
+  "description": "A separate paper-trading signal dashboard for currency pairs with UP, DOWN and WAIT signals.",
+  "entry": "client/dist/index.html",
+  "name": "Quotex Signal Dashboard",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "cortex-signal-dashboard"
+}

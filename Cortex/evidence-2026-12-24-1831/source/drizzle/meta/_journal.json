@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798092143542,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798092143542,
+      "tag": "0002_cortex_signals_paper_favorites",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798097399357,
+      "tag": "0003_default_horizon_5m",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798097608783,
+      "tag": "0004_signal_history_instrumentation",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798102194382,
+      "tag": "0005_signal_history_strategy_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798109140240,
+      "tag": "0006_shadow_strong_signals",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798116272983,
+      "tag": "0007_shadow_v4_signals",
+      "breakpoints": true
+    }
+  ]
+}
