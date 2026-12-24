@@ -1,0 +1,13 @@
+Cortex export verification 2026-12-24 11:56 Dubai (artifact cortex-signal-dashboard, paper/demo, NOT APPROVED)
+Admin getadmin limit=1: stats.total=290 wins=74 losses=135 draws=26 pending=55 unresolved=0 winRate=35.4
+PASS admin_total_290
+exportsignalhistory format=json: rowCount=290 historyCount=290 filename=cortex-signal-history-full-2026-12-24.json exported_at=2026-12-24T07:56:17.756Z
+PASS json_rowcount_matches_admin_total (290=290)
+exportsignalhistory format=csv: rowCount=290 historyCount=290 filename=cortex-signal-history-full-2026-12-24.csv
+PASS csv_rowcount_matches_admin_total (290=290)
+PASS csv_json_same_rowcount (290=290)
+Columns (26, identical CSV header and JSON columns): id,pair,horizon_min,signal,score,confidence,entry_price,exit_price,settlement_price,signal_ts,signal_time_iso,eval_ts,eval_time_iso,feed_ts,source_ts,source_time_iso,feed_age_sec,candle_ts,candle_time_iso,settle_ts,settlement_ts,settlement_time_iso,exit_feed_ts,exit_feed_time_iso,status,note
+PASS required_fields_present id,eval_ts,feed_ts,exit_feed_ts,note
+Snapshot: Cortex-Space-Source-Snapshot-2026-12-24-1140-Dubai.zip SHA-256 12b035b7c071042c93f9838afb05ebaa27d7f71f0dd51278e01aed739636965b; prior verification 21/21 manifest hashes OK (comment 8025369829); ZIP shown to owner in Trading / Quotex Chat.
+FAIL none in this export check. UI button wiring not independently inspected this run; server action verified directly.
+No strategy change, no performance claim, no deployment/merge/spending/auto-execution/real-money trading.
