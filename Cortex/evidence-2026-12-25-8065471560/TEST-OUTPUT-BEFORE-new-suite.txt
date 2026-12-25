@@ -1,0 +1,120 @@
+bun test v1.4.4 (38afee6c8)
+
+tests/settlement-reliability.test.ts:
+21 | 
+22 | describe("holiday-thin recording gate (8065471560)", () => {
+23 |   test("Christmas fresh feed is holiday-thin and NOT tradable (WAIT)", () => {
+24 |     const m = classifyMarket({ pair: "EURUSD", feedTs: XMAS - 20_000, error: null, candleComplete: true, now: XMAS, horizon: 5 });
+25 |     expect(m.status).toBe("OPEN_HOLIDAY_THIN_FRESH");
+26 |     expect(m.tradable).toBe(false);
+                            ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: true
+
+      at <anonymous> (/home/hatch/workspace/goals/zero-upfront-trading-competitions/hidden_files/cortex-evidence-2026-12-25-8065471560/work/tests/settlement-reliability.test.ts:26:24)
+(fail) holiday-thin recording gate (8065471560) > Christmas fresh feed is holiday-thin and NOT tradable (WAIT) [15.36ms]
+32 |       { pair: "USDJPY", signal: "DOWN", feedTs: XMAS - 5_000, error: null, candleComplete: true },
+33 |       { pair: "AUDUSD", signal: "WAIT", feedTs: XMAS - 600_000, error: null, candleComplete: true },
+34 |     ], XMAS, 5);
+35 |     expect(c.marketOpenFresh).toBe(0);
+36 |     expect(c.holidayThinFresh).toBe(3);
+37 |     expect(c.down).toBe(0);
+                        ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 3
+
+      at <anonymous> (/home/hatch/workspace/goals/zero-upfront-trading-competitions/hidden_files/cortex-evidence-2026-12-25-8065471560/work/tests/settlement-reliability.test.ts:37:20)
+(fail) holiday-thin recording gate (8065471560) > coverage: market-open-fresh 0 + holiday-thin-fresh pairs emit 0 UP/DOWN [1.26ms]
+(pass) holiday-thin recording gate (8065471560) > ordinary open fresh market stays tradable (V3 gate unchanged) [0.26ms]
+(pass) holiday-thin recording gate (8065471560) > weekend fresh-looking tick stays WAIT [0.13ms]
+(pass) settlement exit-quote selection: missed scans + stale quotes > window is [eval-30s, eval+90s] at 5m, inclusive [0.08ms]
+58 |     expect(exitInWindow(EVAL - 31_000, EVAL, 5)).toBe(false);
+59 |     expect(exitInWindow(EVAL + 91_000, EVAL, 5)).toBe(false);
+60 |     expect(exitInWindow(null, EVAL, 5)).toBe(false);
+61 |   });
+62 |   test("stale quote jumping over the window + 1m bar close in window settles", () => {
+63 |     const q = pickExitQuote([
+                   ^
+TypeError: pickExitQuote is not a function. (In 'pickExitQuote([
+      { price: 1.08, feedTs: EVAL + 1e5, source: "regular" },
+      { price: 1.081, feedTs: EVAL + 27000, source: "bar1m" }
+    ], EVAL, 5, EVAL + 120000)', 'pickExitQuote' is undefined)
+      at <anonymous> (/home/hatch/workspace/goals/zero-upfront-trading-competitions/hidden_files/cortex-evidence-2026-12-25-8065471560/work/tests/settlement-reliability.test.ts:63:15)
+(fail) settlement exit-quote selection: missed scans + stale quotes > stale quote jumping over the window + 1m bar close in window settles [0.13ms]
+66 |     ], EVAL, 5, EVAL + 120_000);
+67 |     expect(q?.price).toBe(1.0810);
+68 |     expect(q?.source).toBe("bar1m");
+69 |   });
+70 |   test("missed scans: retrospective bar close settles after window end", () => {
+71 |     const q = pickExitQuote([
+                   ^
+TypeError: pickExitQuote is not a function. (In 'pickExitQuote([
+      { price: 1.079, feedTs: EVAL + 27000, source: "bar1m" }
+    ], EVAL, 5, EVAL + 600000)', 'pickExitQuote' is undefined)
+      at <anonymous> (/home/hatch/workspace/goals/zero-upfront-trading-competitions/hidden_files/cortex-evidence-2026-12-25-8065471560/work/tests/settlement-reliability.test.ts:71:15)
+(fail) settlement exit-quote selection: missed scans + stale quotes > missed scans: retrospective bar close settles after window end [0.07ms]
+73 |     ], EVAL, 5, EVAL + 600_000);
+74 |     expect(q?.price).toBe(1.0790);
+75 |     expect(settleDecision("PENDING", q?.feedTs ?? null, EVAL, 5, EVAL + 600_000)).toBe("SETTLE");
+76 |   });
+77 |   test("no in-window candidate after deadline stays UNRESOLVED, never relabeled", () => {
+78 |     const q = pickExitQuote([
+                   ^
+TypeError: pickExitQuote is not a function. (In 'pickExitQuote([
+      { price: 1.08, feedTs: EVAL - 40000, source: "regular" },
+      { price: 1.09, feedTs: EVAL + 1e5, source: "regular" }
+    ], EVAL, 5, EVAL + 600000)', 'pickExitQuote' is undefined)
+      at <anonymous> (/home/hatch/workspace/goals/zero-upfront-trading-competitions/hidden_files/cortex-evidence-2026-12-25-8065471560/work/tests/settlement-reliability.test.ts:78:15)
+(fail) settlement exit-quote selection: missed scans + stale quotes > no in-window candidate after deadline stays UNRESOLVED, never relabeled [0.10ms]
+(pass) settlement exit-quote selection: missed scans + stale quotes > stale pre-window quote only: WAIT before deadline, UNRESOLVED after [0.07ms]
+85 |   test("stale pre-window quote only: WAIT before deadline, UNRESOLVED after", () => {
+86 |     expect(settleDecision("PENDING", EVAL - 40_000, EVAL, 5, EVAL + 60_000)).toBe("WAIT");
+87 |     expect(settleDecision("PENDING", EVAL - 40_000, EVAL, 5, EVAL + 91_000)).toBe("UNRESOLVED");
+88 |   });
+89 |   test("closest-to-eval candidate wins; regular quote preferred on tie", () => {
+90 |     const q = pickExitQuote([
+                   ^
+TypeError: pickExitQuote is not a function. (In 'pickExitQuote([
+      { price: 1.081, feedTs: EVAL + 27000, source: "bar1m" },
+      { price: 1.0805, feedTs: EVAL + 5000, source: "regular" },
+      { price: 1.0795, feedTs: EVAL - 20000, source: "bar1m" }
+    ], EVAL, 5, EVAL + 120000)', 'pickExitQuote' is undefined)
+      at <anonymous> (/home/hatch/workspace/goals/zero-upfront-trading-competitions/hidden_files/cortex-evidence-2026-12-25-8065471560/work/tests/settlement-reliability.test.ts:90:15)
+(fail) settlement exit-quote selection: missed scans + stale quotes > closest-to-eval candidate wins; regular quote preferred on tie [0.10ms]
+ 98 |       { price: 1.0807, feedTs: EVAL + 27_000, source: "regular" },
+ 99 |     ], EVAL, 5, EVAL + 120_000);
+100 |     expect(tie?.source).toBe("regular");
+101 |   });
+102 |   test("future / incomplete bar (bar end after now) is never used", () => {
+103 |     const q = pickExitQuote([
+                    ^
+TypeError: pickExitQuote is not a function. (In 'pickExitQuote([
+      { price: 1.081, feedTs: EVAL + 87000, source: "bar1m" }
+    ], EVAL, 5, EVAL + 30000)', 'pickExitQuote' is undefined)
+      at <anonymous> (/home/hatch/workspace/goals/zero-upfront-trading-competitions/hidden_files/cortex-evidence-2026-12-25-8065471560/work/tests/settlement-reliability.test.ts:103:15)
+(fail) settlement exit-quote selection: missed scans + stale quotes > future / incomplete bar (bar end after now) is never used [0.08ms]
+104 |       { price: 1.0810, feedTs: EVAL + 87_000, source: "bar1m" },
+105 |     ], EVAL, 5, EVAL + 30_000);
+106 |     expect(q).toBeNull();
+107 |   });
+108 |   test("null feedTs and non-finite prices are excluded", () => {
+109 |     const q = pickExitQuote([
+                    ^
+TypeError: pickExitQuote is not a function. (In 'pickExitQuote([
+      { price: 1.08, feedTs: null, source: "regular" },
+      { price: Number.NaN, feedTs: EVAL + 5000, source: "bar1m" }
+    ], EVAL, 5, EVAL + 120000)', 'pickExitQuote' is undefined)
+      at <anonymous> (/home/hatch/workspace/goals/zero-upfront-trading-competitions/hidden_files/cortex-evidence-2026-12-25-8065471560/work/tests/settlement-reliability.test.ts:109:15)
+(fail) settlement exit-quote selection: missed scans + stale quotes > null feedTs and non-finite prices are excluded [0.05ms]
+(pass) settlement exit-quote selection: missed scans + stale quotes > historical UNRESOLVED rows are never touched again (SKIP) [0.02ms]
+(pass) settlement exit-quote selection: missed scans + stale quotes > horizon windows: 1m=45s, 15m capped 180s [0.02ms]
+
+ 6 pass
+ 8 fail
+ 22 expect() calls
+Ran 14 tests across 1 file. [341.00ms]
+EXIT=1
