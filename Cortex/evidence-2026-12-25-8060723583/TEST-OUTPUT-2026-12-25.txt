@@ -1,0 +1,159 @@
+bun test v1.4.4 (38afee6c8)
+
+tests/export-row-count.test.ts:
+history_count=290 csv_data_rows=290 csv_header_columns=27
+(pass) full signal-history export row count > CSV export row count equals history count (not capped at 100) [7.40ms]
+history_count=290 json_row_count=290 json_rows=290
+(pass) full signal-history export row count > JSON export row count equals history count (not capped at 100) [5.27ms]
+history_count=0 csv_data_rows=0 json_row_count=0
+(pass) full signal-history export row count > empty history exports zero rows with header/columns intact [0.19ms]
+
+tests/shadow-strong.test.ts:
+strong metrics {
+  rsi14: 62.36,
+  sma20DistanceBps: 4.1,
+  momentum5Bps: 4,
+  movesWithTrend: 4,
+  avgMoveBps: 1.65,
+  emaSeparationBps: 2.4,
+  feedAgeSec: 5,
+} failed []
+(pass) SHADOW strong-signal gates (separate from frozen v3) > strong Major trend-up event qualifies, direction stays the v3 fade [1.12ms]
+(pass) SHADOW strong-signal gates (separate from frozen v3) > exotic pairs are excluded even when strong [0.10ms]
+(pass) SHADOW strong-signal gates (separate from frozen v3) > feed older than 15s is excluded [0.34ms]
+(pass) SHADOW strong-signal gates (separate from frozen v3) > only the 5m horizon is tracked [0.05ms]
+flat failed [ "RSI 51.9 outside strong zone 55-68", "SMA20 extension 0.25bp outside 2-40bp",
+  "5-bar momentum 0.50bp < 1.5bp", "EMA separation 0.01bp < 0.8bp"
+] {
+  rsi14: 51.85,
+  sma20DistanceBps: 0.25,
+  momentum5Bps: 0.5,
+  movesWithTrend: 3,
+  avgMoveBps: 0.5,
+  emaSeparationBps: 0.01,
+  feedAgeSec: 5,
+}
+(pass) SHADOW strong-signal gates (separate from frozen v3) > weak/flat market fails stronger confluence [0.24ms]
+(pass) SHADOW strong-signal gates (separate from frozen v3) > no v3 signal or weaker score never qualifies [0.05ms]
+(pass) SHADOW strong-signal gates (separate from frozen v3) > Minor pairs are allowed [0.07ms]
+
+tests/shadow-v4.test.ts:
+v4 metrics {
+  rsi14: 62.36,
+  sma20DistanceBps: 4.1,
+  momentum5Bps: 4,
+  movesWithTrend: 4,
+  nonFlatMoves: 5,
+  avgMoveBps: 1.65,
+  emaSeparationBps: 2.4,
+  feedAgeSec: 5,
+} failed []
+(pass) SHADOW v4 quality gates (separate from frozen v3 and shadow-strong) > live Major trend-up event qualifies, direction stays the v3 fade [0.64ms]
+(pass) SHADOW v4 quality gates (separate from frozen v3 and shadow-strong) > Exotic pairs are allowed in v4 (category showed no difference) with fresh feed [0.30ms]
+(pass) SHADOW v4 quality gates (separate from frozen v3 and shadow-strong) > feed older than 10s is excluded (no chasing the confounded stale bucket) [0.28ms]
+(pass) SHADOW v4 quality gates (separate from frozen v3 and shadow-strong) > only the 5m horizon is tracked [0.07ms]
+(pass) SHADOW v4 quality gates (separate from frozen v3 and shadow-strong) > exact-flat market is rejected as draw-prone [0.30ms]
+(pass) SHADOW v4 quality gates (separate from frozen v3 and shadow-strong) > near-flat low-volatility market fails the 0.8bp/bar floor [0.17ms]
+(pass) SHADOW v4 quality gates (separate from frozen v3 and shadow-strong) > no v3 signal or weaker score never qualifies [0.13ms]
+(pass) SHADOW v4 quality gates (separate from frozen v3 and shadow-strong) > v4 CSV export serializes rows with header [0.13ms]
+(pass) settlement integrity: idempotent, restart-safe, no retroactive relabel > in-window exit settles; window is [eval-30s, eval+90s] at 5m [0.14ms]
+(pass) settlement integrity: idempotent, restart-safe, no retroactive relabel > late exit never labels win/loss: becomes UNRESOLVED after window [0.04ms]
+(pass) settlement integrity: idempotent, restart-safe, no retroactive relabel > already-settled rows are never touched again (idempotent) [0.07ms]
+(pass) settlement integrity: idempotent, restart-safe, no retroactive relabel > restart/reconnect: same stored row + fresh price gives same decision [0.04ms]
+(pass) segment statistics reproducibility (DATA-ANALYSIS snapshot) > v3 headline: 64W/67L = 48.9% Wilson CI 40.5-57.3 [0.12ms]
+(pass) segment statistics reproducibility (DATA-ANALYSIS snapshot) > shadow-strong headline: 12W/18L = 40.0% Wilson CI 24.6-57.7 [0.02ms]
+(pass) segment statistics reproducibility (DATA-ANALYSIS snapshot) > expectancy at 80% payout is negative for both; breakeven is 55.6% [0.11ms]
+
+tests/shadow-v5.test.ts:
+v5 metrics {
+  rsi14: 62.36,
+  sma20DistanceBps: 4.1,
+  momentum5Bps: 4,
+  movesWithTrend: 4,
+  nonFlatMoves: 5,
+  avgMoveBps: 1.65,
+  emaSeparationBps: 2.4,
+  feedAgeSec: 5,
+} failed []
+(pass) SHADOW v5 calm-selection gates (separate from frozen v3/shadow/v4) > calm Major trend-up event qualifies, direction stays the v3 fade [0.76ms]
+(pass) SHADOW v5 calm-selection gates (separate from frozen v3/shadow/v4) > Minor allowed, Exotic excluded (major/minor preference) [0.25ms]
+(pass) SHADOW v5 calm-selection gates (separate from frozen v3/shadow/v4) > volatile market above the calm band is rejected, not preferred [0.27ms]
+(pass) SHADOW v5 calm-selection gates (separate from frozen v3/shadow/v4) > exact-flat market is rejected as draw-prone (anti-draw gate) [0.29ms]
+(pass) SHADOW v5 calm-selection gates (separate from frozen v3/shadow/v4) > fresh feed required: >10s or unknown excluded [0.16ms]
+(pass) SHADOW v5 calm-selection gates (separate from frozen v3/shadow/v4) > only 5m, only score +-3 v3 events [0.22ms]
+(pass) v5 candidate ordering: calmest first, never most-volatile-first > regression: most volatile pair does NOT win a shared-currency slot [0.36ms]
+(pass) v5 candidate ordering: calmest first, never most-volatile-first > disjoint candidates are selected in ascending avgMove order [0.08ms]
+(pass) v5 candidate ordering: calmest first, never most-volatile-first > currency cooldown exposures block either-direction reuse [0.07ms]
+(pass) v5 candidate ordering: calmest first, never most-volatile-first > ties break toward fresher feed, then pair name (deterministic) [0.66ms]
+(pass) v5 preregistration, session recording, judgement target > preregistration timestamp is fixed and counting opens only at/after it [0.06ms]
+(pass) v5 preregistration, session recording, judgement target > session labels use Dubai boundaries [0.09ms]
+(pass) v5 preregistration, session recording, judgement target > exports carry session + preregistration and reconcile shape [0.29ms]
+(pass) v5 settlement: idempotent, in-window only, no retroactive relabel > in-window exit settles; late exit becomes UNRESOLVED [0.04ms]
+(pass) v5 settlement: idempotent, in-window only, no retroactive relabel > settled v5 rows are never touched again (idempotent across restarts) [0.06ms]
+(pass) v5 settlement: idempotent, in-window only, no retroactive relabel > Wilson CI + payout expectancy used for v5 judgement [0.04ms]
+(pass) manager follow-up: coverage counts, settlement delay, export bundle > coverage buckets are mutually exclusive and reconcile to total [0.36ms]
+(pass) manager follow-up: coverage counts, settlement delay, export bundle > due settlement forces fresh scan; future pending does not [0.06ms]
+(pass) manager follow-up: coverage counts, settlement delay, export bundle > one-file bundle keeps trackers as separate counted sections [0.16ms]
+
+tests/shadow-v6.test.ts:
+v6 metrics {
+  rsi14: 66.43,
+  sma20DistanceBps: 6.8,
+  momentum5Bps: 5,
+  movesWithTrend: 3,
+  nonFlatMoves: 5,
+  avgMoveBps: 1.8,
+  emaSeparationBps: 3.24,
+  turnBps: 1,
+  feedAgeSec: 5,
+} failed []
+(pass) SHADOW v6 turn-confirmation gates (separate from frozen v3/shadow/v4/v5) > turn-confirmed Major trend-up event qualifies, direction stays the v3 fade [0.67ms]
+(pass) SHADOW v6 turn-confirmation gates (separate from frozen v3/shadow/v4/v5) > still-accelerating trend is refused: no turn yet [0.23ms]
+(pass) SHADOW v6 turn-confirmation gates (separate from frozen v3/shadow/v4/v5) > turn already spent (>6bp against trend) is refused [0.22ms]
+(pass) SHADOW v6 turn-confirmation gates (separate from frozen v3/shadow/v4/v5) > all categories allowed (no category cherry-pick), unknown rejected [0.18ms]
+(pass) SHADOW v6 turn-confirmation gates (separate from frozen v3/shadow/v4/v5) > exact-flat market is rejected as draw-prone (anti-draw gate) [0.30ms]
+(pass) SHADOW v6 turn-confirmation gates (separate from frozen v3/shadow/v4/v5) > fresh feed required: >10s or unknown excluded [0.16ms]
+(pass) SHADOW v6 turn-confirmation gates (separate from frozen v3/shadow/v4/v5) > only 5m, only score +-3 v3 events [0.16ms]
+(pass) v6 candidate ordering: freshest feed first, never volatility/momentum ranked > freshest feed wins a shared-currency slot [0.25ms]
+(pass) v6 candidate ordering: freshest feed first, never volatility/momentum ranked > disjoint candidates selected freshest-first, ties by pair name [0.08ms]
+(pass) v6 candidate ordering: freshest feed first, never volatility/momentum ranked > currency cooldown exposures block either-direction reuse [0.05ms]
+(pass) v6 preregistration, session recording, judgement target > preregistration timestamp is fixed and counting opens only at/after it [0.05ms]
+(pass) v6 preregistration, session recording, judgement target > session labels use Dubai boundaries [0.08ms]
+(pass) v6 preregistration, session recording, judgement target > exports carry session + preregistration and reconcile shape [0.31ms]
+(pass) v6 preregistration, session recording, judgement target > one-file bundle keeps v6 as its own counted section [0.11ms]
+(pass) v6 settlement: idempotent, in-window only, no retroactive relabel > in-window exit settles; late exit becomes UNRESOLVED [0.03ms]
+(pass) v6 settlement: idempotent, in-window only, no retroactive relabel > settled v6 rows are never touched again (idempotent across restarts) [0.08ms]
+(pass) v6 settlement: idempotent, in-window only, no retroactive relabel > Wilson CI + payout expectancy used for v6 judgement (shadow-strong 100-settled check) [0.05ms]
+
+tests/feed-fallback.test.ts:
+(pass) dual-host feed fallback (2026-12-25) > both Yahoo hosts are configured [0.04ms]
+(pass) dual-host feed fallback (2026-12-25) > fresher feedTs wins, whichever host it came from [0.14ms]
+(pass) dual-host feed fallback (2026-12-25) > tie on feedTs breaks toward more completed closes [0.03ms]
+(pass) dual-host feed fallback (2026-12-25) > usable row always beats an error row [0.03ms]
+(pass) dual-host feed fallback (2026-12-25) > one host failing falls back to the other host's rows [0.95ms]
+(pass) dual-host feed fallback (2026-12-25) > both hosts failing is DATA UNAVAILABLE naming both, no fabricated price [0.09ms]
+(pass) dual-host feed fallback (2026-12-25) > per-pair no-series on one host still serves the other host [0.05ms]
+(pass) dual-host feed fallback (2026-12-25) > coverage counts winning host per pair and reconciles [0.07ms]
+
+tests/market-audit.test.ts:
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > Christmas stale feed is scheduled holiday thin, WAIT, not feed failure [9.39ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > Christmas fresh feed is holiday-thin but tradable (gate not loosened) [0.25ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > stale on an ordinary open day is feed-failure suspect [0.08ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > weekend is scheduled closure even with a fresh-looking tick [0.14ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > future source timestamp is invalid, never trusted [0.05ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > fresh tick with incomplete candles is WAIT [0.06ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > unknown candle completeness (pre-audit cached scan) forces WAIT [0.08ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > per-instrument holiday: Boxing Day hits GBP but not USD/JPY pair logic via either currency [0.07ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > candle completeness: recent missing candle fails, old weekend gap does not [0.48ms]
+(pass) market status: closure/holiday vs feed failure (2026-12-25) > coverage market buckets reconcile with total [0.29ms]
+(pass) audit: reconciliation, identical windows, leakage/duplicates > reconcile separates v3-only from full history incl. pre-v3 [0.37ms]
+(pass) audit: reconciliation, identical windows, leakage/duplicates > identical window restricts both cohorts to the overlap [0.21ms]
+(pass) audit: reconciliation, identical windows, leakage/duplicates > leakage audit catches future feed, label mismatch, duplicates, missing [0.57ms]
+(pass) audit: reconciliation, identical windows, leakage/duplicates > clean rows pass leakage audit [0.10ms]
+(pass) audit: reconciliation, identical windows, leakage/duplicates > CSV bundle carries tracker column; JSON bundle carries audit + per-cohort counts [0.63ms]
+
+ 84 pass
+ 0 fail
+ 309 expect() calls
+Ran 84 tests across 7 files. [245.00ms]
+EXIT:0

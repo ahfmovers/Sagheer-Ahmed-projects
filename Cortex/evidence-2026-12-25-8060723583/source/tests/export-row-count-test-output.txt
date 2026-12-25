@@ -1,0 +1,23 @@
+$ bun test tests/export-row-count.test.ts
+bun test v1.4.4 (38afee6c8)
+
+tests/export-row-count.test.ts:
+history_count=290 csv_data_rows=290 csv_header_columns=26
+(pass) full signal-history export row count > CSV export row count equals history count (not capped at 100) [3.10ms]
+history_count=290 json_row_count=290 json_rows=290
+(pass) full signal-history export row count > JSON export row count equals history count (not capped at 100) [3.70ms]
+history_count=0 csv_data_rows=0 json_row_count=0
+(pass) full signal-history export row count > empty history exports zero rows with header/columns intact [0.19ms]
+
+ 3 pass
+ 0 fail
+ 52 expect() calls
+Ran 3 tests across 1 file. [298.00ms]
+exit_code=0
+
+$ bun tests/export-live-row-count.ts .space-build/data-workspaces/06fa27f1-86cd-4148-aebb-28fe7356813e/app.db
+db=.space-build/data-workspaces/06fa27f1-86cd-4148-aebb-28fe7356813e/app.db
+history_count=290 csv_data_rows=290 json_row_count=290 json_rows=290
+csv_header=id,pair,horizon_min,signal,score,confidence,entry_price,exit_price,settlement_price,signal_ts,signal_time_iso,eval_ts,eval_time_iso,feed_ts,source_ts,source_time_iso,feed_age_sec,candle_ts,candle_time_iso,settle_ts,settlement_ts,settlement_time_iso,exit_feed_ts,exit_feed_time_iso,status,note
+PASS export count equals history count (CSV and JSON)
+exit_code=0
