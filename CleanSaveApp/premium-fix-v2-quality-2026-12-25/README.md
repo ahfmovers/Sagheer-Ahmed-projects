@@ -41,3 +41,6 @@ Admin (test cookie): pill true, logout true. POST /owner-logout 303 to /, clears
 - IG DhXWht8xV19: IG serves no video source unauthenticated; needs owner to make public/check audience or upload own file. No bypass.
 - YT 35l5UYqahKw download intermittent googlevideo socket; resolve OK, retry.
 - Deploy blocked until manager + owner approve exact candidate hash above.
+
+## Secret-scan sanitization 2026-12-25
+GitHub secret scanning flagged line 506 of worker-candidate.js as a possible Google API key. Verified kind only: it was YouTube's public InnerTube client key (exact match in youtube.com public page HTML), not a private owner credential; no rotation applicable. Hardcoded value removed anyway: candidate now fetches the public client key at runtime from youtube.com (ytPublicClientKey), never hardcoded. Sanitized candidate sha256 dfb22c5085cb27789ee419dd2b1b0c5385840d25526aeaa01fe943b1f16f1ff7, node --check OK. Local scan of all pushed premium-fix-v2 evidence files: 0 hits for Google/GitHub/AWS/private-key/Slack/Stripe/JWT patterns. History rewrite NOT done (owner approval required); old commit still contains the public key.

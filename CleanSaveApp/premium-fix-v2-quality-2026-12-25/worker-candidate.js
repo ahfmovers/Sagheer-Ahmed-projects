@@ -491,19 +491,23 @@ var FB_CRAWLER_UA = "facebookexternalhit/1.1 (+http://www.facebook.com/externalh
 
 var YT_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
 var ytVisitor = { data: "", at: 0 };
+var ytPublicClientKey = ""; // YouTube public InnerTube client key: fetched at runtime from youtube.com, never hardcoded (secret-scanner hygiene).
 async function ytVisitorData(force) {
   if (!force && ytVisitor.data && Date.now() - ytVisitor.at < 18e5) return ytVisitor.data;
   try {
     const r = await fetch("https://www.youtube.com/", { headers: { "user-agent": YT_UA } });
-    const m = (await r.text()).match(/"visitorData":"([^"]+)"/);
+    const html = await r.text();
+    const km = html.match(/"INNERTUBE_API_KEY":"([^"]+)"/); if (km) ytPublicClientKey = km[1];
+    const m = html.match(/"visitorData":"([^"]+)"/);
     if (m) { ytVisitor = { data: m[1], at: Date.now() }; return m[1]; }
   } catch {}
   return ytVisitor.data || "";
 }
 async function ytPlayer(id, client, clientId, ua, vd) {
+  if (!ytPublicClientKey) await ytVisitorData(false).catch(() => "");
   const c = { ...client, hl: "en", gl: "US", utcOffsetMinutes: 0 };
   if (vd) c.visitorData = vd;
-  const r = await fetch("https://www.youtube.com/youtubei/v1/player?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false", {
+  const r = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false" + (ytPublicClientKey ? "&key=" + encodeURIComponent(ytPublicClientKey) : ""), {
     method: "POST",
     headers: { "content-type": "application/json", "user-agent": ua, "x-youtube-client-name": clientId, "x-youtube-client-version": client.clientVersion, "origin": "https://www.youtube.com" },
     body: JSON.stringify({ context: { client: c }, videoId: id, playbackContext: { contentPlaybackContext: { html5Preference: "HTML5_PREF_WANTS" } }, racyCheckOk: true, contentCheckOk: true })
