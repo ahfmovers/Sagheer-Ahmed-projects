@@ -1,0 +1,1341 @@
+{
+  "csp": {
+    "/": [],
+    "/youtube-video-downloader": [],
+    "/facebook-video-downloader": [],
+    "/instagram-reels-downloader": [],
+    "/tiktok-video-downloader": [],
+    "/video-splitter": [],
+    "/video-converter": [],
+    "/video-watermark": [],
+    "/video-trimmer": [],
+    "/video-compressor": [],
+    "/video-to-mp3": [],
+    "/video-thumbnail-extractor": [],
+    "/video-merger": [],
+    "/video-to-gif": [],
+    "/photo-tools": [],
+    "/blog": [],
+    "/faq": [],
+    "/dmca": [],
+    "/cookie-policy": [],
+    "/about": [],
+    "/contact": [],
+    "/privacy": [],
+    "/terms": [],
+    "/offline": [],
+    "/guides/tiktok-downloader": [],
+    "/guides/facebook-downloader": [],
+    "/guides/instagram-downloader": [],
+    "/guides/video-splitter": [],
+    "/guides/watermark": [],
+    "/guides/troubleshooting": [],
+    "/owner-login": [],
+    "/lab": [],
+    "admin /": {
+      "violations": [],
+      "adminFragment": true
+    },
+    "admin /video-splitter": {
+      "violations": [],
+      "adminFragment": true
+    },
+    "admin /photo-tools": {
+      "violations": [],
+      "adminFragment": true
+    },
+    "admin /lab": {
+      "violations": [],
+      "adminFragment": true
+    },
+    "admin /lab-dashboard": {
+      "violations": [],
+      "adminFragment": true
+    }
+  },
+  "touch": {
+    "home 390": {
+      "total": 48,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "home 1280": {
+      "total": 51,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 1280,
+      "innerWidth": 1280
+    },
+    "youtube 390": {
+      "total": 48,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "youtube 1280": {
+      "total": 51,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 1280,
+      "innerWidth": 1280
+    },
+    "photo-tools 390": {
+      "total": 30,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "photo-tools 1280": {
+      "total": 26,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 1280,
+      "innerWidth": 1280
+    },
+    "video-splitter 390": {
+      "total": 26,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "video-splitter 1280": {
+      "total": 22,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 1280,
+      "innerWidth": 1280
+    },
+    "video-watermark 390": {
+      "total": 36,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "video-watermark 1280": {
+      "total": 32,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 1280,
+      "innerWidth": 1280
+    },
+    "video-converter 390": {
+      "total": 19,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "video-converter 1280": {
+      "total": 15,
+      "smallCount": 0,
+      "small": [],
+      "scrollWidth": 1280,
+      "innerWidth": 1280
+    }
+  },
+  "focus": {
+    "home 390": [
+      {
+        "tag": "button",
+        "id": "menuBtn",
+        "text": "☰",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Clean\nSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "⬇ Start Download →",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "f\nFacebook\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "◎\nInstagram\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "♪\nTikTok\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "▶\nYouTube\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "input",
+        "id": "url",
+        "text": "Paste your video link here...",
+        "fv": true,
+        "outline": "none 3px rgb(23, 18, 43)",
+        "parentOutline": "solid 3px rgb(162, 28, 175)"
+      },
+      {
+        "tag": "button",
+        "id": "pasteBtn",
+        "text": "Paste",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "solid 3px rgb(162, 28, 175)"
+      },
+      {
+        "tag": "button",
+        "id": "clearBtn",
+        "text": "×",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "solid 3px rgb(162, 28, 175)"
+      },
+      {
+        "tag": "button",
+        "id": "btn",
+        "text": "⬇ Download",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "›",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      }
+    ],
+    "home 1280": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Clean\nSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Home",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "TikTok Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Facebook Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Instagram Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "YouTube Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "All Tools⌄",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Blog",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Contact",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "⬇ Start Download →",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "f\nFacebook\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "◎\nInstagram\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      }
+    ],
+    "youtube 390": [
+      {
+        "tag": "button",
+        "id": "menuBtn",
+        "text": "☰",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Clean\nSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "⬇ Start Download →",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "f\nFacebook\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "◎\nInstagram\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "♪\nTikTok\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "▶\nYouTube\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "input",
+        "id": "url",
+        "text": "Paste your video link here...",
+        "fv": true,
+        "outline": "none 3px rgb(23, 18, 43)",
+        "parentOutline": "solid 3px rgb(162, 28, 175)"
+      },
+      {
+        "tag": "button",
+        "id": "pasteBtn",
+        "text": "Paste",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "solid 3px rgb(162, 28, 175)"
+      },
+      {
+        "tag": "button",
+        "id": "clearBtn",
+        "text": "×",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "solid 3px rgb(162, 28, 175)"
+      },
+      {
+        "tag": "button",
+        "id": "btn",
+        "text": "⬇ Download",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "›",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      }
+    ],
+    "youtube 1280": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Clean\nSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Home",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "TikTok Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Facebook Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Instagram Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "YouTube Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "All Tools⌄",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Blog",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Contact",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(64, 58, 85)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "⬇ Start Download →",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "f\nFacebook\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "◎\nInstagram\nDownload",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      }
+    ],
+    "photo-tools 390": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "← CleanSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "💧 Video Watermark",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "✂️ Video Splitter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "button",
+        "id": "tabBg",
+        "text": "🖼️ Background",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": "tabPassport",
+        "text": "🪪 Passport size",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": "tabEnhance",
+        "text": "✨ Improve quality",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "input",
+        "id": "removeBg",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "bgtol",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "bgfeather",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      }
+    ],
+    "photo-tools 1280": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "← CleanSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "💧 Video Watermark",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "✂️ Video Splitter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "button",
+        "id": "tabBg",
+        "text": "🖼️ Background",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": "tabPassport",
+        "text": "🪪 Passport size",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": "tabEnhance",
+        "text": "✨ Improve quality",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "input",
+        "id": "removeBg",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "bgtol",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "bgfeather",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      }
+    ],
+    "video-splitter 390": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "← CleanSave Video Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "div",
+        "id": "drop",
+        "text": "Drag & drop a long video here, or click ",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "input",
+        "id": "linkUrl",
+        "text": "…or paste a public TikTok / Facebook / I",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "text": "📋 Paste",
+        "fv": true,
+        "outline": "solid 2px rgb(56, 182, 255)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": "fetchBtn",
+        "text": "Fetch Video",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "select",
+        "id": "dur",
+        "text": "15 seconds\n30 seconds\n1 minute\n2 minutes",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "select",
+        "id": "outfmt",
+        "text": "MP4 video\nWebM video (re-encode, slower)",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "select",
+        "id": "mode",
+        "text": "Fast — stream copy (original quality, ke",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "select",
+        "id": "retention",
+        "text": "15 min\n1 hour\n4 hours\nNever (until page ",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "TikTok Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Facebook Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      }
+    ],
+    "video-splitter 1280": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "← CleanSave Video Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "div",
+        "id": "drop",
+        "text": "Drag & drop a long video here, or click ",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "input",
+        "id": "linkUrl",
+        "text": "…or paste a public TikTok / Facebook / I",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "text": "📋 Paste",
+        "fv": true,
+        "outline": "solid 2px rgb(56, 182, 255)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": "fetchBtn",
+        "text": "Fetch Video",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "select",
+        "id": "dur",
+        "text": "15 seconds\n30 seconds\n1 minute\n2 minutes",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "select",
+        "id": "outfmt",
+        "text": "MP4 video\nWebM video (re-encode, slower)",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "select",
+        "id": "mode",
+        "text": "Fast — stream copy (original quality, ke",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "select",
+        "id": "retention",
+        "text": "15 min\n1 hour\n4 hours\nNever (until page ",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "TikTok Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Facebook Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      }
+    ],
+    "video-watermark 390": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "← CleanSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "✂️ Video Splitter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "🔄 Converter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "button",
+        "id": "modeText",
+        "text": "✍️ Text",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": "modeLogo",
+        "text": "🖼️ Logo image",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "input",
+        "id": "wmtext",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "select",
+        "id": "font",
+        "text": "Arial\nVerdana\nGeorgia\nTimes New Roman\nCo",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "select",
+        "id": "weight",
+        "text": "Normal\nBold\nExtra bold",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "color",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "size",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "opacity",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "rotation",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      }
+    ],
+    "video-watermark 1280": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "← CleanSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "✂️ Video Splitter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "🔄 Converter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "button",
+        "id": "modeText",
+        "text": "✍️ Text",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "button",
+        "id": "modeLogo",
+        "text": "🖼️ Logo image",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "input",
+        "id": "wmtext",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "select",
+        "id": "font",
+        "text": "Arial\nVerdana\nGeorgia\nTimes New Roman\nCo",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "select",
+        "id": "weight",
+        "text": "Normal\nBold\nExtra bold",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "color",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "size",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "opacity",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      },
+      {
+        "tag": "input",
+        "id": "rotation",
+        "text": "",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(198, 206, 222)"
+      }
+    ],
+    "video-converter 390": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "← CleanSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "✂️ Video Splitter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "select",
+        "id": "f1",
+        "text": "MP4 video\nWebM video\nMP3 audio",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Splitter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Trimmer",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Compressor",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video to MP3",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video to GIF",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Thumbnail Extractor",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Merger",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Converter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      }
+    ],
+    "video-converter 1280": [
+      {
+        "tag": "a",
+        "id": null,
+        "text": "← CleanSave",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "✂️ Video Splitter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "select",
+        "id": "f1",
+        "text": "MP4 video\nWebM video\nMP3 audio",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(23, 18, 43)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Downloader",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Splitter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Trimmer",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Compressor",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video to MP3",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video to GIF",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Thumbnail Extractor",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Merger",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "text": "Video Converter",
+        "fv": true,
+        "outline": "solid 3px rgb(162, 28, 175)",
+        "parentOutline": "none 3px rgb(98, 91, 118)"
+      }
+    ]
+  },
+  "tools": {
+    "splitter": {
+      "pasteBtn": {
+        "h": 44,
+        "text": "📋 Paste"
+      },
+      "file": true,
+      "guide": true
+    },
+    "trimmer": {
+      "fields": 4
+    },
+    "photo": {
+      "tabs": 18,
+      "checkbox": 44
+    },
+    "homeMenu": {
+      "menu": "mobile-menu open",
+      "urlInput": true
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "facebook": {
+    "resolveStatus": 200,
+    "resolveMs": 3029,
+    "variants": [
+      {
+        "label": "360p · 360×640",
+        "quality": 360,
+        "needsMux": false,
+        "size": 1242513
+      }
+    ],
+    "error": null,
+    "download": {
+      "status": 200,
+      "ms": 1253,
+      "bytes": 1242513,
+      "file": "/tmp/cs-p2-facebook.mp4",
+      "pick": "360p · 360×640"
+    }
+  },
+  "tiktok": {
+    "resolveStatus": 200,
+    "resolveMs": 5057,
+    "variants": [
+      {
+        "label": "576p · 576×1024",
+        "quality": 576,
+        "needsMux": false,
+        "size": 4413801
+      }
+    ],
+    "error": null,
+    "download": {
+      "status": 200,
+      "ms": 5767,
+      "bytes": 4413801,
+      "file": "/tmp/cs-p2-tiktok.mp4",
+      "pick": "576p · 576×1024"
+    }
+  },
+  "instagram": {
+    "resolveStatus": 200,
+    "resolveMs": 4251,
+    "variants": [
+      {
+        "label": "720p · 720×1280",
+        "quality": 720,
+        "needsMux": false,
+        "size": 2910823
+      }
+    ],
+    "error": null,
+    "download": {
+      "status": 200,
+      "ms": 2230,
+      "bytes": 2910823,
+      "file": "/tmp/cs-p2-instagram.mp4",
+      "pick": "720p · 720×1280"
+    }
+  },
+  "youtube": {
+    "resolveStatus": 200,
+    "resolveMs": 805,
+    "variants": [
+      {
+        "label": "1080p MP4 (sound added on your device)",
+        "quality": 1080,
+        "needsMux": true,
+        "size": 84361446
+      },
+      {
+        "label": "720p MP4 (sound added on your device)",
+        "quality": 720,
+        "needsMux": true,
+        "size": 29905327
+      },
+      {
+        "label": "480p MP4 (sound added on your device)",
+        "quality": 480,
+        "needsMux": true,
+        "size": 17552966
+      },
+      {
+        "label": "360p MP4 (sound added on your device)",
+        "quality": 360,
+        "needsMux": true,
+        "size": 11840368
+      },
+      {
+        "label": "240p MP4 (sound added on your device)",
+        "quality": 240,
+        "needsMux": true,
+        "size": 7759569
+      },
+      {
+        "label": "144p MP4 (sound added on your device)",
+        "quality": 144,
+        "needsMux": true,
+        "size": 5507589
+      }
+    ],
+    "error": null,
+    "download": {
+      "status": 200,
+      "ms": 112014,
+      "bytes": 80911999,
+      "file": "/tmp/cs-p2-youtube.mp4",
+      "pick": "1080p MP4 (sound added on your device)"
+    }
+  },
+  "gated-ig": {
+    "first": {
+      "status": 422,
+      "ms": 2017,
+      "error": "Instagram has age/audience-restricted this reel, so it only plays for a logged-in account that passes its age check — no public download link exists for our server, and we never ask for your password or cookies. Private Video Help: if it is your own/permitted video, save it in the Instagram app (or screen-record it) and upload the file to our free tools; or ask the creator to remove the age restriction / share the original file, then paste the link again."
+    },
+    "second": {
+      "status": 422,
+      "ms": 1,
+      "error": "Instagram has age/audience-restricted this reel, so it only plays for a logged-in account that passes its age check — no public download link exists for our server, and we never ask for your password or cookies. Private Video Help: if it is your own/permitted video, save it in the Instagram app (or screen-record it) and upload the file to our free tools; or ask the creator to remove the age restriction / share the original file, then paste the link again."
+    }
+  },
+  "nonexistent-yt": {
+    "first": {
+      "status": 422,
+      "ms": 762,
+      "error": "YouTube could not load this video right now (This video is unavailable). This is usually temporary — wait a few seconds and tap Download again. If it keeps failing, the video may be private, age-restricted or removed. Only download videos you own or have permission for \\u2014 or upload your own file in our free tools."
+    },
+    "second": {
+      "status": 422,
+      "ms": 0,
+      "error": "YouTube could not load this video right now (This video is unavailable). This is usually temporary — wait a few seconds and tap Download again. If it keeps failing, the video may be private, age-restricted or removed. Only download videos you own or have permission for \\u2014 or upload your own file in our free tools."
+    }
+  }
+}
