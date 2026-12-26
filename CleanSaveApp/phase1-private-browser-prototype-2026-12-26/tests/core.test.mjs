@@ -1,0 +1,10 @@
+import test from "node:test"; import assert from "node:assert";
+import {parseWireGuardConfig,TunnelGate} from "../core/wg-config.mjs";
+const key="A".repeat(43)+"=";
+const cfg=`[Interface]\nPrivateKey=${key}\nAddress=10.2.0.2/32\nDNS=10.2.0.1\n[Peer]\nPublicKey=${key}\nAllowedIPs=0.0.0.0/0,::/0\nEndpoint=us.example.com:51820\n`;
+test("parses and redacts",()=>{const c=parseWireGuardConfig(cfg);assert.equal(c.privateKey,"[redacted]");assert.equal(c.endpoint,"us.example.com:51820");});
+test("rejects missing endpoint",()=>assert.throws(()=>parseWireGuardConfig(cfg.replace(/Endpoint=.*\n/,""))));
+test("rejects bad key",()=>assert.throws(()=>parseWireGuardConfig(cfg.replace(key,"nope"))));
+test("fail-closed default",()=>{const g=new TunnelGate();assert.equal(g.browserAllowed(),false);assert.equal(g.label(),"Not Connected");});
+test("non-US not allowed",()=>{const g=new TunnelGate();g.setVerified("1.2.3.4","NL");assert.equal(g.browserAllowed(),false);});
+test("verified US allowed, fail closes",()=>{const g=new TunnelGate();g.setVerified("1.2.3.4","US");assert.equal(g.browserAllowed(),true);g.fail();assert.equal(g.browserAllowed(),false);});
