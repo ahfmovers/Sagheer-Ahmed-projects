@@ -1,0 +1,199 @@
+{
+  "routes": {
+    "/": {
+      "status": 200,
+      "logos": 11,
+      "hashOk": true,
+      "adSlots": 6
+    },
+    "/youtube-video-downloader": {
+      "status": 200,
+      "logos": 11,
+      "hashOk": true,
+      "adSlots": 6
+    },
+    "/facebook-video-downloader": {
+      "status": 200,
+      "logos": 10,
+      "hashOk": true,
+      "adSlots": 1
+    },
+    "/instagram-reels-downloader": {
+      "status": 200,
+      "logos": 10,
+      "hashOk": true,
+      "adSlots": 1
+    },
+    "/tiktok-video-downloader": {
+      "status": 200,
+      "logos": 10,
+      "hashOk": true,
+      "adSlots": 1
+    },
+    "/photo-tools": {
+      "status": 200,
+      "logos": 10,
+      "hashOk": true,
+      "adSlots": 1
+    },
+    "/blog": {
+      "status": 200,
+      "logos": 8,
+      "hashOk": true,
+      "adSlots": 1
+    },
+    "/faq": {
+      "status": 200,
+      "logos": 8,
+      "hashOk": true,
+      "adSlots": 0
+    },
+    "/video-splitter": {
+      "status": 200,
+      "logos": 10,
+      "hashOk": true,
+      "adSlots": 1
+    }
+  },
+  "lab": 403,
+  "/cs-final-logo.webp": {
+    "status": 200,
+    "bytes": 30896,
+    "identical": true
+  },
+  "/favicon.ico": {
+    "status": 200,
+    "bytes": 26655,
+    "identical": true
+  },
+  "/apple-touch-icon.png": {
+    "status": 200,
+    "bytes": 26655,
+    "identical": true
+  },
+  "/og-image.jpg": {
+    "status": 200,
+    "bytes": 63699,
+    "identical": true
+  },
+  "downloads": {
+    "tiktok": {
+      "status": 200,
+      "variants": 1
+    },
+    "youtube": {
+      "status": 200,
+      "variants": 3
+    }
+  },
+  "browser": {
+    "320": {
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "imgs": [
+        {
+          "x": 66,
+          "y": 6,
+          "w": 89.65625,
+          "h": 58,
+          "complete": true,
+          "natural": 640
+        },
+        {
+          "x": 14,
+          "y": 2461.828125,
+          "w": 160.765625,
+          "h": 104,
+          "complete": true,
+          "natural": 640
+        }
+      ],
+      "csp": [],
+      "headerH": 71
+    },
+    "390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "imgs": [
+        {
+          "x": 66,
+          "y": 6,
+          "w": 114.390625,
+          "h": 74,
+          "complete": true,
+          "natural": 640
+        },
+        {
+          "x": 14,
+          "y": 2257.203125,
+          "w": 160.765625,
+          "h": 104,
+          "complete": true,
+          "natural": 640
+        }
+      ],
+      "csp": [],
+      "headerH": 87
+    },
+    "desktop": {
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "imgs": [
+        {
+          "x": 58,
+          "y": 6,
+          "w": 139.125,
+          "h": 90,
+          "complete": true,
+          "natural": 640
+        },
+        {
+          "x": 58,
+          "y": 2219.5625,
+          "w": 188.59375,
+          "h": 122,
+          "complete": true,
+          "natural": 640
+        }
+      ],
+      "csp": [],
+      "headerH": 103
+    },
+    "admin390": {
+      "logo": {
+        "x": 66,
+        "y": 6,
+        "w": 114.390625,
+        "h": 74,
+        "right": 180.390625
+      },
+      "pill": {
+        "x": 243.21875,
+        "y": 8,
+        "w": 134.78125,
+        "h": 34
+      },
+      "overlap": false,
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "admin320": {
+      "logo": {
+        "x": 66,
+        "y": 6,
+        "w": 89.65625,
+        "h": 58,
+        "right": 155.65625
+      },
+      "pill": {
+        "x": 173.21875,
+        "y": 8,
+        "w": 134.78125,
+        "h": 34
+      },
+      "overlap": false,
+      "scrollWidth": 320,
+      "innerWidth": 320
+    }
+  }
+}

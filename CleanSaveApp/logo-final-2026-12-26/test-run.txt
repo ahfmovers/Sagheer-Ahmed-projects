@@ -1,0 +1,108 @@
+/ 200 logos=11 hashOk=true adSlots=6 smallSvgBrand=false
+PASS / 200
+PASS / CSP hashes
+PASS / ads OFF
+PASS / final logo present
+PASS / no small SVG brand
+PASS / favicon final logo
+/youtube-video-downloader 200 logos=11 hashOk=true adSlots=6 smallSvgBrand=false
+PASS /youtube-video-downloader 200
+PASS /youtube-video-downloader CSP hashes
+PASS /youtube-video-downloader ads OFF
+PASS /youtube-video-downloader final logo present
+PASS /youtube-video-downloader no small SVG brand
+PASS /youtube-video-downloader favicon final logo
+/facebook-video-downloader 200 logos=10 hashOk=true adSlots=1 smallSvgBrand=false
+PASS /facebook-video-downloader 200
+PASS /facebook-video-downloader CSP hashes
+PASS /facebook-video-downloader ads OFF
+PASS /facebook-video-downloader final logo present
+PASS /facebook-video-downloader no small SVG brand
+PASS /facebook-video-downloader favicon final logo
+/instagram-reels-downloader 200 logos=10 hashOk=true adSlots=1 smallSvgBrand=false
+PASS /instagram-reels-downloader 200
+PASS /instagram-reels-downloader CSP hashes
+PASS /instagram-reels-downloader ads OFF
+PASS /instagram-reels-downloader final logo present
+PASS /instagram-reels-downloader no small SVG brand
+PASS /instagram-reels-downloader favicon final logo
+/tiktok-video-downloader 200 logos=10 hashOk=true adSlots=1 smallSvgBrand=false
+PASS /tiktok-video-downloader 200
+PASS /tiktok-video-downloader CSP hashes
+PASS /tiktok-video-downloader ads OFF
+PASS /tiktok-video-downloader final logo present
+PASS /tiktok-video-downloader no small SVG brand
+PASS /tiktok-video-downloader favicon final logo
+/photo-tools 200 logos=10 hashOk=true adSlots=1 smallSvgBrand=false
+PASS /photo-tools 200
+PASS /photo-tools CSP hashes
+PASS /photo-tools ads OFF
+PASS /photo-tools final logo present
+PASS /photo-tools no small SVG brand
+PASS /photo-tools favicon final logo
+/blog 200 logos=8 hashOk=true adSlots=1 smallSvgBrand=false
+PASS /blog 200
+PASS /blog CSP hashes
+PASS /blog ads OFF
+PASS /blog final logo present
+PASS /blog no small SVG brand
+PASS /blog favicon final logo
+/faq 200 logos=8 hashOk=true adSlots=0 smallSvgBrand=false
+PASS /faq 200
+PASS /faq CSP hashes
+PASS /faq ads OFF
+PASS /faq final logo present
+PASS /faq no small SVG brand
+PASS /faq favicon final logo
+/video-splitter 200 logos=10 hashOk=true adSlots=1 smallSvgBrand=false
+PASS /video-splitter 200
+PASS /video-splitter CSP hashes
+PASS /video-splitter ads OFF
+PASS /video-splitter final logo present
+PASS /video-splitter no small SVG brand
+PASS /video-splitter favicon final logo
+PASS home header+footer final logo imgs
+PASS home OG final logo jpg
+PASS /lab 403 unauthenticated
+/cs-final-logo.webp 200 image/webp 30896 identical=true
+PASS /cs-final-logo.webp final logo bytes identical
+/favicon.ico 200 image/png 26655 identical=true
+PASS /favicon.ico final logo bytes identical
+/apple-touch-icon.png 200 image/png 26655 identical=true
+PASS /apple-touch-icon.png final logo bytes identical
+/og-image.jpg 200 image/jpeg 63699 identical=true
+PASS /og-image.jpg final logo bytes identical
+download spot tiktok 200 variants 1
+PASS download spot tiktok
+download spot youtube 200 variants 3
+PASS download spot youtube
+320 {"innerWidth":320,"scrollWidth":320,"imgs":[{"x":66,"y":6,"w":89.65625,"h":58,"complete":true,"natural":640},{"x":14,"y":2461.828125,"w":160.765625,"h":104,"complete":true,"natural":640}],"csp":[],"headerH":71}
+PASS 320 no horizontal overflow
+PASS 320 header logo loaded 640w
+PASS 320 header logo prominent height 58
+PASS 320 no CSP violations
+390 {"innerWidth":390,"scrollWidth":390,"imgs":[{"x":66,"y":6,"w":114.390625,"h":74,"complete":true,"natural":640},{"x":14,"y":2257.203125,"w":160.765625,"h":104,"complete":true,"natural":640}],"csp":[],"headerH":87}
+PASS 390 no horizontal overflow
+PASS 390 header logo loaded 640w
+PASS 390 header logo prominent height 74
+PASS 390 no CSP violations
+screenshot home-390.png
+screenshot header-390.png
+desktop {"innerWidth":1280,"scrollWidth":1280,"imgs":[{"x":58,"y":6,"w":139.125,"h":90,"complete":true,"natural":640},{"x":58,"y":2219.5625,"w":188.59375,"h":122,"complete":true,"natural":640}],"csp":[],"headerH":103}
+PASS desktop no horizontal overflow
+PASS desktop header logo loaded 640w
+PASS desktop header logo prominent height 90
+PASS desktop no CSP violations
+screenshot home-desktop.png
+screenshot header-desktop.png
+screenshot footer-390.png
+admin 390 {"logo":{"x":66,"y":6,"w":114.390625,"h":74,"right":180.390625},"pill":{"x":243.21875,"y":8,"w":134.78125,"h":34},"overlap":false,"scrollWidth":390,"innerWidth":390}
+PASS admin pill present 390
+PASS admin pill no logo overlap 390
+PASS admin no overflow 390
+screenshot admin-header-390.png
+admin 320 {"logo":{"x":66,"y":6,"w":89.65625,"h":58,"right":155.65625},"pill":{"x":173.21875,"y":8,"w":134.78125,"h":34},"overlap":false,"scrollWidth":320,"innerWidth":320}
+PASS admin pill present 320
+PASS admin pill no logo overlap 320
+PASS admin no overflow 320
+RESULT ALL PASS
