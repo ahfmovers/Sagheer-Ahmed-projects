@@ -1,0 +1,114 @@
+[
+  {
+    "case": "facebook",
+    "resolve_status": 200,
+    "label": "360p \u00b7 360\u00d7640",
+    "resolution": "360p",
+    "variants": 1,
+    "download_status": 200,
+    "bytes": 1242513,
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 360,
+          "height": 640
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "61.541016"
+      }
+    }
+  },
+  {
+    "case": "tiktok",
+    "resolve_status": 200,
+    "label": "576p \u00b7 576\u00d71024",
+    "resolution": "576p",
+    "variants": 1,
+    "download_status": 200,
+    "bytes": 4413801,
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        },
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 576,
+          "height": 1024
+        }
+      ],
+      "format": {
+        "duration": "33.800000"
+      }
+    }
+  },
+  {
+    "case": "instagram",
+    "resolve_status": 200,
+    "label": "720p \u00b7 720\u00d71280",
+    "resolution": "720p",
+    "variants": 1,
+    "download_status": 200,
+    "bytes": 2910823,
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "61.647574"
+      }
+    }
+  },
+  {
+    "case": "youtube",
+    "resolve_status": 200,
+    "label": "240p MP4 (sound added on your device)",
+    "resolution": null,
+    "variants": 2,
+    "download_status": 200,
+    "bytes": 433081,
+    "audio_status": 200,
+    "audio_bytes": 309288,
+    "mux_bytes": 744413,
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "19.063583"
+      }
+    }
+  },
+  {
+    "case": "gated_ig",
+    "resolve_status": 422,
+    "error": "Instagram has age/audience-restricted this reel, so it only plays for a logged-in account that passes its age check \u2014 no public download link exists for our server, and we never ask for your password or cookies. Private Video Help: if it is your own/permitted video, save it in the Instagram app (or "
+  }
+]
