@@ -1,0 +1,149 @@
+<style id="cs-recovery-css">
+#cs-recovery{display:none;margin-top:14px;text-align:left;background:#fff;border:1.5px solid #e9d5ff;border-radius:18px;padding:18px;box-sizing:border-box;max-width:100%}
+#cs-recovery h3{margin:0 0 6px;font-size:19px;color:#17132c}
+#cs-recovery p{color:#5b5470;line-height:1.55;font-size:14.5px}
+#cs-recovery .cs-rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+#cs-recovery .cs-rec-card{border:1px solid #eee3ff;border-radius:14px;padding:14px;background:#fcfaff;box-sizing:border-box;min-width:0}
+#cs-recovery .cs-rec-card h4{margin:0 0 6px;font-size:15.5px;color:#3b2a5d}
+#cs-recovery label{display:block;font-weight:700;font-size:13.5px;color:#3b2a5d;margin:10px 0 6px}
+#cs-recovery input[type=file]{max-width:100%;font-size:13px}
+#cs-recovery button,#cs-recovery .cs-rec-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff!important;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;margin-top:10px}
+#cs-recovery button[disabled]{background:#c9c2d8;cursor:not-allowed}
+#cs-recovery .cs-rec-status{font-size:13.5px;color:#5b5470;margin-top:8px;overflow-wrap:anywhere}
+#cs-recovery video{width:100%;max-height:320px;border-radius:12px;margin-top:10px;background:#000}
+#cs-recovery ol{margin:8px 0;padding-left:20px;color:#5b5470;font-size:14px;line-height:1.6}
+#cs-recovery .cs-rec-check{display:flex;gap:8px;align-items:flex-start;font-weight:600;margin:8px 0}
+#cs-recovery .cs-rec-check input{width:20px;height:20px;flex:none;margin-top:1px}
+#cs-recovery ul{margin:8px 0;padding-left:18px;color:#5b5470;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:640px){#cs-recovery .cs-rec-grid{grid-template-columns:1fr}#cs-recovery{padding:14px}}
+</style>
+<section id="cs-recovery" aria-labelledby="cs-rec-title" aria-live="polite">
+<h3 id="cs-rec-title">Restricted video — your recovery options</h3>
+<p id="cs-rec-why">This video is restricted for our server (private, age/audience-restricted, or withheld from servers), so no public download link exists. We never ask for your password or cookies, and we do not bypass restrictions. If it is your own video, or you have the creator's permission, use one of these free options. Files you pick here are processed only in your browser — nothing is uploaded.</p>
+<div class="cs-rec-grid">
+<div class="cs-rec-card">
+<h4>1. Import the original file</h4>
+<p>Saved it in the app, screen-recorded your own video, or the creator sent you the file? Pick it here to preview, save a copy, or open it in our free tools.</p>
+<label for="cs-rec-file">Choose your video file (MP4, MOV, WebM — up to 300 MB)</label>
+<input type="file" id="cs-rec-file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v">
+<div class="cs-rec-status" id="cs-rec-file-status" role="status"></div>
+<div id="cs-rec-file-out"></div>
+</div>
+<div class="cs-rec-card">
+<h4>2. Import your Instagram export</h4>
+<p>Your own Instagram media can be exported from Meta, then imported here locally.</p>
+<ol>
+<li>Instagram app: profile → menu → <b>Accounts Center</b> (or Meta Account)</li>
+<li><b>Your information and permissions</b> → <b>Export your information</b> → <b>Create export</b></li>
+<li>Pick your profile → <b>Export to device</b> → include your media, higher quality → <b>Start export</b></li>
+<li>Meta emails you when ready (can take time; download within 4 days), then pick the ZIP below</li>
+</ol>
+<label for="cs-rec-zip">Choose your export ZIP (stays on your device)</label>
+<input type="file" id="cs-rec-zip" accept=".zip,application/zip">
+<div class="cs-rec-status" id="cs-rec-zip-status" role="status"></div>
+<div id="cs-rec-zip-out"></div>
+</div>
+<div class="cs-rec-card">
+<h4>3. Connect your own account (Meta API)</h4>
+<p>Meta's official API can read media from a <b>professional (Business/Creator)</b> Instagram account you own or manage, with your consent. Personal accounts are not supported, and serving other people's accounts needs Meta App Review + Business Verification.</p>
+<label class="cs-rec-check"><input type="checkbox" id="cs-rec-pro"> My Instagram account is Business or Creator</label>
+<label class="cs-rec-check"><input type="checkbox" id="cs-rec-own"> It is my own account, or one I manage</label>
+<label class="cs-rec-check"><input type="checkbox" id="cs-rec-consent"> I consent to CleanSave reading my own media via Meta</label>
+<div class="cs-rec-status" id="cs-rec-api-status" role="status">Answer the three checks to see if this route can work for you.</div>
+<button type="button" id="cs-rec-api-btn" disabled>Connect with Meta — not yet available</button>
+<p class="cs-rec-status">Honest status: CleanSave does not yet have a Meta app approved for this, so connecting is not live. No password is ever collected here — when available it will use Meta's own sign-in.</p>
+</div>
+<div class="cs-rec-card">
+<h4>4. Ask the creator, then retry</h4>
+<p>If it is someone else's video: ask the creator to remove the age/audience restriction, make the post public, or share the original file with you. Then paste the link again, or import the file in option 1.</p>
+<button type="button" id="cs-rec-retry">Paste a new link</button>
+</div>
+</div>
+</section>
+<script id="cs-recovery-js">
+(function(){
+var panel=document.getElementById('cs-recovery');if(!panel)return;
+function show(code){panel.style.display='block';var why=document.getElementById('cs-rec-why');
+ if(code==='IG_PRIVATE')why.textContent='Instagram has restricted this video for our server (age/audience-restricted, private, or withheld from servers), so no public download link exists. We never ask for your password or cookies, and we do not bypass restrictions. If it is your own video, or you have the creator\u2019s permission, use one of these free options. Files you pick here are processed only in your browser \u2014 nothing is uploaded.';
+ else if(code)why.textContent='This video is restricted for our server ('+code.replace('_PRIVATE','').toLowerCase()+' private/restricted), so no public download link exists. We never ask for your password or cookies, and we do not bypass restrictions. If it is your own video, or you have the creator\u2019s permission, use one of these free options. Files you pick here are processed only in your browser \u2014 nothing is uploaded.';}
+window.__csRecoveryShow=show;
+var of=window.fetch;
+window.fetch=function(){var args=arguments;var p=of.apply(this,args);
+ try{var u=typeof args[0]==='string'?args[0]:(args[0]&&args[0].url)||'';
+  if(u.indexOf('/api/resolve')>-1){p.then(function(r){if(r.status===422){r.clone().json().then(function(d){if(d&&(d.restricted||d.recovery))show(d.code||'');}).catch(function(){});}}).catch(function(){});}}catch(e){}
+ return p;};
+var ph=document.getElementById('privHelp');if(ph&&ph.parentNode)ph.parentNode.insertBefore(panel,ph.nextSibling);
+if(ph&&window.MutationObserver){new MutationObserver(function(){if(ph.style.display!=='none'&&ph.offsetParent!==null)show('');}).observe(ph,{attributes:true,attributeFilter:['style']});}
+function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';}
+function magicOk(buf){var b=new Uint8Array(buf);if(b.length<12)return false;
+ var ftyp=String.fromCharCode(b[4],b[5],b[6],b[7])==='ftyp';
+ var ebml=b[0]===0x1a&&b[1]===0x45&&b[2]===0xdf&&b[3]===0xa3;
+ var riff=String.fromCharCode(b[0],b[1],b[2],b[3])==='RIFF';
+ return ftyp||ebml||riff;}
+function present(file,out,status){var url=URL.createObjectURL(file);out.innerHTML='';
+ var v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=url;v.setAttribute('aria-label','Imported video preview');out.appendChild(v);
+ var a=document.createElement('a');a.className='cs-rec-btn';a.href=url;a.download=file.name;a.textContent='Save a copy ('+fmt(file.size)+')';out.appendChild(a);
+ var tools=[['/video-converter','Converter'],['/video-trimmer','Trimmer'],['/video-splitter','Splitter'],['/video-to-mp3','Video to MP3'],['/video-to-gif','Video to GIF']];
+ var p=document.createElement('p');p.className='cs-rec-status';p.textContent='Or open a free tool and pick this same file there: ';out.appendChild(p);
+ tools.forEach(function(t,i){var l=document.createElement('a');l.href=t[0];l.textContent=t[1];p.appendChild(l);if(i<tools.length-1)p.appendChild(document.createTextNode(' \u00b7 '));});
+ v.addEventListener('loadedmetadata',function(){status.textContent='Ready: '+file.name+' \u00b7 '+fmt(file.size)+' \u00b7 '+Math.round(v.videoWidth)+'\u00d7'+Math.round(v.videoHeight)+' \u00b7 '+Math.round(v.duration)+'s. Processed locally, not uploaded.';});
+ v.addEventListener('error',function(){status.textContent='File imported ('+fmt(file.size)+'), but this browser cannot preview its format. You can still save a copy or convert it in the Converter tool.';});}
+var fi=document.getElementById('cs-rec-file');
+fi.addEventListener('change',function(){var f=fi.files&&fi.files[0];var st=document.getElementById('cs-rec-file-status');var out=document.getElementById('cs-rec-file-out');
+ if(!f)return;
+ if(f.size>300*1024*1024){st.textContent='That file is over 300 MB. Pick a smaller file or trim it first.';return;}
+ if(!/\.(mp4|mov|webm|mkv|m4v|avi)$/i.test(f.name)&&!(f.type||'').startsWith('video/')){st.textContent='That does not look like a video file. Pick an MP4, MOV or WebM video.';return;}
+ f.slice(0,16).arrayBuffer().then(function(buf){if(!magicOk(buf)){st.textContent='That file\u2019s contents do not look like a real video (header check failed). Pick the original video file.';return;}
+  st.textContent='Checking '+f.name+' \u2026';present(f,out,st);}).catch(function(){st.textContent='Could not read that file. Try picking it again.';});});
+function zipEntries(buf){var dv=new DataView(buf);var u8=new Uint8Array(buf);var eocd=-1;
+ for(var i=buf.byteLength-22;i>=0&&i>buf.byteLength-66000;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+ if(eocd<0)throw new Error('notzip');
+ var count=dv.getUint16(eocd+10,true);var off=dv.getUint32(eocd+16,true);var entries=[];
+ for(var n=0;n<count;n++){if(dv.getUint32(off,true)!==0x02014b50)break;
+  var method=dv.getUint16(off+10,true);var csize=dv.getUint32(off+20,true);var usize=dv.getUint32(off+24,true);
+  var nlen=dv.getUint16(off+28,true);var elen=dv.getUint16(off+30,true);var clen=dv.getUint16(off+32,true);
+  var lho=dv.getUint32(off+42,true);
+  var name=new TextDecoder().decode(u8.subarray(off+46,off+46+nlen));
+  entries.push({name:name,method:method,csize:csize,usize:usize,lho:lho});
+  off+=46+nlen+elen+clen;}
+ return entries;}
+function zipExtract(buf,e){var dv=new DataView(buf);var u8=new Uint8Array(buf);
+ if(dv.getUint32(e.lho,true)!==0x04034b50)return Promise.reject(new Error('badentry'));
+ var nlen=dv.getUint16(e.lho+26,true);var elen=dv.getUint16(e.lho+28,true);
+ var start=e.lho+30+nlen+elen;var data=u8.subarray(start,start+e.csize);
+ if(e.method===0)return Promise.resolve(new Blob([data]));
+ if(e.method===8&&window.DecompressionStream){var ds=new DecompressionStream('deflate-raw');
+  return new Response(new Blob([data]).stream().pipeThrough(ds)).blob();}
+ return Promise.reject(new Error('method'));}
+var zi=document.getElementById('cs-rec-zip');
+zi.addEventListener('change',function(){var f=zi.files&&zi.files[0];var st=document.getElementById('cs-rec-zip-status');var out=document.getElementById('cs-rec-zip-out');
+ if(!f)return;out.innerHTML='';
+ if(f.size>500*1024*1024){st.textContent='That ZIP is over 500 MB. Export a smaller date range or media-only export, then try again.';return;}
+ st.textContent='Reading export locally \u2026';
+ f.arrayBuffer().then(function(buf){var entries;
+  try{entries=zipEntries(buf);}catch(e){st.textContent='That is not a readable ZIP export. Pick the ZIP file Meta gave you, unmodified.';return;}
+  var media=entries.filter(function(e){return /\.(mp4|mov|webm|m4v)$/i.test(e.name)&&e.usize>0;});
+  var photos=entries.filter(function(e){return /\.(jpe?g|png|webp)$/i.test(e.name);}).length;
+  if(!media.length){st.textContent='No videos found in this export ('+entries.length+' files, '+photos+' photos). Re-export including your media/reels, higher quality.';return;}
+  st.textContent='Found '+media.length+' video(s) and '+photos+' photo(s) in your export. Pick one to preview and save \u2014 all local.';
+  var ul=document.createElement('ul');out.appendChild(ul);
+  media.slice(0,50).forEach(function(e){var li=document.createElement('li');
+   var b=document.createElement('button');b.type='button';b.textContent='Open '+e.name.split('/').pop()+' ('+fmt(e.usize)+')';
+   b.addEventListener('click',function(){b.disabled=true;b.textContent='Opening \u2026';
+    zipExtract(buf,e).then(function(blob){var file=new File([blob],e.name.split('/').pop(),{type:'video/mp4'});
+     present(file,out,st);b.disabled=false;b.textContent='Open '+e.name.split('/').pop()+' ('+fmt(e.usize)+')';})
+    .catch(function(){st.textContent='Could not extract '+e.name+' in this browser. Unzip it on your device and use option 1.';b.disabled=false;});});
+   li.appendChild(b);ul.appendChild(li);});
+  if(media.length>50){var p=document.createElement('p');p.className='cs-rec-status';p.textContent='Showing first 50 of '+media.length+' videos.';out.appendChild(p);}
+ }).catch(function(){st.textContent='Could not read that ZIP. Try picking it again.';});});
+function apiCheck(){var pro=document.getElementById('cs-rec-pro').checked;var own=document.getElementById('cs-rec-own').checked;var con=document.getElementById('cs-rec-consent').checked;
+ var st=document.getElementById('cs-rec-api-status');
+ if(pro&&own&&con)st.textContent='You look eligible for Meta\u2019s official route (professional account you own/manage + consent, Standard Access). Blocker: CleanSave\u2019s Meta app is not yet approved/connected, so this cannot run yet. Options 1 and 2 work now.';
+ else if(!pro)st.textContent='Personal accounts cannot use Meta\u2019s API for this. Switch to a Business/Creator account first, or use options 1\u20132.';
+ else if(!own)st.textContent='Serving accounts you do not own/manage needs Meta App Review + Business Verification (Advanced Access) \u2014 not available. Ask the creator to share the original file (option 4).';
+ else st.textContent='Consent is required before any account connection. Options 1 and 2 need no account.';}
+['cs-rec-pro','cs-rec-own','cs-rec-consent'].forEach(function(id){document.getElementById(id).addEventListener('change',apiCheck);});
+document.getElementById('cs-rec-retry').addEventListener('click',function(){panel.style.display='none';
+ var u=document.getElementById('url');if(u){u.value='';u.focus();u.scrollIntoView({behavior:'smooth',block:'center'});}});
+})();
+</script>

@@ -1,0 +1,55 @@
+PASS / 200
+PASS / inline script hashes in CSP
+PASS / ads OFF no loader
+PASS /youtube-video-downloader 200
+PASS /youtube-video-downloader inline script hashes in CSP
+PASS /youtube-video-downloader ads OFF no loader
+PASS /facebook-video-downloader 200
+PASS /facebook-video-downloader inline script hashes in CSP
+PASS /facebook-video-downloader ads OFF no loader
+PASS /instagram-reels-downloader 200
+PASS /instagram-reels-downloader inline script hashes in CSP
+PASS /instagram-reels-downloader ads OFF no loader
+PASS /tiktok-video-downloader 200
+PASS /tiktok-video-downloader inline script hashes in CSP
+PASS /tiktok-video-downloader ads OFF no loader
+PASS /photo-tools 200
+PASS /photo-tools inline script hashes in CSP
+PASS /photo-tools ads OFF no loader
+PASS /blog 200
+PASS /blog inline script hashes in CSP
+PASS /blog ads OFF no loader
+PASS /faq 200
+PASS /faq inline script hashes in CSP
+PASS /faq ads OFF no loader
+PASS home recovery panel present
+PASS recovery panel has no password field
+PASS /lab 403 unauthenticated
+gated IG 422 {"error":"Instagram does not give our server a public video file for this post. It may be age/audience-restricted (only a logged-in account that passes Instagram age check can play it), private, deleted, or login-walled — we never ask for your password or cookies. Use Private Video Help below, save your own video in the Instagram app and upload the file to our free tools, or copy the link again fr
+PASS gated IG 422
+PASS gated IG structured restricted code
+PASS gated IG 4 recovery choices
+PASS recovery not counted direct download
+PASS gated IG consistent restriction wording
+eligible facebook 200 variants 1
+PASS eligible facebook resolves
+eligible tiktok 200 variants 1
+PASS eligible tiktok resolves
+eligible instagram 200 variants 1
+PASS eligible instagram resolves
+eligible youtube 200 variants 3
+PASS eligible youtube resolves
+PASS browser panel in DOM
+PASS panel hidden before 422
+PASS panel shows on restricted
+PASS no horizontal overflow 390 Safari UA
+PASS no CSP violations home+panel
+PASS original file import validated + preview/save
+PASS file preview + save copy present
+PASS fake video rejected by header check
+PASS export ZIP parsed locally, 1 video found
+PASS export video extracted + preview
+PASS Meta API eligible + honest blocker
+PASS Meta connect button disabled until approval
+PASS no horizontal overflow desktop
+RESULT ALL PASS

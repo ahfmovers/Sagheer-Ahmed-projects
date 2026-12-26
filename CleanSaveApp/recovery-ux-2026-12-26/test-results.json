@@ -1,0 +1,83 @@
+{
+  "/": {
+    "status": 200,
+    "hashOk": true,
+    "recovery": true
+  },
+  "/youtube-video-downloader": {
+    "status": 200,
+    "hashOk": true,
+    "recovery": true
+  },
+  "/facebook-video-downloader": {
+    "status": 200,
+    "hashOk": true,
+    "recovery": true
+  },
+  "/instagram-reels-downloader": {
+    "status": 200,
+    "hashOk": true,
+    "recovery": true
+  },
+  "/tiktok-video-downloader": {
+    "status": 200,
+    "hashOk": true,
+    "recovery": true
+  },
+  "/photo-tools": {
+    "status": 200,
+    "hashOk": true,
+    "recovery": false
+  },
+  "/blog": {
+    "status": 200,
+    "hashOk": true,
+    "recovery": false
+  },
+  "/faq": {
+    "status": 200,
+    "hashOk": true,
+    "recovery": false
+  },
+  "gated": {
+    "status": 422,
+    "code": "IG_PRIVATE",
+    "restricted": true,
+    "recovery": {
+      "choices": [
+        "import-original-file",
+        "import-instagram-export",
+        "meta-api-own-account",
+        "creator-remove-restriction"
+      ],
+      "directDownload": false,
+      "note": "Recovery/import is not a direct-link download. No password or cookies are ever requested."
+    },
+    "error": "Instagram does not give our server a public video file for this post. It may be age/audience-restricted (only a logged-in account that passes Instagram age check can play it), private, deleted, or login-walled — we never ask for your password or cookies. Use Private Video Help below, save your own video in the Instagram app and upload the file to our free tools, or copy the link again from the original post."
+  },
+  "eligible": {
+    "facebook": {
+      "status": 200,
+      "variants": 1
+    },
+    "tiktok": {
+      "status": 200,
+      "variants": 1
+    },
+    "instagram": {
+      "status": 200,
+      "variants": 1
+    },
+    "youtube": {
+      "status": 200,
+      "variants": 3
+    }
+  },
+  "browser": {
+    "fileStatus": "Ready: own-reel.mp4 · 29 KB · 160×120 · 2s. Processed locally, not uploaded.",
+    "fakeStatus": "That file’s contents do not look like a real video (header check failed). Pick the original video file.",
+    "zipStatus": "Found 1 video(s) and 1 photo(s) in your export. Pick one to preview and save — all local.",
+    "apiStatus": "You look eligible for Meta’s official route (professional account you own/manage + consent, Standard Access). Blocker: CleanSave’s Meta app is not yet approved/connected, so this cannot run yet. Options 1 and 2 work now.",
+    "cspViolations": []
+  }
+}
