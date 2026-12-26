@@ -13,7 +13,7 @@ Owner ask: one specific app that runs, rest of phone unaffected. Zero budget, no
 
 ## Fail-closed / honest status
 Browser stays blocked and UI shows **Not Connected** until IP check through tunnel returns country=US.
-No fake USA. WireGuard engine is an interface (`NotIntegratedEngine`) — integrating wireguard-android
+No fake USA. WireGuard engine integrated 26 Dec 2026 (tunnel 1.0.20250531 Apache-2.0); APK built+tested, see TEST-RESULTS. Earlier interface note superseded: wireguard-android
 GoBackend / iOS WireGuardKit is the next engineering step; prototype does not tunnel yet.
 Manual Facebook sign-in only. No hardcoded credentials, no token import/share, no CAPTCHA automation/bypass.
 Facebook may require reauthentication; respect it.
