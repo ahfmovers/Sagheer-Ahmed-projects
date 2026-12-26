@@ -1,0 +1,17 @@
+ig3 resolve 200 3741 variants 1 720p · 720×1280 
+ig3 dl 200 12241227 720p · 720×1280
+ig3 probe stream,h264,video,720,1280 stream,aac,audio format,63.572042  bytes 12241227
+yt1 resolve 200 1165 variants 2 240p MP4 (sound added on your device) mux|144p MP4 (sound added on your device) mux 
+yt1 dl 200 195278 144p MP4 (sound added on your device)
+yt1 ERROR terminated
+yt2 resolve 200 426 variants 6 1080p MP4 (sound added on your device) mux|720p MP4 (sound added on your device) mux|480p MP4 (sound added on your device) mux|360p MP4 (sound added on your device) mux|240p MP4 (sound added on your device) mux|144p MP4 (sound added on your device) mux 
+yt2 dl 200 244474 144p MP4 (sound added on your device)
+yt2 audio 200 603551
+yt2 probe stream,h264,video,256,144 stream,aac,audio format,37.200000  bytes 864538
+tt-vt resolve 200 3306 variants 1 576p · 576×1024 
+tt-vt dl 200 4413801 576p · 576×1024
+tt-vt probe stream,aac,audio stream,h264,video,576,1024 format,33.800000  bytes 4413801
+ig-public resolve 200 3625 variants 1 720p · 720×1280 
+ig-public dl 200 2910823 720p · 720×1280
+ig-public probe stream,h264,video,720,1280 stream,aac,audio format,61.647574  bytes 2910823
+yt-share resolve 200 532 variants 6 1080p MP4 (sound added on your device) mux|720p MP4 (sound added on your device) mux|480p MP4 (sound added on your device) mux|360p MP4 (sound added on your device) mux|240p MP4 (sound added on your device) mux|144p MP4 (sound added on your device) mux 
