@@ -1,0 +1,10 @@
+{
+  "hasDecompressionStream": "function",
+  "apiBtn": {
+    "disabled": true,
+    "text": "Connect with Meta — not yet available"
+  },
+  "originalFile": "Ready: own-reel.mp4 · 29 KB · 160×120 · 2s. Processed locally, not uploaded. | Save a copy (29 KB)Or open a free tool and pick this same file there: Converter · Trimmer · Splitter · Video to MP3 · Video to GIF",
+  "fakeFile": "That file’s contents do not look like a real video (header check failed). Pick the original video file.",
+  "zipImport": "Found 1 video(s) and 1 photo(s) in your export. Pick one to preview and save — all local. | Open own-reel.mp4 (29 KB)"
+}

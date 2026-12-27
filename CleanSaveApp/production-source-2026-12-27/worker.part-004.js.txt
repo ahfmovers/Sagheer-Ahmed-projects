@@ -1,0 +1,872 @@
+Rnw7F4Gj9oOttisc+nL5p19RRNldJEyfeZuEniY5GgtcwnjjtSsh1z5QOqqB1Tbn22wUx3ekDHCGnYfXcHO4ySEDHDu5BTScajm3sOmDpXROpWHZLZ9RajnEMYtkdRVzSdzeLj25xnHXlaQsG1610Nwr6XZZsylqWySGWWWNpD35PMta1xaOwZx3LdG07R0l42Q3LS9haI3tpI4qWMnAPRFpazPfu49q5s2Q7T7hsppblp+6aVq6iaWpMoYMwzNfgNLXAtO8OHDHeqqUVJNryMsx/V15rrhtgtF2qtNv0zXyVNJI+mLXNL3CUDpcEDny5ccLpHyqLnVW7ZJVso3OZ57VRUsrm8+jcSXD27oHtXPmunay1JtOsV91JYaqhNZJTOpqdkTndFA2XgHHGQeZOcHjyHBdbbUtJR640Pc7G57Yppmh8Ep5Mlad5hPdkYPcSrKskpQb6GEtma38lLSdqpdncN+NNBNdLhLLvzvaHOYxry0MBPIcMntJWD+WFpO1W76Hv1upoqasq5ZKepETQ0S4bvNcQPrDiM9eQsX0Rr/WmxWar0/eLC+akMpkbT1G8wMeebo5ACC08+seHFedtavWt9olPRX66WKppLLG50FFBFE8jeIy53Ebzs4A3sAdQ61OMJd7x52MNrGDrzZX/2a6Wz/iyn/wB2FlSxnZlG+LZ3pmOVjmSNttOHNcMEHoxwIWTLQlzZYiWQkRuLRlwHAd64r1LcLjcb9WVV1lldXdM4P3ycxkH1R9kDsXayxq7aF01d7j59cbPSzVecmQtwXflY4H2rpabewtJSc45ydTS7+FnKUpxzk8zY1XXC47P7dPdXPfN6bGSP9Z8Ydhrj28OtZwpIYo4YmRQsayNg3WtaMADsAU60Ks1Um5pYyc+tNVKkppYyxyWkNqXk/WfV1wq7tZqx1putQTJK0s34JXnm4t4FpPWRz54W4r1BV1VprILdVeZ1skL2Q1G4HdE8j0XYPA4ODhch2vXe07ZJebhTaooKq6QVEpkea0vkY93LfimGQAcDhy7gVKipZzB4ZU8dTy7pbdpmw6qp6htwe22Pk3GPilM1JK7nuuY71SQD1A88FdY7PdYU2rtCW/UfoU0c0JfO1zvRhezIkGT1Ag8excs6y13rXbc2jsNo06YqNkwmdHAHvDngEAySOADWjJ7F0dZNn77NsYk0bTVDfO5LfNA6cZDTNICXH8nedjwVtbDiuP2iKNTfvuadpdZXOTZroB93ulW7enrY2lrpscC5rA1xa0nr9HJ4lam26Xy56iv1Fc7xpOXTVd0DmHfa5pqN05DuLRkjOM8eYXsbLtaXXYpfbvQX7TVRLJVbjZIz+Dla5mcbjsEOac9XcVa7arxq/XtRbb9c9O1VvtckcsNugbG57i0EFzncM8SRxwBw4ciVfTjGM8Y28ckXlnWGrdOjWeyie0VB36ist7DG93VMGBzHfpALRfkoa1jsdJqmx3qQww0cT7m1rvqbgxM3x4NOPFdNaeaW6ftgcCHCliBBGCDuBcaeUHo+56Z2nXSoslPWeY3mJ04NPE5wxJwljO6OW8CcdhC1qOJ5ptk34mU+Tfb6jXW1q962urC5lK987M8hPLkNA/JZn4K28sK61FTrm0Wl3SGkpaMStjB9d8jyCR34aAt5eTzpJ+kdmNugqoujuFbmtqQRhwc/G60+DQ0e9Yr5TWzCv1jRUV807E6e8W9hifTtOHTQ5z6P4zTkgdYJ68KUasXWy+XIxjYxO1bYbta7HDZ6LZLVx22KMRCn3JS1zcYOR0XEnrJ5rFPJ/o7/AG7bTT1dNp+6Wu0Vrp45YpIJBHFE4FzWlxaAQ0huCV7Vp8ovVFltUdqvemHVV3gaIhNK6SFzyBjL2bpO924PFbT2B37aFqFt0r9cUTKe1zu6Si6SLoZQSeLWt59GB1u457VKbcItYW/vC3NvgcERFpEznnyl6+5C82yg35GWt0Bla0HDZJN4g57cDHDvVr5NtfcW6orKCJ0jra6mMkrCSWxvBAaR2E8R34W/r7Y7ZfqTzW8UUNXBnIbK3OD2g8wfBSWDT1p09TOgs1BBRxuOXCNuC4955ldZahTVn6Pwb+P8nWWoU1Z+j8G/j/J6qdaIVyTknHPlVtdctsFvoYXBsvmdPA0nPoufI7B+IXs/vCbS2nDdaRboPVXVIWP+Ua24x7cX3Cjt9TUto2Uj2Yhe5jywB2MgcsrI/wCyL1sBx0bTf7Ko/Yug+Pu48BXtl5OiNntnrtPaLtFqu1X57X0sIZNUb7ndI7JOcu4nn1rkrye7JbtQ7bK36UpY6qGmbU1bI5GhzOkEmGkg8DjeJ8V07sh1bc9aaKF4vNuZbql00sYhY14G63GDh3HjxWgvJMtlXDtLvVTV0lTE0UUgD5YnNBJlb1kKinlRmSfQyTywrBbYNOWO601HBDX+eebGSOMNL4zG52HY54LRjs4rbWxFz3bI9JOkcS76PiGT2Y4fBa98r+nqqrRdkZR0887hcd5wijc8gdE/jwHetibFYpIdk+lYp43xyNoIw5rwQQcdYKxJ5ox+I6s548l15O22+jtpar/ftU3leXWqr9f2Wwve6OggpmSNBPomSV5aX+wAD39qk8l0D9+2+gf4LVf79q2Z5TWy+t1pb6O86ei6a829hifTggGeEnOGk/WackDrye5Xyko105eBhLbY2jprR9j09p6GzW620raJkYY8Oia7pTji55I9InmSVypq6gptnHlK2wabaIKaSqppRAzlG2Y7skYHYckgdWQvSs3lA6z01aorNfNNCquNMwQslqWywyOxwG+zHpHvGMq+2P6B1PrfaM3XuuaaWmp45hVRtnjLHTyDhG1jDxbG3gcnsGM8SoQi6fE5vYPfkbX8pLSR1TsyrX0zN6vtZ8+gxzIaDvt9rM+0BYJ5PO0iCg2MXttxkBm01G+VjXHi+J+XRgfn5b7l0c9jXsLXgOa4YIIyCvn5tWsNboLXWoLBSuljt9U4PjY3lNTucHxjvw4Y8WqNDFSPdy+JmW25tfySNPTXnVd81ncwZHwl0Mbz9aeX0pHexpx+cur1g+xfSg0bs5tFrkYG1hj84qj2zP8ASdnw4N9izhVVp8c20ZSwgiIqjIREQBERAEREAREQBERAEREAREQBRCgohAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQAqCiVBAFBRUqAlcoKdQwpGckuFEBTYUQFjIIAKKjhFgwQwooiAIiIAiIgCIiAKGO8qKIAiIgCkEbA8vDQHHm7HEqdEAREQBERAMIiIAoYUUQBERASyRtkbuva1zexwyFEAAADgByCiiAKR0THPa9zGl7eTiOI9qnRAEREBJJGyQAPa1wHEBwypsKKIAiIgCIiAIiIAoOaHtLXAFp5g8QoogJI42Rt3Y2tY3saMBToiApyQxyFpkYxxbyLmg48FPhRRAEREAREQEhjY54e5jS4ciRxCnREAREQBERAEREAUMd5UUQBQwoogILTW3XatedAXGiorNZY60VdM6Q1EokLY372APRGDyzjK3MoEA8xlSg0nlrIZzP5KOhrxSXi6atvdLPSMqITBTNnYWPmL3hz37p4hvAAduSumMKOEWalR1JcTMJYJHRtc5rnNaXDkSMkeCnRFAyYDtn1vXaC0tDdbbaxcpX1LYXREuAa0tcS4loJ6h71z7s10/qLa1tcbq7U9vkhtEErah5fG5sR3B+Dhj3uLhkAk+OeJXX5GeaAY5K2FXgTSW5hrIAUURVGQiIgCIiAIiIAiIgCIiAIiIAiIgCIiAKIUFEIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAFMIiAYUMKKICXdUcKKICGEwoogGEwiIBhMIiAYTCIgIYUcIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGEwiIBhMIiAYTCIgGECIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA//Z";
+function csB64Bytes(b64) { const bin = atob(b64); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+function csFinalLogoResponse(kind) {
+  const map = { logo: [CS_FINAL_LOGO_B64, "image/webp"], icon: [CS_FINAL_ICON_B64, "image/png"], og: [CS_FINAL_OG_B64, "image/jpeg"] };
+  const [data, type] = map[kind];
+  return secure(new Response(csB64Bytes(data), { headers: { "content-type": type, "cache-control": "public, max-age=86400, immutable" } }));
+}
+function secure(r, url) {
+  const h = new Headers(r.headers);
+  for (const [k, v] of Object.entries(SEC)) h.set(k, v);
+  if (url) h.set("content-security-policy", cspFor(url.pathname, [], []));
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
+
+// ---- P2 CSP: runtime SHA-256 hashes of final inline script/style (no unsafe-inline
+// for script or style elements; style attributes keep 'unsafe-inline' — see README).
+// Hash (not nonce) because HTML is publicly cacheable / SW-precached.
+var CS_PASTE_CSS = ".pasteWrap{position:relative!important;flex:1 1 220px!important;min-width:0!important;display:flex!important;width:auto!important}.pasteWrap>input{flex:1 1 auto!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;padding-right:92px!important}.pasteWrap>button.pasteBtn{position:absolute!important;right:6px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;width:76px!important;max-width:76px!important;min-width:0!important;height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 76px!important;margin:0!important;padding:0 8px!important;border:1px solid #3b4a73!important;border-radius:999px!important;background:#1b2440!important;background-image:none!important;color:#fff!important;font-size:13px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;box-shadow:none!important;cursor:pointer!important;white-space:nowrap!important;overflow:hidden!important;z-index:2!important;-webkit-appearance:none!important;appearance:none!important}.pasteWrap>button.pasteBtn:hover,.pasteWrap>button.pasteBtn:focus-visible,.pasteWrap>button.pasteBtn:active{background:#24315a!important;transform:translateY(-50%)!important;box-shadow:none!important;outline:2px solid #38b6ff!important;outline-offset:1px!important}.pasteWrap>button.pasteBtn:disabled{opacity:.6!important;cursor:wait!important;transform:translateY(-50%)!important}.pasteMsg{flex-basis:100%;font-size:13px;color:#fbbf24;margin:2px 0 0;text-align:left}@media(max-width:640px){.pasteWrap{flex-basis:100%!important;width:100%!important}.pasteWrap>button.pasteBtn{width:76px!important;max-width:76px!important;padding:0 8px!important;font-size:13px!important}}";
+var CS_P2_TOUCH_CSS = "a:focus-visible, button:focus-visible, input:focus-visible,\nselect:focus-visible, textarea:focus-visible, summary:focus-visible,\n[role=\"button\"]:focus-visible, [tabindex]:focus-visible {\n  outline: 3px solid #a21caf;\n  outline-offset: 2px;\n}\n\n.input-wrap:focus-within {\n  outline: 3px solid #a21caf;\n  outline-offset: 2px;\n}\n.input-wrap input:focus-visible {\n  outline: none; \n}\n\n\n.menu-btn {\n  width: 44px !important;\n  height: 44px !important;\n  flex: 0 0 44px !important;\n  min-width: 44px;\n  min-height: 44px;\n}\n\n\na.logo {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;\n}\n\n\n.paste-btn {\n  min-height: 44px !important;\n  padding: 11px 16px !important;\n}\n\n\n.clear {\n  min-width: 44px;\n  min-height: 44px;\n  padding: 0;\n}\n\n\n@media (max-width: 640px) {\n  .tool { grid-template-columns: 54px 1fr 44px; }\n  .tool > a {\n    min-width: 44px;\n    min-height: 44px;\n    display: grid;\n    place-items: center;\n  }\n}\n\n\n.foot a {\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  margin: 2px 0;\n}\n\n\nfooter > a[href=\"/cookie-policy\"] {\n  display: inline-flex;\n  align-items: center;\n  min-width: 44px;\n  min-height: 44px;\n  padding: 0 4px;\n}\n\n\n.cs-bottom-nav a {\n  min-height: 44px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n}\n\n\n@media (min-width: 641px) {\n  .links a {\n    min-width: 44px;\n    text-align: center;\n  }\n}\n\n\n.admin-login {\n  min-width: 44px;\n  min-height: 44px;\n}\n\n\n\na:focus-visible, button:focus-visible, input:focus-visible,\nselect:focus-visible, textarea:focus-visible, summary:focus-visible,\n[role=\"button\"]:focus-visible, [tabindex]:focus-visible {\n  outline: 3px solid #a21caf;\n  outline-offset: 2px;\n}\n\n\n.wrap > p:first-child > a,\np.small > a {\n  display: inline-flex;\n  align-items: center;\n  min-width: 44px;\n  min-height: 44px;\n  padding: 0 4px;\n}\n\n\ninput[type=\"checkbox\"] {\n  width: 44px;\n  height: 44px;\n  min-width: 44px;\n  min-height: 44px;\n  vertical-align: middle;\n  accent-color: #a21caf;\n}\nlabel:has(input[type=\"checkbox\"]) {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 44px;\n}\n\n\n.cs-bottom-nav a {\n  min-height: 44px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n}\n/* P2 extras: guide inbound links + paste.js button (36px -> 44px) */\n.cs-guide-link a,.cs-guide-links a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0 4px}\n.pasteWrap>button.pasteBtn{height:44px!important;min-height:44px!important;max-height:44px!important}\n";
+function csCspClass(pathname) {
+  if (/^\/photo-tools(\.html)?$/.test(pathname)) return "photo";
+  if (/^\/(index\.html)?$/.test(pathname) || pathname === "/youtube-video-downloader" ||
+      /^\/(video-splitter|video-trimmer|video-compressor|video-to-mp3|video-to-gif|video-thumbnail-extractor|video-merger|video-converter|video-watermark)(\.html)?$/.test(pathname) ||
+      /^\/(ffmpeg|ffmpeg-util|ffmpeg-core)\//.test(pathname)) return "ffmpeg";
+  return "default";
+}
+function cspFor(pathname, jsHashes, cssHashes) {
+  const cls = csCspClass(pathname || "/");
+  const script = ["'self'", ...(cls !== "default" ? ["'wasm-unsafe-eval'", "blob:"] : []),
+    ...(cls === "photo" ? ["https://cdn.jsdelivr.net"] : []), ...(jsHashes || [])].join(" ");
+  const connect = ["'self'", ...(cls !== "default" ? ["blob:"] : []),
+    ...(cls === "photo" ? ["https://cdn.jsdelivr.net", "https://staticimgly.com"] : [])].join(" ");
+  const css = ((cssHashes || []).length ? " " + cssHashes.join(" ") : "");
+  // P2.2 option B: mirror style hashes into style-src too — Safari reportedly
+  // parses but does not apply style-src-elem, so it falls back to style-src;
+  // modern browsers keep the narrower style-src-elem. No unsafe-inline added.
+  return "default-src 'self'; script-src " + script + "; script-src-attr 'none'; " +
+    "style-src 'self'" + css + "; style-src-elem 'self'" + css +
+    "; style-src-attr 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src " + connect +
+    "; frame-src 'none'; media-src 'self' blob:; font-src 'self' data:; manifest-src 'self'; worker-src 'self'" +
+    (cls !== "default" ? " blob:" : "") +
+    "; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" +
+    (cls === "default" ? "; upgrade-insecure-requests" : "");
+}
+async function csHashB64(text) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return "'sha256-" + btoa(String.fromCharCode(...new Uint8Array(b))) + "'";
+}
+async function hashInline(html) {
+  const js = [], css = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/\bsrc\s*=/.test(m[1]) || /type\s*=\s*["'](application\/ld\+json|application\/json)["']/.test(m[1])) continue;
+    if (m[2]) js.push(await csHashB64(m[2]));
+  }
+  for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    if (m[1]) css.push(await csHashB64(m[1]));
+  }
+  return { js: [...new Set(js)], css: [...new Set(css)] };
+}
+// Final-HTML CSP for routes that bypass the ASSETS transform (embedded pages,
+// owner-login, lab). opts.touch injects P2 touch/focus CSS (never on lab/login).
+async function withHashCSP(res, url, opts) {
+  const ct = res.headers.get("content-type") || "";
+  if (!ct.includes("text/html") || res.status !== 200) return res;
+  let html = await res.text();
+  const usesPaste = html.includes("paste.js");
+  if (usesPaste && !html.includes('id="cs-paste-css"')) {
+    const st = '<style id="cs-paste-css">' + CS_PASTE_CSS +
+      ".pasteWrap>button.pasteBtn{height:44px!important;min-height:44px!important;max-height:44px!important}</style>";
+    html = html.includes("</head>") ? html.replace("</head>", st + "</head>") : st + html;
+  }
+  if (opts && opts.touch && !html.includes('id="cs-p2-touch"')) {
+    const st = '<style id="cs-p2-touch">' + CS_P2_TOUCH_CSS + "</style>";
+    html = html.includes("</body>") ? html.replace("</body>", st + "</body>") : html + st;
+  }
+  const h = new Headers(res.headers);
+  const hashes = await hashInline(html);
+  // paste.js (asset) injects this exact <style> at runtime; /paste.js is also
+  // worker-patched to drop that injection, this hash is belt-and-braces if the
+  // asset text ever differs from the strip pattern.
+  if (usesPaste) hashes.css.push(await csHashB64(CS_PASTE_CSS));
+  h.set("content-security-policy", cspFor(url.pathname, hashes.js, [...new Set(hashes.css)]));
+  h.delete("content-length"); h.delete("etag");
+  return new Response(html, { status: res.status, headers: h });
+}
+__name(secure, "secure");
+function json(obj, status = 200) {
+  return secure(new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } }));
+}
+__name(json, "json");
+function platformOf(u) {
+  const h = u.hostname;
+  if (/tiktok/.test(h)) return "tiktok";
+  if (/instagram/.test(h)) return "instagram";
+  if (/youtube|youtu\.be/.test(h)) return "youtube";
+  return "facebook";
+}
+__name(platformOf, "platformOf");
+function allowed(host, list) {
+  return list.some((r) => r.test(host));
+}
+__name(allowed, "allowed");
+function rate(ip) {
+  const now = Date.now();
+  if (hits.size > 1e4) {
+    for (const [k, v] of hits) if (!v.some((t) => now - t < 6e4)) hits.delete(k);
+  }
+  const a = (hits.get(ip) || []).filter((t) => now - t < 6e4);
+  a.push(now);
+  hits.set(ip, a);
+  return a.length <= 60;
+}
+__name(rate, "rate");
+function unescape(s) {
+  return s.replace(/\\u002F/gi, "/").replace(/\\u0026/gi, "&").replace(/\\\//g, "/").replace(/&amp;/g, "&").replace(/\\"/g, '"');
+}
+__name(unescape, "unescape");
+function clean(u) {
+  try {
+    return unescape(u);
+  } catch {
+    return u;
+  }
+}
+__name(clean, "clean");
+var NAMED_ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", copy: "(c)", reg: "", trade: "", hellip: "...", mdash: "-", ndash: "-", lsquo: "'", rsquo: "'", ldquo: '"', rdquo: '"', laquo: '"', raquo: '"' };
+function decodeEntities(s) {
+  return String(s ?? "").replace(/&#x([0-9a-fA-F]+);?/g, (_, h) => {
+    try {
+      return String.fromCodePoint(parseInt(h, 16));
+    } catch {
+      return " ";
+    }
+  }).replace(/&#(\d+);?/g, (_, d) => {
+    try {
+      return String.fromCodePoint(parseInt(d, 10));
+    } catch {
+      return " ";
+    }
+  }).replace(/&([a-zA-Z][a-zA-Z0-9]+);/g, (m, n) => NAMED_ENT[n.toLowerCase()] ?? " ");
+}
+__name(decodeEntities, "decodeEntities");
+function sanitizeFilename(raw, fallback = "video") {
+  let s = String(raw ?? "");
+  for (let i = 0; i < 3 && /&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/.test(s); i++) s = decodeEntities(s);
+  s = s.replace(/\\u\{[0-9a-fA-F]+\}/g, " ").replace(/\\u[0-9a-fA-F]{4}/g, " ").replace(/\uFFFD/g, " ").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\b[xu]fffd\b/gi, " ").replace(/[^A-Za-z0-9-_ ]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60).trim().replace(/[. ]+$/, "");
+  if (!s || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(s)) return fallback;
+  return s;
+}
+__name(sanitizeFilename, "sanitizeFilename");
+function contentDisposition(rawName) {
+  const file = sanitizeFilename(rawName) + ".mp4";
+  const utf8 = encodeURIComponent(file).replace(/['()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  return `attachment; filename="${file}"; filename*=UTF-8''${utf8}`;
+}
+__name(contentDisposition, "contentDisposition");
+function qualityOf(w, h) {
+  return w && h ? Math.min(w, h) : h || w || null;
+}
+__name(qualityOf, "qualityOf");
+function resolutionLabel(w, h, fallback) {
+  const q = qualityOf(w, h);
+  return q ? `${q}p \xB7 ${w}\xD7${h}` : fallback;
+}
+__name(resolutionLabel, "resolutionLabel");
+function jsonArray(html, key) {
+  const out = [];
+  let i = 0;
+  while (true) {
+    const at = html.indexOf(`"${key}"`, i);
+    if (at < 0) break;
+    i = at + key.length + 2;
+    const open = html.indexOf("[", at);
+    if (open < 0 || open - at > 40) continue;
+    let depth = 0, inStr = false, esc = false;
+    for (let j = open; j < html.length && j - open < 2e5; j++) {
+      const c = html[j];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === "\\") esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === "[" || c === "{") depth++;
+      else if (c === "]" || c === "}") {
+        depth--;
+        if (depth === 0) {
+          try {
+            const v = JSON.parse(html.slice(open, j + 1).replace(/\\\//g, "/"));
+            if (Array.isArray(v)) out.push(...v);
+          } catch {
+          }
+          break;
+        }
+      }
+    }
+  }
+  return out;
+}
+__name(jsonArray, "jsonArray");
+function jsonArrayPos(html, key) {
+  const out = [];
+  let i = 0;
+  while (true) {
+    const at = html.indexOf(`"${key}"`, i);
+    if (at < 0) break;
+    i = at + key.length + 2;
+    const open = html.indexOf("[", at);
+    if (open < 0 || open - at > 40) continue;
+    let depth = 0, inStr = false, esc = false;
+    for (let j = open; j < html.length && j - open < 2e5; j++) {
+      const c = html[j];
+      if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inStr = false; continue; }
+      if (c === '"') inStr = true;
+      else if (c === "[" || c === "{") depth++;
+      else if (c === "]" || c === "}") {
+        depth--;
+        if (depth === 0) {
+          try { const v = JSON.parse(html.slice(open, j + 1).replace(/\\\//g, "/")); if (Array.isArray(v)) out.push({ at, items: v }); } catch {}
+          break;
+        }
+      }
+    }
+  }
+  return out;
+}
+__name(jsonArrayPos, "jsonArrayPos");
+// Wrong-video guard: positions of video-id mentions in page JSON/URLs, so a
+// variant is only accepted when the nearest preceding id is the requested one.
+function fbIdContexts(html) {
+  const out = [];
+  const t = String(html || "").replace(/\\\//g, "/");
+  for (const m of t.matchAll(/"(?:video_id|videoID|story_fbid|target_id|media_id|id)"\s*:\s*"?(\d{8,20})/g)) out.push({ pos: m.index, id: m[1] });
+  for (const m of t.matchAll(/\/(?:reel|videos?|watch)\/(\d{8,20})/g)) out.push({ pos: m.index, id: m[1] });
+  for (const m of t.matchAll(/[?&](?:v|video_id)=(\d{8,20})/g)) out.push({ pos: m.index, id: m[1] });
+  return out.sort((a, b) => a.pos - b.pos);
+}
+__name(fbIdContexts, "fbIdContexts");
+function extract(html, platform, targetId = "", finalUrl = "") {
+  const variants = [];
+  const seen = /* @__PURE__ */ new Set();
+  const meta = /* @__PURE__ */ __name((prop) => {
+    const m = html.match(new RegExp(`<meta[^>]+property=["']${prop}["'][^>]+content=["']([^"']+)["']`, "i")) || html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+property=["']${prop}["']`, "i"));
+    return m ? m[1] : null;
+  }, "meta");
+  const fbGuard = platform === "facebook";
+  const ogUrl = meta("og:url") || "";
+  const ogUrlId = fbGuard ? (fbVideoIds(ogUrl)[0] || "") : "";
+  const ogTied = !!(fbGuard && targetId && ogUrlId === targetId);
+  const finalTied = !!(fbGuard && targetId && String(finalUrl || "").includes(targetId));
+  const idCtx = fbGuard && targetId ? fbIdContexts(html) : [];
+  const tiedAt = (pos, isOg) => {
+    if (!fbGuard) return true;
+    if (!targetId) return false;
+    if (isOg) return ogTied;
+    let prev = null;
+    for (const c of idCtx) { if (c.pos <= pos) prev = c; else break; }
+    if (prev && prev.id === targetId && pos - prev.pos <= 12000) return true;
+    const nxt = idCtx.find((c) => c.pos > pos);
+    return !!(nxt && nxt.id === targetId && nxt.pos - pos <= 2000 && (!prev || prev.id === targetId));
+  };
+  const ogW = parseInt(meta("og:video:width")) || null, ogH = parseInt(meta("og:video:height")) || null;
+  let duration = parseFloat(meta("og:video:duration")) || null;
+  if (!duration) {
+    const m = html.match(/"(?:duration|video_duration|durationSeconds)"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)/);
+    if (m) duration = parseFloat(m[1]) || null;
+  }
+  if (duration > 1e4) duration = Math.round(duration / 1e3);
+  const add = /* @__PURE__ */ __name((url, label, width = null, height = null, watermark = null, bitrate = null, pos = 0, isOg = false) => {
+    if (!url) return;
+    if (fbGuard && !tiedAt(pos, isOg)) return;
+    if (platform === "tiktok" && targetId) {
+      const before = html.slice(Math.max(0, pos - 30000), pos);
+      const ids = [...before.matchAll(/"id"\s*:\s*"(\d{15,25})"/g)];
+      const lastId = ids.length ? ids[ids.length - 1][1] : "";
+      if (lastId && lastId !== targetId) return;
+    }
+    url = clean(url);
+    if (!/^https:\/\//.test(url) || seen.has(url)) return;
+    try {
+      const h = new URL(url).hostname;
+      if (!allowed(h, MEDIA_HOSTS)) return;
+    } catch {
+      return;
+    }
+    seen.add(url);
+    width = +width || null;
+    height = +height || null;
+    const quality = qualityOf(width, height);
+    variants.push({ url, label: resolutionLabel(width, height, label), resolution: quality ? quality + "p" : null, quality, width, height, format: "MP4", watermark, bitrate: +bitrate || null, size: null });
+  }, "add");
+  for (const grp of jsonArrayPos(html, "video_versions")) for (const v of grp.items) if (v && typeof v === "object") add(v.url, "MP4", v.width, v.height, null, null, grp.at);
+  for (const grp of jsonArrayPos(html, "representations")) for (const v of grp.items) {
+    if (!v || typeof v !== "object") continue;
+    if (v.mime_type && !/video/i.test(v.mime_type)) {
+      if (v.base_url) seen.add(clean(v.base_url));
+      continue;
+    }
+    add(v.base_url || v.url, "MP4", v.width, v.height, null, v.bandwidth || v.bitrate, grp.at);
+  }
+  for (const grp of jsonArrayPos(html, "bitrateInfo")) for (const v of grp.items) {
+    if (!v || typeof v !== "object") continue;
+    const urls = v.PlayAddr?.UrlList || v.UrlList || [];
+    if (urls[0]) add(urls[0], "MP4", v.Width || v.width, v.Height || v.height, false, v.Bitrate || v.bitrate, grp.at);
+  }
+  for (const m of html.matchAll(/<meta[^>]+property=["']og:video(?::secure_url)?["'][^>]+content=["']([^"']+)["']/gi)) add(m[1], "MP4 \u2014 source quality", null, null, null, null, m.index, true);
+  for (const m of html.matchAll(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:video(?::secure_url)?["']/gi)) add(m[1], "MP4 \u2014 source quality", null, null, null, null, m.index, true);
+  for (const m of html.matchAll(/"(?:hd_src|hd_src_no_ratelimit|browser_native_hd_url|playable_url_quality_hd)":"([^"]+)"/g)) add(m[1], "HD MP4 \u2014 best source quality", null, null, null, null, m.index);
+  for (const m of html.matchAll(/"(?:sd_src|sd_src_no_ratelimit|browser_native_sd_url)":"([^"]+)"/g)) add(m[1], "SD MP4 \u2014 smaller file", null, null, null, null, m.index);
+  for (const m of html.matchAll(/"(?:progressive_url|base_url)":"([^"]+\.mp4[^"]*)"/g)) add(m[1], "MP4 \u2014 source quality", null, null, null, null, m.index);
+  for (const m of html.matchAll(/"playable_url":"([^"]+)"/g)) add(m[1], "MP4 \u2014 source quality", null, null, null, null, m.index);
+  for (const m of html.matchAll(/"video_url":"([^"]+)"/g)) add(m[1], "MP4 \u2014 source quality", null, null, null, null, m.index);
+  for (const m of html.matchAll(/"contentUrl"\s*:\s*"([^"]+\.mp4[^"]*)"/g)) add(m[1], "MP4 \u2014 source quality", null, null, null, null, m.index);
+  const ttDims = html.match(/"width":(\d{3,4}),"height":(\d{3,4}),"ratio":"[^"]*"/) || html.match(/"video":\{[^}]{0,600}?"width":(\d{3,4}),"height":(\d{3,4})/);
+  for (const m of html.matchAll(/"playAddr":"([^"]+)"/g)) add(m[1], "MP4 \u2014 best source quality (no watermark)", ttDims ? +ttDims[1] : null, ttDims ? +ttDims[2] : null, false, null, m.index);
+  for (const m of html.matchAll(/"downloadAddr":"([^"]+)"/g)) add(m[1], "MP4 (may have watermark)", null, null, true, null, m.index);
+  if (!variants.length) {
+    for (const m of html.matchAll(/https:\\?\/\\?\/[^"'\s]+\.mp4[^"'\s]*/g)) add(m[0], "MP4 \u2014 source quality", null, null, null, null, m.index);
+  }
+  const rank = /* @__PURE__ */ __name((v) => v.watermark === false ? 2 : v.watermark === true ? 0 : 1, "rank");
+  const byKey = /* @__PURE__ */ new Map();
+  for (const v of variants) {
+    const key = v.width && v.height ? `${v.width}x${v.height}|${v.watermark === true ? "wm" : ""}` : /HD/.test(v.label) ? "hd" : /SD/.test(v.label) ? "sd" : v.watermark === true ? "wm" : "source";
+    const cur = byKey.get(key);
+    if (!cur || rank(v) > rank(cur) || rank(v) === rank(cur) && (v.bitrate || 0) > (cur.bitrate || 0)) byKey.set(key, v);
+  }
+  const list = [...byKey.values()].sort((a, b) => (b.width || 0) * (b.height || 0) - (a.width || 0) * (a.height || 0) || (/HD/.test(b.label) ? 2 : /SD/.test(b.label) ? 0 : 1) - (/HD/.test(a.label) ? 2 : /SD/.test(a.label) ? 0 : 1) || rank(b) - rank(a));
+  const metaTied = !fbGuard || ogTied || (finalTied && !ogUrlId);
+  let title = metaTied ? (meta("og:title") || "video") : "Facebook video";
+  let thumb = metaTied ? meta("og:image") : null;
+  const jsonStr = (re) => { const m = html.match(re); if (!m) return ""; try { return JSON.parse('"' + m[1] + '"'); } catch { return clean(m[1]); } };
+  if (platform === "tiktok") {
+    const desc = jsonStr(/"shareMeta"\s*:\s*\{[^}]*"desc"\s*:\s*"((?:[^"\\]|\\.)*)"/) || jsonStr(/"itemStruct"\s*:\s*\{[^}]*?"desc"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+    const shareTitle = jsonStr(/"shareMeta"\s*:\s*\{\s*"title"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+    if (desc) title = desc; else if (shareTitle) title = shareTitle;
+    thumb = thumb || jsonStr(/"originCover"\s*:\s*"((?:[^"\\]|\\.)*)"/) || jsonStr(/"cover"\s*:\s*"(https:(?:[^"\\]|\\.)*)"/) || null;
+  }
+  if (platform === "instagram") {
+    if (!thumb) thumb = jsonStr(/"display_url"\s*:\s*"((?:[^"\\]|\\.)*)"/) || jsonStr(/"thumbnail_src"\s*:\s*"((?:[^"\\]|\\.)*)"/) || null;
+    if (title === "video") { const cap = jsonStr(/"caption"\s*:\s*\{[^}]*"text"\s*:\s*"((?:[^"\\]|\\.)*)"/); if (cap) title = cap; }
+  }
+  return { title: decodeEntities(clean(title)).replace(/\uFFFD/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) || "video", thumbnail: thumb ? clean(thumb) : null, duration: duration || null, variants: list.slice(0, 8) };
+}
+__name(extract, "extract");
+async function probeVariantSizes(variants, { referer = "", cookie = "" } = {}) {
+  await Promise.all(variants.map(async (v) => {
+    if (v.size || !v.url) return;
+    let uu;
+    try {
+      uu = new URL(v.url);
+    } catch {
+      return;
+    }
+    if (uu.protocol !== "https:" || !allowed(uu.hostname, MEDIA_HOSTS)) return;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3500);
+    try {
+      const hdrs = { "user-agent": UA, "referer": referer || "https://www.tiktok.com/", "range": "bytes=0-0" };
+      if (cookie && /(^|\.)(facebook|instagram|tiktok)\.com$/i.test(uu.hostname)) hdrs.cookie = cookie;
+      const r = await safeFetch(uu.href, { headers: hdrs, signal: ctrl.signal }, MEDIA_HOSTS);
+      const cr = r.headers.get("content-range");
+      const total = cr ? parseInt(cr.split("/")[1], 10) : r.status === 200 ? parseInt(r.headers.get("content-length") || "", 10) : NaN;
+      if (Number.isFinite(total) && total > 0) v.size = total;
+      try {
+        await r.body?.cancel();
+      } catch {
+      }
+    } catch {
+    } finally {
+      clearTimeout(timer);
+    }
+  }));
+  return variants;
+}
+__name(probeVariantSizes, "probeVariantSizes");
+var PUBLIC_MAX_QUALITY = 1080;
+function capVariants(variants, isAdmin) {
+  if (isAdmin) return variants;
+  return variants.filter((v) => !(v.quality > PUBLIC_MAX_QUALITY));
+}
+__name(capVariants, "capVariants");
+function parseTkhdDimensions(buf) {
+  const b = new Uint8Array(buf);
+  let best = null;
+  for (let i = 4; i + 8 < b.length; i++) {
+    if (b[i] === 116 && b[i + 1] === 107 && b[i + 2] === 104 && b[i + 3] === 100) {
+      const size = (b[i - 4] << 24 | b[i - 3] << 16 | b[i - 2] << 8 | b[i - 1]) >>> 0;
+      if (size < 16 || i - 4 + size > b.length) continue;
+      const end = i - 4 + size;
+      const w = ((b[end - 8] << 24 | b[end - 7] << 16 | b[end - 6] << 8 | b[end - 5]) >>> 0) / 65536;
+      const h = ((b[end - 4] << 24 | b[end - 3] << 16 | b[end - 2] << 8 | b[end - 1]) >>> 0) / 65536;
+      if (w >= 16 && h >= 16 && w <= 7680 && h <= 7680 && (!best || w * h > best.width * best.height)) best = { width: Math.round(w), height: Math.round(h) };
+    }
+  }
+  return best;
+}
+__name(parseTkhdDimensions, "parseTkhdDimensions");
+async function probeVariantDimensions(variants, { referer = "", cookie = "", platform = "" } = {}) {
+  if (variants[0]?.platform === "youtube" || platform === "youtube") return variants;
+  await Promise.all(variants.map(async (v) => {
+    if (v.kind === "audio" || !v.url) return;
+    let uu;
+    try { uu = new URL(v.url); } catch { return; }
+    if (uu.protocol !== "https:" || !allowed(uu.hostname, MEDIA_HOSTS)) return;
+    let dims = null;
+    for (const range of ["bytes=0-524287", "bytes=-524288"]) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4e3);
+      try {
+        const hdrs = { "user-agent": UA, "referer": referer || "https://www.tiktok.com/", "range": range };
+        if (cookie && /(^|\.)(facebook|instagram|tiktok)\.com$/i.test(uu.hostname)) hdrs.cookie = cookie;
+        const r = await safeFetch(uu.href, { headers: hdrs, signal: ctrl.signal }, MEDIA_HOSTS);
+        if (r.ok || r.status === 206) dims = parseTkhdDimensions(await r.arrayBuffer());
+      } catch {} finally { clearTimeout(timer); }
+      if (dims) break;
+    }
+    if (dims) {
+      v.width = dims.width; v.height = dims.height;
+      v.quality = qualityOf(dims.width, dims.height);
+      v.resolution = v.quality + "p";
+      v.label = resolutionLabel(dims.width, dims.height, v.label);
+      v.dimsVerified = true;
+    } else if (platform === "facebook") {
+      // Claimed FB dims (og/hd) proved false (1080p label, 360p file):
+      // never show an unverified resolution for Facebook.
+      v.width = null; v.height = null; v.quality = null; v.resolution = null;
+      v.label = /HD/.test(v.label) ? "HD MP4 \u2014 best source quality" : /SD/.test(v.label) ? "SD MP4 \u2014 smaller file" : "MP4 \u2014 source quality";
+      v.dimsVerified = false;
+    }
+  }));
+  // Dedupe by verified dimensions, sort best first
+  const seen = new Set(); const out = [];
+  for (const v of [...variants].sort((a,b)=>(b.width||0)*(b.height||0)-(a.width||0)*(a.height||0))) {
+    const k = v.width && v.height ? v.width+"x"+v.height : v.url;
+    if (seen.has(k)) continue; seen.add(k); out.push(v);
+  }
+  variants.length = 0; variants.push(...out);
+  return variants;
+}
+__name(probeVariantDimensions, "probeVariantDimensions");
+async function safeFetch(target, opts, hosts) {
+  let cur = target;
+  const redirects = [];
+  const jar = new Map();
+  const collect = (r) => { try { const all = r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get("set-cookie")].filter(Boolean);
+    for (const c of all) for (const part of String(c).split(/,(?=[^;,]+=)/)) { const kv = part.split(";")[0].trim(); const eq = kv.indexOf("="); if (eq > 0) jar.set(kv.slice(0, eq), kv); } } catch {} };
+  for (let hop = 0; hop <= 5; hop++) {
+    const u = new URL(cur);
+    u.username = "";
+    u.password = "";
+    u.hash = "";
+    if (u.protocol !== "https:" || (u.port && u.port !== "443") || !allowed(u.hostname, hosts)) throw new Error("Redirected outside allowed platform");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    let r;
+    // P2: caller deadline and per-hop cap BOTH apply (was: caller signal replaced cap).
+    let signal = ctrl.signal;
+    if (opts?.signal) {
+      if (typeof AbortSignal !== "undefined" && AbortSignal.any) signal = AbortSignal.any([opts.signal, ctrl.signal]);
+      else { const c2 = new AbortController(); const fwd = () => c2.abort();
+        if (opts.signal.aborted || ctrl.signal.aborted) c2.abort();
+        else { opts.signal.addEventListener("abort", fwd, { once: true }); ctrl.signal.addEventListener("abort", fwd, { once: true }); }
+        signal = c2.signal; }
+    }
+    try { r = await fetch(u.href, { ...opts, redirect: "manual", signal }); } finally { clearTimeout(timer); }
+    collect(r);
+    if ([301, 302, 303, 307, 308].includes(r.status)) {
+      const loc = r.headers.get("location");
+      if (!loc) throw new Error("Bad redirect");
+      cur = new URL(loc, u.href).href;
+      redirects.push(cur);
+      continue;
+    }
+    try {
+      r._finalUrl = u.href;
+      r._redirects = redirects;
+      r._cookie = [...jar.values()].join("; ");
+    } catch {
+    }
+    return r;
+  }
+  throw new Error("Too many redirects");
+}
+__name(safeFetch, "safeFetch");
+function limitStream(body, max = 524288e3) {
+  if (!body) return body;
+  let seen = 0;
+  return body.pipeThrough(new TransformStream({ transform(chunk, ctrl) { seen += chunk.byteLength; if (seen > max) ctrl.error(new Error("Video too large (500 MB limit)")); else ctrl.enqueue(chunk); } }));
+}
+__name(limitStream, "limitStream");
+
+function fbVideoIds(text) {
+  const ids = [];
+  const seen = /* @__PURE__ */ new Set();
+  const push = /* @__PURE__ */ __name((v) => {
+    v = String(v || "");
+    if (/^\d{8,20}$/.test(v) && !seen.has(v)) {
+      seen.add(v);
+      ids.push(v);
+    }
+  }, "push");
+  let t = String(text || "");
+  for (let i = 0; i < 3; i++) {
+    try {
+      const d = decodeURIComponent(t);
+      if (d === t) break;
+      t = d;
+    } catch {
+      break;
+    }
+  }
+  t = t.replace(/\\\//g, "/").replace(/&amp;/g, "&");
+  for (const m of t.matchAll(/\/(?:reel|videos?|watch)\/(\d{8,20})/g)) push(m[1]);
+  for (const m of t.matchAll(/[?&](?:v|video_id|story_fbid|fbid)=(\d{8,20})/g)) push(m[1]);
+  for (const m of t.matchAll(/"(?:video_id|videoID|story_fbid|target_id|media_id)"\s*:\s*"?(\d{8,20})/g)) push(m[1]);
+  return ids.slice(0, 4);
+}
+__name(fbVideoIds, "fbVideoIds");
+function fbSurfaces(id) {
+  return [
+    `https://www.facebook.com/reel/${id}/`,
+    `https://m.facebook.com/reel/${id}/`,
+    `https://www.facebook.com/watch/?v=${id}`,
+    `https://m.facebook.com/watch/?v=${id}`,
+    `https://web.facebook.com/watch/?v=${id}`,
+    `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent("https://www.facebook.com/watch/?v=" + id)}&show_text=false`
+  ];
+}
+__name(fbSurfaces, "fbSurfaces");
+var FB_CRAWLER_UA = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)";
+
+var YT_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
+var ytVisitor = { data: "", at: 0 };
+var ytPublicClientKey = ""; // YouTube public InnerTube client key: fetched at runtime from youtube.com, never hardcoded (secret-scanner hygiene).
+async function ytVisitorData(force) {
+  if (!force && ytVisitor.data && Date.now() - ytVisitor.at < 18e5) return ytVisitor.data;
+  try {
+    const _c = new AbortController(); const _t = setTimeout(() => _c.abort(), 4000);
+    const r = await fetch("https://www.youtube.com/", { headers: { "user-agent": YT_UA }, signal: _c.signal }).finally(() => clearTimeout(_t));
+    const html = await r.text();
+    const km = html.match(/"INNERTUBE_API_KEY":"([^"]+)"/); if (km) ytPublicClientKey = km[1];
+    const m = html.match(/"visitorData":"([^"]+)"/);
+    if (m) { ytVisitor = { data: m[1], at: Date.now() }; return m[1]; }
+  } catch {}
+  return ytVisitor.data || "";
+}
+async function ytPlayer(id, client, clientId, ua, vd) {
+  if (!ytPublicClientKey) await ytVisitorData(false).catch(() => "");
+  const c = { ...client, hl: "en", gl: "US", utcOffsetMinutes: 0 };
+  if (vd) c.visitorData = vd;
+  const r = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false" + (ytPublicClientKey ? "&key=" + encodeURIComponent(ytPublicClientKey) : ""), {
+    method: "POST",
+    headers: { "content-type": "application/json", "user-agent": ua, "x-youtube-client-name": clientId, "x-youtube-client-version": client.clientVersion, "origin": "https://www.youtube.com" },
+    body: JSON.stringify({ context: { client: c }, videoId: id, playbackContext: { contentPlaybackContext: { html5Preference: "HTML5_PREF_WANTS" } }, racyCheckOk: true, contentCheckOk: true }),
+    signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined
+  });
+  return r.json().catch(() => ({}));
+}
+async function resolveYouTube(u) {
+  const id = (u.hostname.endsWith("youtu.be") ? u.pathname.split("/")[1] : "") ||
+    u.searchParams.get("v") ||
+    (u.pathname.match(/\/(?:shorts|live|embed|v)\/([A-Za-z0-9_-]{6,20})/) || [])[1] || "";
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) throw new Error("That YouTube link does not look valid. Copy the link again from the video or Short.");
+  const clients = [
+    { id: "101", ua: YT_UA, client: { clientName: "VISIONOS", clientVersion: "1.02", deviceMake: "Apple", deviceModel: "RealityDevice17,1", osName: "visionOS", osVersion: "26.5.23O471" } },
+    { id: "28", ua: "com.google.android.apps.youtube.vr.oculus/1.65.10 (Linux; U; Android 12L; Quest 3 Build/SQ3A.220605.009.A1) gzip", client: { clientName: "ANDROID_VR", clientVersion: "1.65.10", deviceMake: "Oculus", deviceModel: "Quest 3", osName: "Android", osVersion: "12L", androidSdkVersion: 32 } },
+    { id: "30", ua: "com.google.android.youtube/1.9 (Linux; U; Android 14) gzip", client: { clientName: "ANDROID_TESTSUITE", clientVersion: "1.9", androidSdkVersion: 34 } }
+  ];
+  let lastStatus = "", lastReason = "";
+  const ytDeadline = Date.now() + 12000; // P2 overall budget
+  let ytTerminalClients = 0; const ytTerminalSeen = new Set();
+  outerYT:
+  for (let round = 0; round < 3; round++) {
+  for (const cl of clients) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (Date.now() > ytDeadline) break outerYT;
+      let d;
+      try { d = await ytPlayer(id, cl.client, cl.id, cl.ua, await ytVisitorData(attempt === 1 || round > 0)); } catch { break; }
+      lastStatus = d?.playabilityStatus?.status || "";
+      lastReason = d?.playabilityStatus?.reason || "";
+      // P2 terminal break: private/age/members stop at once (as before);
+      // unavailable/removed/deleted stop after 2 distinct clients agree
+      // (was: burned all 3 rounds x 3 clients for a dead video).
+      if (lastStatus !== "OK" && /private|age|members/i.test(lastReason)) break outerYT;
+      if (lastStatus !== "OK" && /unavailable|removed|deleted|does not exist/i.test(lastReason)) {
+        if (!ytTerminalSeen.has(cl.id)) { ytTerminalSeen.add(cl.id); ytTerminalClients++; }
+        if (ytTerminalClients >= 2) break outerYT;
+      }
+      if (lastStatus === "LOGIN_REQUIRED" && attempt === 0) continue;
+      if (lastStatus !== "OK") break;
+      const sd = d.streamingData || {};
+      const fmts = [...sd.formats || [], ...sd.adaptiveFormats || []].filter((f) => f.url);
+      const audio = fmts.filter((f) => (f.mimeType || "").startsWith("audio/mp4")).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0];
+      const muxed = fmts.filter((f) => (f.mimeType || "").startsWith("video/mp4") && f.audioQuality && f.height);
+      let variants = [];
+      if (muxed.length || audio) {
+        const byH = new Map();
+        for (const f of muxed) if (f.height <= 1080 && (!byH.has(f.height) || (f.bitrate || 0) > (byH.get(f.height).bitrate || 0))) byH.set(f.height, { f, mux: false });
+        if (audio) for (const f of fmts) {
+          if (!(f.mimeType || "").startsWith("video/mp4") || !(f.mimeType || "").includes("avc1") || !f.height || f.height > 1080 || f.audioQuality) continue;
+          const cur = byH.get(f.height);
+          if (!cur) byH.set(f.height, { f, mux: true });
+        }
+        variants = [...byH.values()].sort((a, b) => b.f.height - a.f.height).map(({ f, mux }) => ({ url: f.url, label: f.height + "p MP4" + (mux ? " (sound added on your device)" : ""), quality: f.height, width: f.width || null, height: f.height, format: "MP4", size: (+f.contentLength || 0) + (mux ? (+audio.contentLength || 0) : 0) || null, bitrate: f.bitrate || null, watermark: null, kind: "video", platform: "youtube", needsMux: mux }));
+        if (variants.some((v) => v.needsMux) && audio) {
+          const audioIndex = variants.length;
+          variants.forEach((v) => { if (v.needsMux) v.audioIndex = audioIndex; });
+          variants.push({ url: audio.url, label: "Audio", quality: null, width: null, height: null, format: "M4A", size: +audio.contentLength || null, bitrate: audio.bitrate || null, watermark: null, kind: "audio", platform: "youtube" });
+        }
+      } else if (false) {
+        const byH = new Map();
+        for (const f of fmts) {
+          if (!(f.mimeType || "").startsWith("video/mp4") || !(f.mimeType || "").includes("avc1") || !f.height || f.height > 1080) continue;
+          if (!byH.has(f.height) || (f.bitrate || 0) > (byH.get(f.height).bitrate || 0)) byH.set(f.height, f);
+        }
+        variants = [...byH.values()].sort((a, b) => b.height - a.height).map((f) => ({ url: f.url, label: f.height + "p MP4 (sound added on your device)", quality: f.height, width: f.width || null, height: f.height, format: "MP4", size: (+f.contentLength || 0) + (+audio.contentLength || 0) || null, bitrate: f.bitrate || null, watermark: null, kind: "video", platform: "youtube", needsMux: true }));
+        if (variants.length) {
+          const audioIndex = variants.length;
+          variants.forEach((v) => v.audioIndex = audioIndex);
+          variants.push({ url: audio.url, label: "Audio", quality: null, width: null, height: null, format: "M4A", size: +audio.contentLength || null, bitrate: audio.bitrate || null, watermark: null, kind: "audio", platform: "youtube" });
+        }
+      }
+      if (variants.length) {
+        const thumbs = d.videoDetails?.thumbnail?.thumbnails || [];
+        return { platform: "youtube", title: d.videoDetails?.title || "YouTube video", thumbnail: thumbs.length ? thumbs[thumbs.length - 1].url : null, duration: +d.videoDetails?.lengthSeconds || null, variants, noConvert: variants.some((v) => v.needsMux), _referer: "https://www.youtube.com/watch?v=" + id };
+      }
+      break;
+    }
+  }
+  if (!/private|age|members|unavailable|removed|deleted/i.test(lastReason) && round < 2 && Date.now() < ytDeadline) await new Promise((r) => setTimeout(r, 700 * (round + 1)));
+  else break;
+  }
+  if (/private|age|sign in to confirm your age|members/i.test(lastReason) || lastStatus === "LOGIN_REQUIRED" && /age/i.test(lastReason))
+    throw new Error("YT_PRIVATE:This YouTube video is private, age-restricted or members-only, so it cannot be downloaded here. Only download videos you own or have permission for \\u2014 or upload your own file in our free tools.");
+  if (lastStatus === "LOGIN_REQUIRED")
+    throw new Error("YT_PRIVATE:YouTube is asking this server to sign in (bot check), so this video could not be loaded right now. Wait a few minutes and try again, or upload your own file in our free tools. Only download videos you own or have permission for.");
+  throw new Error("YT_PRIVATE:YouTube could not load this video right now (" + (lastReason || lastStatus || "unavailable") + "). This is usually temporary \u2014 wait a few seconds and tap Download again. If it keeps failing, the video may be private, age-restricted or removed. Only download videos you own or have permission for \\u2014 or upload your own file in our free tools.");
+}
+
+
+// P2 pre-network shape tiers: known non-video surfaces fast-fail (zero upstream
+// fetches, fixes instagram.com/explore/ returning unrelated media); unknown
+// supported-host shapes get 1 attempt; known video/share forms unchanged.
+function classifyShape(platform, u) {
+  const p = u.pathname;
+  if (platform === "instagram") {
+    if (/\/(reel|reels|p|tv)\/[A-Za-z0-9_-]{5,30}\/?$/.test(p)) return "video";
+    if (/^\/share\//.test(p)) return "video";
+    if (p === "/" || /^\/(explore|accounts|direct|stories|_n|reels|p|tv|reel)\/?$/.test(p) ||
+        /^\/(explore|accounts|direct|stories|_n)\//.test(p)) return "non-video";
+    if (/^\/[A-Za-z0-9._]{1,30}\/?$/.test(p)) return "non-video"; // bare profile
+    return "unknown";
+  }
+  if (platform === "facebook") {
+    if (fbVideoIds(u.href).length) return "video";
+    if (u.hostname === "fb.watch" || /^\/share\//.test(p) || p === "/plugins/video.php") return "video";
+    if (p === "/" || /^\/(login|search|events|marketplace|gaming|watch\/?$)/.test(p)) return "non-video";
+    return "unknown"; // e.g. /<page>/, group permalink: 1 crawler attempt
+  }
+  if (platform === "tiktok") {
+    if (/\/video\/\d{15,25}/.test(p)) return "video";
+    if (/^(vm|vt)\.tiktok\.com$/.test(u.hostname) || /^\/t\/[A-Za-z0-9_-]+\/?$/.test(p)) return "video";
+    if (p === "/" || /^\/@[^/]+\/?$/.test(p) || /^\/(discover|following|foryou|live)\b/.test(p)) return "non-video";
+    return "unknown";
+  }
+  return "video";
+}
+async function readCapped(r, cap) {
+  if (!r.body || !r.body.getReader) return (await r.text()).slice(0, cap);
+  const reader = r.body.getReader(); const dec = new TextDecoder();
+  let out = "", seen = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    seen += value.byteLength;
+    out += dec.decode(value, { stream: true });
+    if (seen >= cap) { try { await reader.cancel(); } catch {} break; }
+  }
+  out += dec.decode();
+  return out.slice(0, cap);
+}
+function extractHasVideo(html){ return /video_versions|og:video|video_url/.test(html||""); }
+async function resolve(urlStr) {
+  const urlMatch = String(urlStr || "").match(/https:\/\/[^\s"'<>]+/);
+  if (urlMatch) urlStr = urlMatch[0].replace(/[).,]+$/, "");
+  let u;
+  try {
+    u = new URL(urlStr);
+  } catch {
+    throw new Error("Invalid URL");
+  }
+  u.username = "";
+  u.password = "";
+  u.hash = "";
+  if (u.protocol !== "https:" || (u.port && u.port !== "443") || !allowed(u.hostname, PAGE_HOSTS)) throw new Error("Only public TikTok, Facebook, Instagram or YouTube links are supported.");
+  const platform = platformOf(u);
+  if (platform === "youtube") return resolveYouTube(u);
+  const shape = classifyShape(platform, u);
+  if (shape === "non-video") throw new Error("Invalid URL");
+  const attemptCap = shape === "unknown" ? 1 : 28;
+  const resolveDeadline = Date.now() + 12000; // P2 overall resolve budget
+  if (platform === "facebook" && u.hostname === "facebook.com") u.hostname = "www.facebook.com";
+  const attempts = [u.href];
+  const MOBILE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1";
+  const ANDROID_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+  const GOOGLE_UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+  let ttId = "";
+  if (platform === "tiktok") {
+    ttId = (u.pathname.match(/\/video\/(\d{15,25})/) || [])[1] || "";
+    attempts.length = 0;
+    attempts.push({ url: u.href, ua: MOBILE_UA }, u.href, { url: u.href, ua: ANDROID_UA }, { url: u.href, ua: GOOGLE_UA });
+    if (ttId) attempts.push(
+      { url: `https://www.tiktok.com/embed/v2/${ttId}`, ua: MOBILE_UA },
+      { url: `https://m.tiktok.com/v/${ttId}.html`, ua: MOBILE_UA });
+  }
+  if (platform === "instagram") {
+    const code = (u.pathname.match(/\/(?:reel|reels|p|tv)\/([^/]+)/) || [])[1];
+    if (code) {
+      attempts.length = 0;
+      attempts.push(
+        { url: `https://www.instagram.com/reel/${code}/`, ua: GOOGLE_UA },
+        { url: `https://www.instagram.com/reel/${code}/embed/captioned/`, ua: MOBILE_UA },
+        { url: `https://www.instagram.com/p/${code}/`, ua: GOOGLE_UA },
+        { url: `https://www.instagram.com/reel/${code}/embed/`, ua: MOBILE_UA },
+        { url: u.href, ua: MOBILE_UA }, u.href,
+        { url: `https://www.instagram.com/p/${code}/embed/captioned/`, ua: MOBILE_UA },
+        { url: `https://www.instagram.com/reel/${code}/?__a=1&__d=dis`, ua: MOBILE_UA },
+        { url: `https://www.instagram.com/reel/${code}/`, ua: "facebookexternalhit/1.1" },
+        { url: `https://www.instagram.com/p/${code}/embed/`, ua: GOOGLE_UA },
+        { url: `https://www.instagram.com/tv/${code}/`, ua: GOOGLE_UA });
+    }
+  }
+  let fbCanonicalId = "";
+  if (platform === "facebook") {
+    const vid = fbVideoIds(u.href)[0];
+    if (vid) {
+      fbCanonicalId = vid;
+      attempts.push(...fbSurfaces(vid));
+      attempts.push({ url: u.href, ua: FB_CRAWLER_UA });
+    } else {
+      for (const h of ["m.facebook.com", "web.facebook.com", "mbasic.facebook.com"]) {
+        const c = new URL(u.href);
+        c.hostname = h;
+        attempts.push(c.href);
+      }
+      attempts.unshift({ url: u.href, ua: FB_CRAWLER_UA }, { url: u.href, ua: "Googlebot/2.1 (+http://www.google.com/bot.html)" });
+    }
+    attempts.push(u.href);
+    // P2: dropped #cs2/#cs3 fragment repeats (fragments are never sent to the
+    // server = identical requests). One plain Googlebot-UA attempt kept for
+    // the id branch, which otherwise lacks that UA.
+    if (fbCanonicalId) attempts.push({ url: u.href, ua: "Googlebot/2.1 (+http://www.google.com/bot.html)" });
+  }
+  let lastErr = "";
+  let igGated = false;
+  const igTerminalSurfaces = new Set(); // P2 concordant early-stop
+  let attemptNo = 0;
+  let fbFallback = null;
+  const tried = /* @__PURE__ */ new Set();
+  for (let ai = 0; ai < attempts.length && ai < 28 && attemptNo < attemptCap; ai++) {
+    const entry = attempts[ai];
+    const target = typeof entry === "string" ? entry : entry.url;
+    const forcedUa = typeof entry === "string" ? "" : entry.ua || "";
+    const triedKey = target + "|" + forcedUa;
+    if (tried.has(triedKey)) continue;
+    tried.add(triedKey);
+    const budgetMs = Math.min(4000, resolveDeadline - Date.now());
+    if (budgetMs < 300) break;
+    attemptNo++;
+    const attemptCtrl = new AbortController();
+    const attemptTimer = setTimeout(() => attemptCtrl.abort(), budgetMs);
+    try {
+      const mobileUA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1";
+      const androidUA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+      const ua = forcedUa || (platform === "tiktok" ? UA : platform === "facebook" ? [mobileUA, UA, androidUA][(attemptNo - 1) % 3] : mobileUA);
+      const r = await safeFetch(target, { headers: { "user-agent": ua, "accept-language": "en-US,en;q=0.9", "accept": "text/html,application/xhtml+xml" }, signal: attemptCtrl.signal }, PAGE_HOSTS);
+      const finalHost = new URL(r._finalUrl || r.url || target).hostname;
+      if (!allowed(finalHost, PAGE_HOSTS)) {
+        lastErr = "Redirected outside platform";
+        continue;
+      }
+      const ct = r.headers.get("content-type") || "";
+      if (ct.includes("video/")) {
+        const directOk = platform !== "facebook" || target === u.href || (fbCanonicalId && target.includes(fbCanonicalId));
+        if (directOk) return { platform, title: "video", thumbnail: null, duration: null, variants: [{ url: r._finalUrl || r.url, label: "MP4 \u2014 source quality", quality: null, width: null, height: null, format: "MP4", watermark: null }] };
+        lastErr = "Redirected to a different video";
+        continue;
+      }
+      const html = await readCapped(r, 4e6); // P2: streamed 4MB cap under attempt deadline
+      if (/login|log in/i.test(html.slice(0, 3e3)) && platform === "instagram" && !html.includes("og:video")) lastErr = "Instagram login wall for this post";
+      if (platform === "instagram" && !extractHasVideo(html)) {
+        // P2.2: gated detection must not depend on one exact Relay spelling.
+        // Any of: if_not_gated_logged_out null (any spacing/escaping),
+        // gating_type 3, gating_ruling with age text, or IG's own
+        // "isn't available to everyone / certain audiences" ruling copy.
+        const flat = html.replace(/\\"/g, '"');
+        if (/"if_not_gated_logged_out"\s*:\s*null/.test(flat) ||
+            /"gating_type"\s*:\s*3\b/.test(flat) ||
+            /"gating_type_thrift"\s*:\s*3\b/.test(flat) ||
+            (/gating_ruling/.test(flat) && /age[- ]restricted/i.test(flat)) ||
+            /isn.t available to everyone|can.t be seen by certain audiences/i.test(flat)) igGated = true;
+      }
+      const finalUrl = r._finalUrl || r.url || target;
+      if (platform === "facebook" && !fbCanonicalId && forcedUa) {
+        // Only a crawler attempt may establish the canonical id (from its
+        // redirect chain / og:url). Page-body ids are related videos and
+        // must never become the target (wrong-video bug, 25 Dec 2026).
+        const redirIds = fbVideoIds([...r._redirects || [], finalUrl].join(" "));
+        const ogM = html.match(/property=["']og:url["'][^>]+content=["']([^"']+)["']/i) || html.match(/content=["']([^"']+)["'][^>]+property=["']og:url["']/i);
+        const ogIds = ogM ? fbVideoIds(ogM[1]) : [];
+        fbCanonicalId = redirIds[0] || ogIds[0] || "";
+        if (fbCanonicalId) for (const c of fbSurfaces(fbCanonicalId))
+          if (!attempts.some((a) => (typeof a === "string" ? a : a.url) === c)) attempts.push(c);
+      }
+      if (platform === "tiktok") {
+        const fid = (finalUrl.match(/\/video\/(\d{15,25})/) || [])[1] || "";
+        if (fid && !ttId) {
+          ttId = fid;
+          for (const c of [{ url: finalUrl.split("?")[0], ua: MOBILE_UA }, { url: `https://www.tiktok.com/embed/v2/${ttId}`, ua: MOBILE_UA }])
+            if (!attempts.some((a) => (typeof a === "string" ? a : a.url) === c.url && (typeof a === "string" ? "" : a.ua) === c.ua)) attempts.push(c);
+        }
+      }
+      const out = extract(html, platform, platform === "facebook" ? fbCanonicalId : platform === "tiktok" ? ttId : "", finalUrl);
+      const cookie = r._cookie || (r.headers.get("set-cookie") || "").split(/,(?=[^;]+?=)/).map((c) => c.split(";")[0]).join("; ");
+      if (platform === "facebook") {
+        let queued = 0;
+        if (fbCanonicalId) for (const c of fbSurfaces(fbCanonicalId))
+          if (![...tried].some((k) => k.startsWith(c + "|")) && !attempts.some((a) => (typeof a === "string" ? a : a.url) === c)) { attempts.push(c); queued++; }
+        if (out.variants.length) {
+          if (queued && !fbFallback) fbFallback = { platform, ...out, _cookie: cookie, _referer: target };
+          else return { platform, ...out, _cookie: cookie, _referer: target };
+        }
+        if (/\/share\//.test(u.pathname) && !attempts.some((a) => (typeof a === "string" ? a : a.url) === u.href)) attempts.push(u.href);
+      } else if (out.variants.length) return { platform, ...out, _cookie: cookie, _referer: target };
+      lastErr = r.status === 404 ? "Post not found or private" : lastErr || "No public video source found (private, login-walled, or platform changed its page)";
+      // P2: stop after gated/login/404 evidence from 2 distinct IG surfaces
+      // (deterministic gated message; eligible reels get >=2 surfaces first).
+      if (platform === "instagram") {
+        const surface = (() => { try { return new URL(target).pathname.replace(/\/[A-Za-z0-9_-]{5,30}(\/|$)/, "/<code>$1"); } catch { return target; } })();
+        const loginWall = /login|log in/i.test(html.slice(0, 3e3)) && !html.includes("og:video");
+        if (igGated || r.status === 404 || loginWall) igTerminalSurfaces.add(surface);
+        if (igTerminalSurfaces.size >= 2) break;
+      }
+    } catch (e) {
+      lastErr = e.message;
+    } finally {
+      clearTimeout(attemptTimer);
+    }
+  }
+  if (fbFallback) return fbFallback;
+  if (platform === "tiktok") throw new Error("TT_PRIVATE:This TikTok video could not be loaded. It may be private, deleted, region-restricted, or the share link has expired. Copy the link again from the original video, or upload your own file in our free tools.");
+  if (platform === "instagram" && igGated) throw new Error("IG_PRIVATE:Instagram has age/audience-restricted this reel, so it only plays for a logged-in account that passes its age check — no public download link exists for our server, and we never ask for your password or cookies. Private Video Help: if it is your own/permitted video, save it in the Instagram app (or screen-record it) and upload the file to our free tools; or ask the creator to remove the age restriction / share the original file, then paste the link again.");
+  if (platform === "instagram") throw new Error("IG_PRIVATE:Instagram does not give our server a public video file for this post. It may be age/audience-restricted (only a logged-in account that passes Instagram age check can play it), private, deleted, or login-walled — we never ask for your password or cookies. Use Private Video Help below, save your own video in the Instagram app and upload the file to our free tools, or copy the link again from the original post.");
+  if (platform === "facebook" && (fbCanonicalId || /\/share\//.test(u.pathname))) throw new Error("FB_PRIVATE:This Facebook video looks private or restricted (not public), or the share link has expired, so our server cannot load it. Use Private Video Help below: make the post Public and retry, or save your own video in the Facebook app and upload the file to our free tools.");
+  throw new Error(lastErr || "Could not retrieve this video");
+}
+__name(resolve, "resolve");
+async function sha256hex(s) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+__name(sha256hex, "sha256hex");
+function timingSafeEq(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+__name(timingSafeEq, "timingSafeEq");
+var SESSION_TTL = 7 * 86400; // 7-day absolute session (batch1 P1 fix; was 400d)
+// In

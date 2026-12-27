@@ -1,0 +1,38 @@
+=== https://cleansaveapp.com/ status=200 checked 2026-12-27T06:54:19.454618+00:00 ===
+Date: Sun, 27 Dec 2026 06:54:43 GMT
+Content-Type: text/html
+alt-svc: h3=":443"; ma=86400
+CF-RAY: a7066a64aa506653-ATL
+CF-Cache-Status: HIT
+Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: 'sha256-xCey9r1NOMdtL4rWJ/ZDMmKJ5DMeKuQplHyCa5JWgTQ=' 'sha256-oo/0jalw/feJ1tGnWNcpsWMhYzaZU7Tze4L9IT8lcGM=' 'sha256-K6t80GegI4X699sBFFhLDAQwDze8D52a0ROfTyWkPCI='; script-src-attr 'none'; style-src 'self' 'sha256-dbboDBQP3Q5j9oSTWgjuRG0TrjFJNdtzBLguNqoHf7E=' 'sha256-krxQERnVAoUNhV4W1QWbinksbC4tIdIZJE6yS5uTn3s=' 'sha256-IJwU/M6VtVbfWAqnmR5fbpPUKMdEbnnV3zdR163db7U=' 'sha256-1V9zMXBkN8NXcj+Ce25vjjxmgr7GMXcEK561Lggs3ZU=' 'sha256-d2pt4C0VtF6PF5BZXZ57Y++AdRCPhbBSqCGltAa0ojc=' 'sha256-PFXF59bdtS1uhSY9/+xnkGFOrPuYp8ATtulwcGLtNKQ=' 'sha256-1JOeiNOIrq0gDYr9Q/jYomfoJtjd3f1llSiQhYN7NKY=' 'sha256-SURJ70sowLXYwlIx5i98BxrN8b9HotknpWYZPZx5N74=' 'sha256-aAxY2Ies6hJeW0sagI3zuWu0d0ZgO1csKtaGkF35+k4=' 'sha256-GgYqSKfHtF3R6DEijz7nrnsn/XCUWSKlTTdS3K1m0VU=' 'sha256-I7cQnI0Pe3mSEyNeoJyzsXTEiBDA9/FP1aaIoLlLDDo=' 'sha256-Zt6baCHRYmic4BMaWP/ZsrFnXpHilsvvgTlcfxx6cNg='; style-src-elem 'self' 'sha256-dbboDBQP3Q5j9oSTWgjuRG0TrjFJNdtzBLguNqoHf7E=' 'sha256-krxQERnVAoUNhV4W1QWbinksbC4tIdIZJE6yS5uTn3s=' 'sha256-IJwU/M6VtVbfWAqnmR5fbpPUKMdEbnnV3zdR163db7U=' 'sha256-1V9zMXBkN8NXcj+Ce25vjjxmgr7GMXcEK561Lggs3ZU=' 'sha256-d2pt4C0VtF6PF5BZXZ57Y++AdRCPhbBSqCGltAa0ojc=' 'sha256-PFXF59bdtS1uhSY9/+xnkGFOrPuYp8ATtulwcGLtNKQ=' 'sha256-1JOeiNOIrq0gDYr9Q/jYomfoJtjd3f1llSiQhYN7NKY=' 'sha256-SURJ70sowLXYwlIx5i98BxrN8b9HotknpWYZPZx5N74=' 'sha256-aAxY2Ies6hJeW0sagI3zuWu0d0ZgO1csKtaGkF35+k4=' 'sha256-GgYqSKfHtF3R6DEijz7nrnsn/XCUWSKlTTdS3K1m0VU=' 'sha256-I7cQnI0Pe3mSEyNeoJyzsXTEiBDA9/FP1aaIoLlLDDo=' 'sha256-Zt6baCHRYmic4BMaWP/ZsrFnXpHilsvvgTlcfxx6cNg='; style-src-attr 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' blob:; frame-src 'none'; media-src 'self' blob:; font-src 'self' data:; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=FyAfImlpXlRQ9Kqk5ERw43zoPyA5nPpOr7EWagR%2FkU72ug9EIs5c9nUaoeQSrwmZi817SsBudPtB5JzH2jLuCrDBX6Jbe7WaYEdxR0Oh7a849p%2BxNKkLIgW6mRhpwwen8fxWhkhju7L4aRHVflI%2B"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+Content-Length: 93584
+
+=== https://cleansaveapp.com/video-trimmer status=200 checked 2026-12-27T06:54:19.454618+00:00 ===
+Date: Sun, 27 Dec 2026 06:54:44 GMT
+Content-Type: text/html
+alt-svc: h3=":443"; ma=86400
+CF-RAY: a7066a68b91bff4d-IAD
+CF-Cache-Status: HIT
+Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; script-src-attr 'none'; style-src 'self' 'sha256-Ybn3N89qJX/dbPTObKsZtyDnOkLxuJmJlvKxdaujVcA=' 'sha256-IJwU/M6VtVbfWAqnmR5fbpPUKMdEbnnV3zdR163db7U=' 'sha256-1V9zMXBkN8NXcj+Ce25vjjxmgr7GMXcEK561Lggs3ZU=' 'sha256-PFXF59bdtS1uhSY9/+xnkGFOrPuYp8ATtulwcGLtNKQ=' 'sha256-SURJ70sowLXYwlIx5i98BxrN8b9HotknpWYZPZx5N74=' 'sha256-aAxY2Ies6hJeW0sagI3zuWu0d0ZgO1csKtaGkF35+k4=' 'sha256-I7cQnI0Pe3mSEyNeoJyzsXTEiBDA9/FP1aaIoLlLDDo=' 'sha256-Zt6baCHRYmic4BMaWP/ZsrFnXpHilsvvgTlcfxx6cNg='; style-src-elem 'self' 'sha256-Ybn3N89qJX/dbPTObKsZtyDnOkLxuJmJlvKxdaujVcA=' 'sha256-IJwU/M6VtVbfWAqnmR5fbpPUKMdEbnnV3zdR163db7U=' 'sha256-1V9zMXBkN8NXcj+Ce25vjjxmgr7GMXcEK561Lggs3ZU=' 'sha256-PFXF59bdtS1uhSY9/+xnkGFOrPuYp8ATtulwcGLtNKQ=' 'sha256-SURJ70sowLXYwlIx5i98BxrN8b9HotknpWYZPZx5N74=' 'sha256-aAxY2Ies6hJeW0sagI3zuWu0d0ZgO1csKtaGkF35+k4=' 'sha256-I7cQnI0Pe3mSEyNeoJyzsXTEiBDA9/FP1aaIoLlLDDo=' 'sha256-Zt6baCHRYmic4BMaWP/ZsrFnXpHilsvvgTlcfxx6cNg='; style-src-attr 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' blob:; frame-src 'none'; media-src 'self' blob:; font-src 'self' data:; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=eHByUJ1l8UdfSoHeQR7vunr8X44FepBQ%2FFOoxYOMKxsKdTcbSLoJhYDrLy4%2FR%2F1Ecjq4I3tnxoXp4IeA9aEw4cuGkjVhVm8ipGwOXD6v3yDErVNFcOKjqNkyxNC55crAct7G8WYfsWrbYPD0rBte"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+Content-Length: 15675
+

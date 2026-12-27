@@ -1,0 +1,713 @@
+-isolate logout denylist: jti (or legacy token hash) -> expiry ms. Checked in
+// sessionInfo(), which labAuthMethod() calls. LIMIT: per-isolate only -- KV is not
+// bound, so a copied cookie may still work on a different isolate until exp (<=7d).
+var revokedSessions = /* @__PURE__ */ new Map();
+function pruneRevoked() { const now = Date.now(); for (const [k, v] of revokedSessions) if (v <= now) revokedSessions.delete(k); }
+var PUBLIC_ROUTES = /* @__PURE__ */ new Set(["/", "/index.html", "/tiktok-video-downloader", "/facebook-video-downloader", "/instagram-reels-downloader", "/youtube-video-downloader", "/video-splitter", "/video-converter", "/video-watermark", "/video-trimmer", "/video-compressor", "/video-to-mp3", "/video-thumbnail-extractor", "/video-merger", "/video-to-gif", "/photo-tools", "/blog", "/faq", "/dmca", "/cookie-policy", "/about", "/contact", "/privacy", "/terms", "/offline", "/manifest.webmanifest", "/sw.js", "/robots.txt", "/sitemap.xml", "/guides/tiktok-downloader", "/guides/facebook-downloader", "/guides/instagram-downloader", "/guides/video-splitter", "/guides/watermark", "/guides/troubleshooting"]);
+var ADMIN_ROUTES = /* @__PURE__ */ new Set(["/lab", "/lab.html", "/lab-dashboard", "/lab-dashboard.html", "/owner-login", "/owner-login.html", "/owner-logout", "/lab-login"]);
+function loginPath(env) {
+  const v = String(env?.LAB_OWNER_LOGIN_PATH || "").trim();
+  return /^\/[A-Za-z0-9][A-Za-z0-9_-]{7,63}$/.test(v) && !PUBLIC_ROUTES.has(v) && !ADMIN_ROUTES.has(v) && !v.startsWith("/lab") && !v.startsWith("/owner-") && !v.startsWith("/api/") ? v : "/owner-login";
+}
+__name(loginPath, "loginPath");
+var loginHits = /* @__PURE__ */ new Map();
+function loginRate(ip) {
+  const now = Date.now();
+  const a = (loginHits.get(ip) || []).filter((t) => now - t < 9e5);
+  a.push(now);
+  loginHits.set(ip, a);
+  return a.length <= 10;
+}
+__name(loginRate, "loginRate");
+var b64u = /* @__PURE__ */ __name((b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64u");
+var b64uDec = /* @__PURE__ */ __name((s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)), "b64uDec");
+async function pbkdf2(password, salt, iter) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, key, 256));
+}
+__name(pbkdf2, "pbkdf2");
+async function verifyPassword(password, stored) {
+  try {
+    const [alg, iter, saltB64, hashB64] = String(stored || "").split("$");
+    if (alg !== "pbkdf2-sha256") return false;
+    const salt = Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0));
+    const expected = Uint8Array.from(atob(hashB64), (c) => c.charCodeAt(0));
+    const got = await pbkdf2(password, salt, Math.min(Math.max(parseInt(iter, 10) || 1e5, 1), 1e5));
+    if (got.length !== expected.length) return false;
+    let d = 0;
+    for (let i = 0; i < got.length; i++) d |= got[i] ^ expected[i];
+    return d === 0;
+  } catch {
+    return false;
+  }
+}
+__name(verifyPassword, "verifyPassword");
+async function hmac(secret, data) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data)));
+}
+__name(hmac, "hmac");
+async function makeSession(env) {
+  const jti = (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("")); const payload = b64u(new TextEncoder().encode(JSON.stringify({ sub: String(env.LAB_OWNER_EMAIL).toLowerCase(), jti, iat: Math.floor(Date.now() / 1e3), exp: Math.floor(Date.now() / 1e3) + SESSION_TTL })));
+  return payload + "." + await hmac(String(env.LAB_SESSION_SECRET), payload);
+}
+__name(makeSession, "makeSession");
+async function sessionInfo(req, env) {
+  if (!env?.LAB_OWNER_EMAIL || !env?.LAB_SESSION_SECRET) return null;
+  const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)lab_session=([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  try {
+    const [payload, sig] = m[1].split(".");
+    if (!timingSafeEq(sig, await hmac(String(env.LAB_SESSION_SECRET), payload))) return null;
+    const data = JSON.parse(new TextDecoder().decode(b64uDec(payload)));
+    pruneRevoked();
+    if ((data.jti && revokedSessions.has(String(data.jti))) || revokedSessions.has(await sha256hex(m[1]))) return null;
+    return data.exp > Date.now() / 1e3 && timingSafeEq(String(data.sub || ""), String(env.LAB_OWNER_EMAIL).toLowerCase()) ? data : null;
+  } catch {
+    return null;
+  }
+}
+__name(sessionInfo, "sessionInfo");
+async function sessionAuthorized(req, env) {
+  return !!await sessionInfo(req, env);
+}
+__name(sessionAuthorized, "sessionAuthorized");
+async function revokeSession(req, env) {
+  try {
+    const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)lab_session=([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)/);
+    if (!m || !env?.LAB_SESSION_SECRET) return;
+    const [payload, sig] = m[1].split(".");
+    if (!timingSafeEq(sig, await hmac(String(env.LAB_SESSION_SECRET), payload))) return;
+    const data = JSON.parse(new TextDecoder().decode(b64uDec(payload)));
+    const until = Math.min((+data.exp || 0) * 1e3, Date.now() + SESSION_TTL * 1e3);
+    if (until <= Date.now()) return;
+    if (data.jti) revokedSessions.set(String(data.jti), until);
+    revokedSessions.set(await sha256hex(m[1]), until);
+    if (revokedSessions.size > 500) pruneRevoked();
+  } catch {}
+}
+__name(revokeSession, "revokeSession");
+async function labAuthMethod(req, env) {
+  if (await sessionAuthorized(req, env)) return "owner-login";
+  if (env?.LAB_OWNER_EMAIL && env?.LAB_ACCESS_TEAM_DOMAIN && env?.LAB_ACCESS_AUD && req.headers.get("cf-access-jwt-assertion")) {
+    try {
+      const jwt = req.headers.get("cf-access-jwt-assertion");
+      const [h, p, s] = jwt.split(".");
+      const dec = /* @__PURE__ */ __name((x) => JSON.parse(atob(x.replace(/-/g, "+").replace(/_/g, "/"))), "dec");
+      const head = dec(h), pay = dec(p);
+      if (head.alg === "RS256" && pay.exp > Date.now() / 1e3 && [].concat(pay.aud).includes(env.LAB_ACCESS_AUD) && timingSafeEq(String(pay.email || "").toLowerCase(), String(env.LAB_OWNER_EMAIL).toLowerCase())) {
+        const certs = await (await fetch(`https://${env.LAB_ACCESS_TEAM_DOMAIN}.cloudflareaccess.com/cdn-cgi/access/certs`)).json();
+        const jwk = (certs.keys || []).find((k) => k.kid === head.kid);
+        if (jwk) {
+          const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+          const sig = Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+          if (await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sig, new TextEncoder().encode(h + "." + p))) return "cloudflare-access";
+        }
+      }
+    } catch {
+    }
+  }
+  if (env?.LAB_OWNER_TOKEN) {
+    const cookie = req.headers.get("cookie") || "";
+    const m = cookie.match(/(?:^|;\s*)lab_auth=([a-f0-9]{64})/);
+    if (m && timingSafeEq(m[1], await sha256hex(String(env.LAB_OWNER_TOKEN)))) return "owner-token";
+  }
+  return null;
+}
+__name(labAuthMethod, "labAuthMethod");
+async function labAuthorized(req, env) {
+  return !!await labAuthMethod(req, env);
+}
+__name(labAuthorized, "labAuthorized");
+function labForbidden() {
+  return secure(new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><title>403</title><h1>403 \u2014 Private</h1><p>Owner only.</p>', { status: 403, headers: { "content-type": "text/html", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow, noarchive" } }));
+}
+__name(labForbidden, "labForbidden");
+function sameOriginPost(req, url) {
+  const sfs = (req.headers.get("sec-fetch-site") || "").toLowerCase();
+  if (sfs === "cross-site") return false;
+  const origin = req.headers.get("origin");
+  if (origin && origin !== "null") {
+    let h = "";
+    try {
+      h = new URL(origin).host;
+    } catch {
+      return false;
+    }
+    return h === url.host;
+  }
+  const referer = req.headers.get("referer");
+  if (referer) {
+    let h = "";
+    try {
+      h = new URL(referer).host;
+    } catch {
+      return false;
+    }
+    return h === url.host;
+  }
+  return true;
+}
+__name(sameOriginPost, "sameOriginPost");
+var resolveCache = /* @__PURE__ */ new Map();
+var clonePlain = /* @__PURE__ */ __name((o) => JSON.parse(JSON.stringify(o)), "clonePlain");
+var resolveNegCache = /* @__PURE__ */ new Map(); // P2: gated/private/not-found, 90s
+var resolveInflight = /* @__PURE__ */ new Map(); // P2: coalesce concurrent duplicates
+async function resolveCached(src, force = false) {
+  const ytM = String(src).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/);
+  const igM = String(src).match(/instagram\.com\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]{5,30})/);
+  const ttM = String(src).match(/tiktok\.com\/(?:@[^/]+\/video\/(\d{15,25})|(?:vm|vt)\.tiktok\.com\/([A-Za-z0-9_-]+))/);
+  const fbM = /facebook\.com|fb\.watch/.test(String(src)) ? fbVideoIds(String(src))[0] : "";
+  const key = ytM ? "yt:" + ytM[1] : igM ? "ig:" + igM[1] : ttM ? "tt:" + (ttM[1] || ttM[2]) : fbM ? "fb:" + fbM : src;
+  const ttl = ytM ? 18e5 : 48e4;
+  const now = Date.now(), hit = resolveCache.get(key);
+  if (!force && hit && now - hit.at < ttl) return clonePlain(hit.data);
+  if (!force) {
+    const neg = resolveNegCache.get(key);
+    if (neg && now - neg.at < 9e4) throw new Error(neg.message);
+    const flying = resolveInflight.get(key);
+    if (flying) return clonePlain(await flying);
+  }
+  const job = (async () => {
+    try {
+      const data = clonePlain(await resolve(src));
+      resolveCache.set(key, { at: Date.now(), data });
+      resolveNegCache.delete(key);
+      if (resolveCache.size > 50) {
+        for (const [k, v] of resolveCache) if (Date.now() - v.at >= 18e5) resolveCache.delete(k);
+      }
+      return data;
+    } catch (e) {
+      // Only terminal gated/private/not-found outcomes are negative-cached;
+      // transient network/timeout errors never are.
+      if (/^(FB|YT|TT|IG)_PRIVATE:/.test(String(e && e.message || ""))) {
+        resolveNegCache.set(key, { at: Date.now(), message: e.message });
+        if (resolveNegCache.size > 200) for (const [k, v] of resolveNegCache) if (Date.now() - v.at >= 9e4) resolveNegCache.delete(k);
+      }
+      throw e;
+    } finally {
+      if (resolveInflight.get(key) === job) resolveInflight.delete(key);
+    }
+  })();
+  if (!force) resolveInflight.set(key, job);
+  return clonePlain(await job);
+}
+__name(resolveCached, "resolveCached");
+// Signed short-lived download tokens: a successful resolve hands the browser a
+// token naming the exact resolved media URL(s), so /api/download never has to
+// re-resolve (resolve cache is per-isolate; intermittent FB posts fail on
+// re-resolve). Token binds quality + admin/convertOnly flags; 15 min expiry.
+function dlSecret(env) { return String(env?.LAB_SESSION_SECRET || "cleansave-dl-token"); }
+async function makeDlToken(env, v, meta) {
+  const payload = b64u(new TextEncoder().encode(JSON.stringify({
+    u: v.url, q: v.quality || null, k: v.kind || "video",
+    alts: (meta.alts || []).slice(0, 3), au: meta.audioUrl || null,
+    adm: meta.isAdmin ? 1 : 0, co: meta.convertOnly ? 1 : 0,
+    ref: meta.referer || "", src: String(meta.src || "").slice(0, 500), title: String(meta.title || "video").slice(0, 120),
+    exp: Math.floor(Date.now() / 1e3) + 900
+  })));
+  return payload + "." + await hmac(dlSecret(env), "dl:" + payload);
+}
+__name(makeDlToken, "makeDlToken");
+async function verifyDlToken(env, t) {
+  try {
+    if (!t || t.length > 32768) return null;
+    const [payload, sig] = String(t).split(".");
+    if (!payload || !sig) return null;
+    if (!timingSafeEq(sig, await hmac(dlSecret(env), "dl:" + payload))) return null;
+    const d = JSON.parse(new TextDecoder().decode(b64uDec(payload)));
+    if (!d || d.exp < Date.now() / 1e3 || typeof d.u !== "string") return null;
+    const uu = new URL(d.u);
+    if (uu.protocol !== "https:" || !allowed(uu.hostname, MEDIA_HOSTS)) return null;
+    d.alts = (Array.isArray(d.alts) ? d.alts : []).filter((a) => {
+      try { const x = new URL(a.u); return x.protocol === "https:" && allowed(x.hostname, MEDIA_HOSTS); } catch { return false; }
+    });
+    if (d.au) { const x = new URL(d.au); if (x.protocol !== "https:" || !allowed(x.hostname, MEDIA_HOSTS)) d.au = null; }
+    return d;
+  } catch { return null; }
+}
+__name(verifyDlToken, "verifyDlToken");
+function friendlyError(e, fallback) {
+  const m = String(e && e.message || e || "");
+  if (/^(FB|YT|TT|IG)_PRIVATE:/.test(m)) return m.slice(11);
+  if (/Only public TikTok/i.test(m)) return "Only public TikTok, Facebook, Instagram or YouTube links are supported.";
+  if (/Invalid URL|does not look valid/i.test(m)) return "That link does not look valid. Copy the link again from the original post and paste it here.";
+  if (/login|private|not found|unavailable|Could not retrieve|no public|403|404/i.test(m)) return fallback || "This video could not be loaded. It may be private or login-walled. Open the original post, copy its link again, and try once more.";
+  return fallback || "This video could not be loaded right now. Wait a few seconds and tap Download again, or paste the link again.";
+}
+__name(friendlyError, "friendlyError");
+function recoveryPayload(e) {
+  const m = String(e && e.message || e || "");
+  const code = /^(FB|YT|TT|IG)_PRIVATE:/.test(m) ? m.slice(0, 10) : null;
+  if (!code) return {};
+  return { code, restricted: true, recovery: { choices: ["import-original-file", "import-instagram-export", "meta-api-own-account", "creator-remove-restriction"], directDownload: false, note: "Recovery/import is not a direct-link download. No password or cookies are ever requested." } };
+}
+__name(recoveryPayload, "recoveryPayload");
+function playbackIndex(variants) {
+  let best = -1, bestQ = Infinity;
+  variants.forEach((v, i) => {
+    if (v.kind === "audio") return;
+    const q = v.quality || 720;
+    if (q < bestQ) {
+      bestQ = q;
+      best = i;
+    }
+  });
+  return best < 0 ? 0 : best;
+}
+__name(playbackIndex, "playbackIndex");
+async function streamMedia(req, src, idx) {
+  const d = await resolveCached(src);
+  const order = [d.variants[idx], ...d.variants.filter((_, i) => i !== idx)].filter((v) => v && v.kind !== "audio");
+  const range = req.headers.get("range");
+  let lastStatus = 0, lastErr = "";
+  for (const v of order) {
+    let uu;
+    try {
+      uu = new URL(v.url);
+    } catch {
+      continue;
+    }
+    if (uu.protocol !== "https:" || !allowed(uu.hostname, MEDIA_HOSTS)) continue;
+    const hdrs = { "user-agent": UA, "referer": d._referer || "https://www.tiktok.com/" };
+    if (range) hdrs.range = range;
+    if (d._cookie && /(^|\.)(facebook|instagram|tiktok)\.com$/i.test(uu.hostname)) hdrs.cookie = d._cookie;
+    try {
+      const r = await safeFetch(uu.href, { headers: hdrs }, MEDIA_HOSTS);
+      lastStatus = r.status;
+      const ct = r.headers.get("content-type") || "";
+      if ((r.ok || r.status === 206) && (ct.includes("video") || ct.includes("octet-stream") || ct.includes("mp4")) && allowed(new URL(r._finalUrl || r.url || uu.href).hostname, MEDIA_HOSTS)) {
+        const h = { "content-type": "video/mp4", "cache-control": "no-store", "accept-ranges": r.headers.get("accept-ranges") || "bytes" };
+        for (const k of ["content-length", "content-range"]) if (r.headers.get(k)) h[k] = r.headers.get(k);
+        return secure(new Response(limitStream(r.body), { status: r.status, headers: h }));
+      }
+      lastErr = "source status " + r.status + " " + ct;
+    } catch (e) {
+      lastErr = e.message;
+    }
+  }
+  return json({ error: "This video could not be played right now. Please try again in a few seconds." }, 502);
+}
+__name(streamMedia, "streamMedia");
+async function slideSession(req, env, res) {
+  try {
+    const u = new URL(req.url);
+    if (u.pathname.startsWith("/api/") || req.method !== "GET" || res.status >= 400 || res.headers.get("set-cookie")) return res;
+    const info = await sessionInfo(req, env);
+    return res; // 7-day absolute expiry: no sliding reissue (batch1 P1)
+    if (!info) return res;
+    const h = new Headers(res.headers);
+    h.append("set-cookie", `lab_session=${await makeSession(env)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_TTL}`);
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+  } catch {
+    return res;
+  }
+}
+__name(slideSession, "slideSession");
+var worker_default = {
+  async fetch(req, env) {
+    try {
+      const res = await handle(req, env);
+      return await slideSession(req, env, res);
+    } catch (e) {
+      console.error("worker error", e && e.message);
+      const u = new URL(req.url);
+      if (u.pathname === loginPath(env) && req.method === "POST") return secure(new Response(null, { status: 303, headers: { location: loginPath(env) + "?error=1", "cache-control": "no-store" } }));
+      return json({ error: "Temporary error, please retry" }, 500);
+    }
+  }
+};
+async function handle(req, env) {
+  const url = new URL(req.url);
+  // Canonicalize repeated slashes BEFORE auth/ASSETS so //lab, ///lab,
+  // //lab-dashboard, //owner-login, //api/lab/... cannot bypass exact-path
+  // auth checks and then be normalized by ASSETS into private pages.
+  let csCanon = false;
+  if (/\/{2,}/.test(url.pathname)) { url.pathname = url.pathname.replace(/\/{2,}/g, "/"); csCanon = true; }
+  if (url.protocol === "http:" && !["localhost", "127.0.0.1"].includes(url.hostname)) {
+    url.protocol = "https:";
+    return secure(Response.redirect(url.href, 308));
+  }
+  if ((url.hostname === "www.cleansaveapp.com" || url.hostname === "cleansave-downloader.sharp-drive.workers.dev") && (req.method === "GET" || req.method === "HEAD") && PUBLIC_ROUTES.has(url.pathname) && !["/sw.js","/manifest.webmanifest","/offline","/robots.txt","/sitemap.xml"].includes(url.pathname)) {
+    return secure(Response.redirect("https://cleansaveapp.com" + url.pathname + url.search, 301));
+  }
+  const ip = req.headers.get("cf-connecting-ip") || "local";
+  if (req.method === "GET" && (url.pathname === "/ffmpeg-core/ffmpeg-core.js" || url.pathname === "/ffmpeg-core/ffmpeg-core.wasm")) {
+    const file = url.pathname.endsWith(".wasm") ? "ffmpeg-core.wasm" : "ffmpeg-core.js";
+    const up = await fetch("https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/" + file, { cf: { cacheEverything: true, cacheTtl: 31536e3 } });
+    if (!up.ok) return secure(new Response("FFmpeg core unavailable", { status: 502, headers: { "cache-control": "no-store" } }));
+    const h = new Headers({ "content-type": file.endsWith(".wasm") ? "application/wasm" : "text/javascript; charset=utf-8", "cache-control": "public, max-age=31536000, immutable", "cross-origin-resource-policy": "same-origin" });
+    // Do not copy upstream content-length: fetch may decompress gzip, so the copied length can truncate the core.
+    return secure(new Response(up.body, { status: 200, headers: h }), url);
+  }
+  const isPublicRoute = PUBLIC_ROUTES.has(url.pathname);
+  const isLab = ADMIN_ROUTES.has(url.pathname) || url.pathname.startsWith("/lab/") || url.pathname.startsWith("/api/lab");
+  if (url.pathname === loginPath(env) && req.method === "POST") {
+    if (!loginRate(ip)) return json({ error: "Too many login attempts, wait 15 minutes" }, 429);
+    if (!sameOriginPost(req, url)) return json({ error: "Cross-origin requests are not allowed" }, 403);
+    const form = await req.formData().catch(() => null);
+    const email = String(form?.get("email") || form?.get("username") || "").trim().toLowerCase();
+    const password = String(form?.get("password") || "");
+    const configured = !!(env?.LAB_OWNER_EMAIL && env?.LAB_OWNER_PASSWORD_HASH && env?.LAB_SESSION_SECRET);
+    const ownerUser = String(env?.LAB_OWNER_USERNAME || "admin").toLowerCase();
+    const emailOk = configured && (timingSafeEq(email, String(env.LAB_OWNER_EMAIL).toLowerCase()) || timingSafeEq(email, ownerUser));
+    const pwOk = await verifyPassword(password, emailOk ? env.LAB_OWNER_PASSWORD_HASH : "pbkdf2-sha256$100000$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
+    if (emailOk && pwOk) {
+      const session = await makeSession(env);
+      return secure(new Response(null, { status: 303, headers: { location: "/", "set-cookie": `lab_session=${session}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_TTL}`, "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } }));
+    }
+    return secure(new Response(null, { status: 303, headers: { location: loginPath(env) + "?error=1", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } }));
+  }
+  if (req.method === "POST" && (url.pathname === "/owner-login" || url.pathname === "/owner-login.html") && url.pathname !== loginPath(env))
+    return secure(new Response("Not found", { status: 404, headers: { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow, noarchive" } }));
+  if (req.method === "GET" && (url.pathname === loginPath(env) || url.pathname === "/owner-login" || url.pathname === "/owner-login.html")) {
+    if (url.pathname !== loginPath(env)) return secure(new Response("Not found", { status: 404, headers: { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow, noarchive" } }));
+    if (await labAuthorized(req, env)) return secure(new Response(null, { status: 303, headers: { location: "/", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } }));
+    if (!env?.ASSETS) return secure(new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } }));
+    const r = await env.ASSETS.fetch(new Request(new URL("/owner-login", url), req));
+    const h = new Headers(r.headers);
+    h.set("cache-control", "no-store");
+    h.set("x-robots-tag", "noindex, nofollow, noarchive");
+    return withHashCSP(secure(new Response(r.body, { status: r.status, headers: h }), url), url);
+  }
+  if (url.pathname === "/owner-logout" && req.method === "POST") {
+    if (!sameOriginPost(req, url)) return json({ error: "Cross-origin requests are not allowed" }, 403);
+    await revokeSession(req, env);
+    const h = new Headers({ location: "/", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" });
+    h.append("set-cookie", "lab_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0");
+    h.append("set-cookie", "lab_auth=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0");
+    return secure(new Response(null, { status: 303, headers: h }));
+  }
+  if (url.pathname === "/lab-login" && req.method === "POST") {
+    if (!sameOriginPost(req, url)) return json({ error: "Cross-origin requests are not allowed" }, 403);
+    if (!rate(ip)) return json({ error: "Too many requests" }, 429);
+    const form = await req.formData().catch(() => null);
+    const tok = form?.get("token") || "";
+    if (env?.LAB_OWNER_TOKEN && timingSafeEq(String(tok), String(env.LAB_OWNER_TOKEN))) {
+      const h = await sha256hex(String(env.LAB_OWNER_TOKEN));
+      return secure(new Response(null, { status: 303, headers: { location: "/", "set-cookie": `lab_auth=${h}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_TTL}`, "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } }));
+    }
+    return labForbidden();
+  }
+  if (isLab && !await labAuthorized(req, env)) return labForbidden();
+  if (url.pathname === "/api/lab/info" && req.method === "GET") {
+    const cf = req.cf || {};
+    return json({
+      ip: ip === "local" ? null : ip,
+      country: cf.country || null,
+      city: cf.city || null,
+      region: cf.region || null,
+      colo: cf.colo || null,
+      asn: cf.asn || null,
+      network: cf.asOrganization || null,
+      httpProtocol: cf.httpProtocol || null,
+      tlsVersion: cf.tlsVersion || null,
+      auth: { owner: true, method: await labAuthMethod(req, env), platformAccounts: "none \u2014 synthetic screens, no platform login" },
+      networks: { real: 1, simulated: 0, note: "All screens share this one real connection/IP. Different IPs require separate authorized devices/networks; none are faked." }
+    });
+  }
+  if (url.pathname === "/api/lab/resolve" && req.method === "POST") {
+    if (!sameOriginPost(req, url)) return json({ error: "Cross-origin requests are not allowed" }, 403);
+    if (!(req.headers.get("content-type") || "").includes("application/json")) return json({ error: "Invalid request" }, 415);
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      return json({ error: "Invalid request" }, 400);
+    }
+    if (!body.url || typeof body.url !== "string" || body.url.length > 2e3) return json({ error: "Paste a video link" }, 400);
+    try {
+      const d = await resolveCached(body.url.trim());
+      return json({
+        platform: d.platform,
+        title: d.title,
+        thumbnail: d.thumbnail,
+        playbackIndex: playbackIndex(d.variants),
+        duration: d.duration || null,
+        variants: d.variants.map((v, i) => ({ label: v.label, resolution: v.resolution || null, quality: v.quality, width: v.width || null, height: v.height || null, format: v.format || "MP4", size: v.size || null, bitrate: v.bitrate || null, watermark: v.watermark, kind: v.kind || "video", index: i }))
+      });
+    } catch (e) {
+      return json({ error: friendlyError(e) }, 422);
+    }
+  }
+  if (url.pathname === "/api/lab/stream" && req.method === "GET") {
+    const src = url.searchParams.get("src") || "";
+    const idx = Math.max(0, Math.min(10, parseInt(url.searchParams.get("i") || "0", 10) || 0));
+    if (!src || src.length > 2e3) return json({ error: "Invalid link" }, 400);
+    try {
+      return await streamMedia(req, src, idx);
+    } catch (e) {
+      return json({ error: friendlyError(e, "Could not load this video right now. Please try again.") }, 422);
+    }
+  }
+  if (url.pathname === "/api/splitter/fetch" && req.method === "POST") {
+    if (!rate(ip)) return json({ error: "Too many requests, wait a minute" }, 429);
+    if (!sameOriginPost(req, url)) return json({ error: "Cross-origin requests are not allowed" }, 403);
+    if (!(req.headers.get("content-type") || "").includes("application/json")) return json({ error: "Invalid request" }, 415);
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      return json({ error: "Invalid request" }, 400);
+    }
+    const raw = String(body.url || "").trim();
+    if (!raw || raw.length > 2e3) return json({ error: "Paste a video link" }, 400);
+    let u;
+    try {
+      u = new URL(raw);
+    } catch {
+      return json({ error: "Invalid URL \u2014 paste a supported public link or upload the file instead." }, 422);
+    }
+    if (allowed(u.hostname, PAGE_HOSTS)) {
+      try {
+        const d = await resolveCached(raw);
+        const isAdminSp = await labAuthorized(req, env);
+        if (!isAdminSp) await probeVariantDimensions(d.variants, { referer: d._referer, cookie: d._cookie, platform: d.platform });
+        const v = capVariants(d.variants, isAdminSp)[0];
+        if (!v) return json({ error: "No public video source found. Upload the file instead." }, 422);
+        const rr = await safeFetch(v.url, { headers: { "user-agent": UA, "referer": d._referer || raw } }, MEDIA_HOSTS);
+        const ct = rr.headers.get("content-type") || "";
+        const cl = rr.headers.get("content-length");
+        if (!rr.ok || !(ct.includes("video") || ct.includes("octet-stream") || ct.includes("mp4"))) return json({ error: "That link did not return a video. Check it is public, or upload the file instead." }, 502);
+        if (cl && +cl > 524288e3) return json({ error: "Video too large (500 MB limit for link import). Upload in parts or use a smaller file." }, 413);
+        const h = { "content-type": "video/mp4", "cache-control": "no-store", "x-cleansave-title": encodeURIComponent(d.title || "video"), "x-cleansave-thumbnail": encodeURIComponent(d.thumbnail || "") };
+        if (cl) h["content-length"] = cl;
+        return secure(new Response(limitStream(rr.body), { headers: h }));
+      } catch (e) {
+        return json({ error: friendlyError(e, "Could not load this link right now.") + " Or upload the file instead." }, 422);
+      }
+    }
+    const host = u.hostname.toLowerCase();
+    const ip4Num = (ip) => ip.split(".").reduce((a, p) => (a << 8n) + BigInt(Number(p)), 0n);
+    const ip6Num = (ip) => {
+      ip = String(ip).toLowerCase(); if (ip.includes("%")) return null;
+      const mapped = ip.match(/^(.*:)(\d+\.\d+\.\d+\.\d+)$/); if (mapped && mapped[2].split('.').some((p) => (p.length > 1 && p.startsWith('0')) || Number(p) > 255)) return null;
+      if (mapped) { const n = ip4Num(mapped[2]); ip = mapped[1] + (n >> 16n).toString(16) + ":" + (n & 0xffffn).toString(16); }
+      if ((ip.match(/::/g) || []).length > 1) return null;
+      const [l, r] = ip.split("::");
+      const lp = l ? l.split(":") : [], rp = r ? r.split(":") : [];
+      if ([...lp, ...rp].some((p) => !/^[0-9a-f]{1,4}$/.test(p))) return null;
+      if (!ip.includes("::") && lp.length !== 8) return null;
+      if (ip.includes("::") && lp.length + rp.length > 7) return null;
+      const parts = ip.includes("::") ? [...lp, ...Array(8 - lp.length - rp.length).fill("0"), ...rp] : lp;
+      if (parts.length !== 8) return null;
+      return parts.reduce((a, p) => (a << 16n) + BigInt(parseInt(p || "0", 16)), 0n);
+    };
+    const inCidr = (n, base, bits, total) => n !== null && (n >> BigInt(total - bits)) === (base >> BigInt(total - bits));
+    const V4_BLOCK = [["0.0.0.0",8],["10.0.0.0",8],["100.64.0.0",10],["127.0.0.0",8],["169.254.0.0",16],["172.16.0.0",12],["192.0.0.0",24],["192.0.2.0",24],["192.88.99.0",24],["192.168.0.0",16],["198.18.0.0",15],["198.51.100.0",24],["198.97.0.0",24],["203.0.113.0",24],["224.0.0.0",4],["240.0.0.0",4]];
+    const V6_BLOCK = [["::",128],["::1",128],["64:ff9b::",96],["64:ff9b:1::",48],["100::",64],["2001::",32],["2001:2::",48],["2001:db8::",32],["2001:10::",28],["2001:20::",28],["2002::",16],["3fff::",20],["5f00::",16],["fc00::",7],["fe80::",10],["fec0::",10],["ff00::",8],["::ffff:0:0",96]];
+    const isPrivateIP = (ip) => {
+      ip = String(ip || "").toLowerCase().replace(/^\[|\]$/g, ""); if (ip.includes("%")) return true;
+      if (/^\d+\.\d+\.\d+\.\d+$/.test(ip)) { if (ip.split(".").some((p) => p.length > 1 && p.startsWith("0") || Number(p) > 255)) return true; const n = ip4Num(ip); return V4_BLOCK.some(([b, bits]) => inCidr(n, ip4Num(b), bits, 32)); }
+      if (ip.includes(":")) {
+        const n = ip6Num(ip); if (n === null) return true;
+        if (V6_BLOCK.some(([b, bits]) => inCidr(n, ip6Num(b), bits, 128))) {
+          // ::ffff:0:0/96 is IPv4-mapped: block only if embedded IPv4 is special-use
+          if ((n >> 32n) === 0xffffn) { const v4 = n & 0xffffffffn; return V4_BLOCK.some(([b, bits]) => inCidr(v4, ip4Num(b), bits, 32)); }
+          return true;
+        }
+        return false;
+      }
+      return true;
+    };
+    const isPrivateHost = (h) => {
+      h = String(h || "").toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, "");
+      return !h || h === "localhost" || h.endsWith(".localhost") || h.endsWith(".local") || h.endsWith(".internal") || h.endsWith(".home.arpa") || /^\d+$/.test(h) || /^0x[0-9a-f]+$/i.test(h) || ((/^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes(":")) && isPrivateIP(h));
+    };
+    const resolvesPublic = async (h) => {
+      h = String(h || "").toLowerCase().replace(/\.+$/, "");
+      if (isPrivateHost(h)) return false;
+      if (/^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes(":")) return !isPrivateIP(h);
+      try {
+        const answers = [];
+        for (const type of ["A", "AAAA"]) {
+          const r = await fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(h) + "&type=" + type, { headers: { accept: "application/dns-json" } });
+          if (!r.ok) return false;
+          const d = await r.json();
+          for (const a of d.Answer || []) if (a.type === 1 || a.type === 28) answers.push(a.data);
+        }
+        return answers.length > 0 && answers.every((ip) => !isPrivateIP(ip));
+      } catch { return false; }
+    };
+    const privateHost = isPrivateHost(host);
+    if (u.protocol !== "https:" || (u.port && u.port !== "443") || u.username || u.password || privateHost || !(await resolvesPublic(host)) || !/\.(mp4|mov|webm|mkv|m4v)$/i.test(u.pathname))
+      return json({ error: "Unsupported link. Paste a public TikTok/Facebook/Instagram link or a direct https .mp4/.mov/.webm video URL \u2014 or upload the file. DRM, login-walled and paywalled videos are not supported." }, 422);
+    let cur = u.href;
+    for (let hop = 0; hop <= 3; hop++) {
+      const cu = new URL(cur);
+      const ch = cu.hostname.toLowerCase();
+      if (cu.protocol !== "https:" || (cu.port && cu.port !== "443") || cu.username || cu.password || isPrivateHost(ch) || !(await resolvesPublic(ch)))
+        return json({ error: "Redirected to an unsupported host. Upload the file instead." }, 422);
+      const rr = await fetch(cu.href, { redirect: "manual", headers: { "user-agent": UA } });
+      if ([301, 302, 303, 307, 308].includes(rr.status)) {
+        const loc = rr.headers.get("location");
+        if (!loc) return json({ error: "That link could not be opened. Upload the file instead." }, 502);
+        cur = new URL(loc, cu.href).href;
+        continue;
+      }
+      const ct = rr.headers.get("content-type") || "";
+      const cl = rr.headers.get("content-length");
+      if (!rr.ok) return json({ error: "That link could not be opened. Check it is public, or upload the file instead." }, 502);
+      if (!(ct.includes("video") || ct.includes("octet-stream") || ct.includes("mp4"))) return json({ error: "That link is not a direct video file. Upload the file instead." }, 422);
+      if (cl && +cl > 524288e3) return json({ error: "Video too large (500 MB limit for link import)." }, 413);
+      const name = decodeURIComponent(cu.pathname.split("/").pop() || "video.mp4");
+      const h = { "content-type": ct.includes("video") ? ct : "video/mp4", "cache-control": "no-store", "x-cleansave-title": encodeURIComponent(name) };
+      const limited = limitStream(rr.body);
+      return secure(new Response(limited, { headers: h }));
+    }
+    return json({ error: "That link could not be opened. Upload the file instead." }, 502);
+  }
+  if (url.pathname === "/api/resolve" && req.method === "POST") {
+    if (!rate(ip)) return json({ error: "Too many requests, wait a minute" }, 429);
+    if (!sameOriginPost(req, url)) return json({ error: "Cross-origin requests are not allowed" }, 403);
+    if (!(req.headers.get("content-type") || "").includes("application/json")) return json({ error: "Invalid request" }, 415);
+    if (+(req.headers.get("content-length") || 0) > 8192) return json({ error: "Request too large" }, 413);
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      return json({ error: "Invalid request" }, 400);
+    }
+    if (!body.url || typeof body.url !== "string" || body.url.length > 2e3) return json({ error: "Paste a video link" }, 400);
+    try {
+      const _rd = await resolveCached(body.url.trim());
+
+      const isAdmin = await labAuthorized(req, env);
+      await probeVariantDimensions(_rd.variants, { referer: _rd._referer, cookie: _rd._cookie, platform: _rd.platform });
+      const capped = capVariants(_rd.variants, isAdmin);
+      const convertOnly = !capped.length && !isAdmin && _rd.variants.length ? _rd.variants.reduce((a, v) => (v.quality || 0) > (a.quality || 0) ? v : a, _rd.variants[0]) : null;
+      if (!capped.length && !convertOnly) return json({ error: "This video could not be loaded right now. Wait a few seconds and tap Download again, or copy the link again from the original post." }, 422);
+      const shown = capped.length ? capped : [convertOnly];
+      await probeVariantSizes(shown, { referer: _rd._referer, cookie: _rd._cookie });
+      const d = { ..._rd };
+      delete d._cookie;
+      delete d._referer;
+      d.publicMaxQuality = isAdmin ? null : PUBLIC_MAX_QUALITY;
+      // Real withheld variant only: a non-audio variant above the public cap
+      // that capVariants actually withheld (never inferred from shown max).
+      const _withheld = !isAdmin && capped.length ? _rd.variants.filter((v) => v.kind !== "audio" && (v.quality || 0) > PUBLIC_MAX_QUALITY).map((v) => v.quality) : [];
+      d.withheldQuality = _withheld.length ? Math.max(..._withheld) : null;
+      d.noConvert = !!_rd.noConvert;
+      const _alts = shown.filter((x) => x.kind !== "audio").map((x) => ({ u: x.url, q: x.quality || null }));
+      const _audioV = _rd.variants.find((x) => x.kind === "audio");
+      d.variants = await Promise.all(shown.map(async (v) => ({ label: v.label, resolution: v.resolution || null, quality: v.quality, width: v.width || null, height: v.height || null, format: v.format || "MP4", size: v.size || null, bitrate: v.bitrate || null, watermark: v.watermark, kind: v.kind || "video", convertOnly: v === convertOnly, needsMux: !!v.needsMux, dimsVerified: !!v.dimsVerified, audioIndex: v.audioIndex ?? null, index: _rd.variants.indexOf(v), token: await makeDlToken(env, v, { alts: _alts.filter((a) => a.u !== v.url), audioUrl: v.needsMux && _audioV ? _audioV.url : null, isAdmin, convertOnly: v === convertOnly, referer: _rd._referer || "", src: body.url.trim(), title: _rd.title }) })));
+      return json(d);
+    } catch (e) {
+      return json({ error: friendlyError(e), ...recoveryPayload(e) }, 422);
+    }
+  }
+  if (url.pathname === "/api/download" && req.method === "GET") {
+    if (!rate(ip)) return json({ error: "Too many requests" }, 429);
+    const src = url.searchParams.get("src") || "";
+    let idx = Math.max(0, Math.min(10, parseInt(url.searchParams.get("i") || "0", 10) || 0));
+    if (src.length > 2e3) return json({ error: "Invalid link" }, 400);
+    let media, cookie = "", referer = "https://www.tiktok.com/";
+    let _d;
+    const _tok = await verifyDlToken(env, url.searchParams.get("t") || "");
+    const isAdminDlEarly = await labAuthorized(req, env);
+    if (url.searchParams.get("part") === "audio" && !_tok?.au) return json({ error: "Audio part needs a fresh download option. Tap Download again." }, 403);
+    if (_tok) {
+      if ((_tok.q || 0) > PUBLIC_MAX_QUALITY && !isAdminDlEarly && !_tok.adm && !_tok.co)
+        return json({ error: "Choose one of the direct quality options shown." }, 403);
+      const _main = { url: _tok.u, quality: _tok.q, kind: _tok.k || "video" };
+      _d = { title: _tok.title || "video", _referer: _tok.ref || "", _cookie: "",
+        variants: [_main, ..._tok.alts.map((a) => ({ url: a.u, quality: a.q, kind: "video" })),
+          ...(_tok.au ? [{ url: _tok.au, quality: null, kind: "audio" }] : [])] };
+      referer = _tok.ref || referer;
+    } else {
+      try {
+        _d = await resolveCached(src);
+      } catch (e) {
+        return json({ error: "Could not load this public video right now. Tap Download again in a few seconds, or paste the link again." }, 422);
+      }
+    }
+    cookie = _d._cookie || "";
+    referer = _d._referer || referer;
+    const isAdminDl = isAdminDlEarly;
+    if (_tok) idx = url.searchParams.get("part") === "audio" && _tok.au ? _d.variants.length - 1 : 0;
+    if (!isAdminDl && !_tok) await probeVariantDimensions(_d.variants, { referer: _d._referer, cookie: _d._cookie, platform: _d.platform });
+    const allowedVariants = _tok ? _d.variants.filter((v) => v.kind !== "audio") : capVariants(_d.variants, isAdminDl);
+    const convertTarget = [720, 480, 360].includes(+url.searchParams.get("convert")) ? +url.searchParams.get("convert") : 0;
+    const srcVariant = _d.variants[idx];
+    const convertSource = !isAdminDl && convertTarget && srcVariant && (srcVariant.quality || 0) > convertTarget ? srcVariant : null;
+    if (!allowedVariants.length && !convertSource && !(srcVariant && srcVariant.kind !== "audio")) return json({ error: "No direct download is available for this video." }, 403);
+    if (!srcVariant) return json({ error: "That quality option expired. Tap Download again to refresh the options." }, 409);
+    const chosen = url.searchParams.get("part") === "audio" && srcVariant?.kind === "audio" ? srcVariant : convertSource || (allowedVariants.includes(srcVariant) && srcVariant.kind !== "audio" ? srcVariant : !allowedVariants.length && srcVariant?.kind !== "audio" ? srcVariant : null);
+    if (!chosen) return json({ error: "Choose one of the direct quality options shown." }, 403);
+    const _order = [chosen, ...convertSource || chosen?.kind === "audio" ? [] : allowedVariants.filter((v) => v !== chosen && v.kind !== "audio" && (chosen.quality ? v.quality === chosen.quality : !v.quality))].filter(Boolean);
+    let r = null, lastStatus = 0;
+    const _uaRounds = [UA, "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1", FB_CRAWLER_UA];
+    outer: for (const _ua of _uaRounds) {
+    for (const v of _order) {
+      media = v.url;
+      let uu;
+      try {
+        uu = new URL(media);
+      } catch {
+        continue;
+      }
+      if (uu.protocol !== "https:" || !allowed(uu.hostname, MEDIA_HOSTS)) continue;
+      const hdrs = { "user-agent": _ua, "referer": referer };
+      const rangeHdr = req.headers.get("range");
+      if (rangeHdr && /^bytes=\d+-\d*$/.test(rangeHdr)) hdrs.range = rangeHdr;
+      if (cookie && /(^|\.)(facebook|instagram|tiktok)\.com$/i.test(uu.hostname)) hdrs.cookie = cookie;
+      try {
+        const rr = await safeFetch(uu.href, { headers: hdrs }, MEDIA_HOSTS);
+        lastStatus = rr.status;
+        const ctt = rr.headers.get("content-type") || "";
+        if ((rr.ok || rr.status === 206) && (ctt.includes("video") || ctt.includes("audio") || ctt.includes("octet-stream") || ctt.includes("mp4")) && allowed(new URL(rr._finalUrl || rr.url || uu.href).hostname, MEDIA_HOSTS)) {
+          r = rr;
+          break outer;
+        }
+      } catch {
+      }
+    }
+    }
+    if (!r && _tok && _tok.src) {
+      // Media URLs (TikTok especially) are bound to the guest cookie from the
+      // resolve fetch; token has no cookie, so re-resolve fresh server-side
+      // and retry once with that cookie + fresh variant URLs.
+      try {
+        const fresh = await resolveCached(_tok.src, true);
+        await probeVariantDimensions(fresh.variants, { referer: fresh._referer, cookie: fresh._cookie, platform: fresh.platform });
+        const _wantAudio = url.searchParams.get("part") === "audio";
+        const fv = _wantAudio ? fresh.variants.filter((v) => v.kind === "audio") : fresh.variants.filter((v) => v.kind !== "audio" && (!_tok.q || v.quality === _tok.q || !v.quality));
+        outer2: for (const _ua of _uaRounds) {
+          for (const v of fv) {
+            let uu; try { uu = new URL(v.url); } catch { continue; }
+            if (uu.protocol !== "https:" || !allowed(uu.hostname, MEDIA_HOSTS)) continue;
+            const hdrs = { "user-agent": _ua, "referer": fresh._referer || referer };
+            const rangeHdr = req.headers.get("range");
+            if (rangeHdr && /^bytes=\d+-\d*$/.test(rangeHdr)) hdrs.range = rangeHdr;
+            if (fresh._cookie && /(^|\.)(facebook|instagram|tiktok)\.com$/i.test(uu.hostname)) hdrs.cookie = fresh._cookie;
+            try {
+              const rr = await safeFetch(uu.href, { headers: hdrs }, MEDIA_HOSTS);
+              lastStatus = rr.status;
+              const ctt = rr.headers.get("content-type") || "";
+              if ((rr.ok || rr.status === 206) && (ctt.includes("video") || ctt.includes("audio") || ctt.includes("octet-stream") || ctt.includes("mp4"))) { r = rr; break outer2; }
+            } catch {}
+          }
+        }
+      } catch {}
+    }
+    if (!r) return json({ error: "This video could not be downloaded right now (source returned " + (lastStatus || "no response") + "). Wait a few seconds and tap Download again, or paste the link again." }, 502);
+    const cl = r.headers.get("content-length");
+    const cr = r.headers.get("content-range");
+    const totalBytes = cr ? parseInt(cr.split("/")[1], 10) : +cl || 0;
+    if (totalBytes > 524288e3) return json({ error: "Video too large" }, 413);
+    const dh = { "content-type": chosen?.kind === "audio" ? "audio/mp4" : "video/mp4", "content-disposition": contentDisposition(url.searchParams.get("name") || _d.title || "video"), "cache-control": "no-store", "accept-ranges": "bytes" };
+    if (cl && !r.headers.get("content-encoding")) dh["content-length"] = cl;
+    if (cr && r.status === 206) dh["content-range"] = cr;
+    return secure(new Response(limitStream(r.body), { status: r.status === 206 ? 206 : 200, headers: dh }));
+  }
+  if (["/api/resolve", "/api/splitter/fetch"].includes(url.pathname)) return json({ error: "Method not allowed" }, 405);
+  if (url.pathname === "/api/download") return json({ error: "Method not allowed" }, 405);
+  if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
+  if (req.method === "GET" && isPublicRoute && ["/blog", "/faq", "/dmca", "/cookie-policy"].includes(url.pathname)) {
+    const pages = { "/cookie-policy": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Cookie Policy | CleanSave</title><meta name=\"description\" content=\"Cookie Policy \u2014 how CleanSave uses cookies and local storage.\"><link rel=\"canonical\" href=\"https://cleansaveapp.com/cookie-policy\"><style>*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#17122b;background:#fbf9ff}.wrap{max-width:900px;margin:auto;padding:28px 20px 64px}nav{display:flex;gap:22px;align-items:center;padding:18px 0}nav a{color:#403a55;text-decoration:none;font-weight:750}.logo{font-size:24px;font-weight:900;color:#17122b}.logo b{color:#a21caf}h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.04em}h2{margin-top:34px}p,li{color:#625b76;line-height:1.7}a{color:#a21caf}footer{border-top:1px solid #eee5ff;padding-top:22px;color:#8b849e}</style></head><body><div class=\"wrap\"><nav><a class=\"logo\" href=\"/\">Clean<b>Save</b></a><a href=\"/\">Home</a><a href=\"/#tools\">All Tools</a><a href=\"/blog\">Blog</a><a href=\"/faq\">FAQ</a><a href=\"/contact\">Contact</a></nav><h1>Cookie Policy</h1><p>Last updated: 20 December 2026.</p><h2>What we use</h2><p>CleanSave uses only essential cookies and browser local storage needed for the site and app to work, such as remembering your preferences, keeping the installed app shell available offline, and owner sign-in security. We do not use advertising or cross-site tracking cookies at this time.</p><h2>Third parties</h2><p>Our hosting and security provider may set essential cookies to protect the site from abuse. If we add analytics or advertising in future, this policy and our Privacy Policy will be updated first, and consent will be requested where required.</p><h2>Your choices</h2><p>You can clear cookies and site data in your browser settings at any time. Blocking essential storage may stop some features, such as offline mode or saved preferences, from working.</p><h2>Contact</h2><p>Questions: <a href=\"mailto:support@cleansaveapp.com\">support@cleansaveapp.com</a></p><footer>\u00a9 2026 CleanSave \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/dmca\">DMCA</a> \u00b7 <a href=\"/cookie-policy\">Cookie Policy</a></footer></div></body></html>", "/blog": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Blog | CleanSave</title><meta name=\"description\" content=\"Blog \u2014 CleanSave free video downloader and tools.\"><style>*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#17122b;background:#fbf9ff}.wrap{max-width:900px;margin:auto;padding:28px 20px 64px}nav{display:flex;gap:22px;align-items:center;padding:18px 0}nav a{color:#403a55;text-decoration:none;font-weight:750}.logo{font-size:24px;font-weight:900;color:#17122b}.logo b{color:#a21caf}h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.04em}h2{margin-top:34px}p,li{color:#625b76;line-height:1.7}.card{background:#fff;border:1px solid #eee5ff;border-radius:20px;padding:24px;margin:16px 0}a{color:#a21caf}footer{border-top:1px solid #eee5ff;padding-top:22px;color:#8b849e}@media(max-width:640px){.top{padding-top:env(safe-area-inset-top)!important}.nav{max-width:100%!important;min-width:0!important}.menu-btn{flex:0 0 42px!important;display:grid!important;place-items:center}.logo{min-width:0!important}html,body,main,footer,header{overflow-x:clip!important;max-width:100vw!important}.hero-grid{padding:18px 0 14px!important}h1{font-size:34px!important;margin:12px 0 10px!important}.lead{font-size:15px!important}.download-card{margin-top:16px!important}.ad-slot{display:none!important}@media(max-width:640px){.wrap{max-width:100%!important;padding-left:14px!important;padding-right:14px!important;box-sizing:border-box!important}.hero-grid{grid-template-columns:minmax(0,1fr)!important;max-width:100%!important}.hero,.download-card,.lead{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}h1{font-size:clamp(30px,9.5vw,42px)!important;overflow-wrap:break-word!important}.input-wrap{display:flex!important;min-width:0!important}.input-wrap input{min-width:0!important;flex:1 1 auto!important}}@media(max-width:640px){.bottom-nav{display:none!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}.top{z-index:40!important}.cs-dots{height:34px!important;padding:0 11px!important;font-size:12px!important;top:calc(8px + env(safe-area-inset-top))!important}.hero,.hero-grid{padding-top:14px!important;padding-bottom:14px!important}h1{margin:10px 0 8px!important}.lead{margin:8px auto!important}#cs-platform-chips{justify-content:center!important}}.section{padding:22px 0!important}.section h2{font-size:27px!important}}@media(max-width:640px){.top{padding-top:env(safe-area-inset-top)!important;background:#fff!important}.nav{height:auto!important;min-height:60px!important}.menu-btn{flex:0 0 42px!important;width:42px!important;height:42px!important}}</style></head><body><div class=\"wrap\"><nav><a class=\"logo\" href=\"/\">Clean<b>Save</b></a><a href=\"/\">Home</a><a href=\"/#tools\">All Tools</a><a href=\"/blog\">Blog</a><a href=\"/faq\">FAQ</a><a href=\"/contact\">Contact</a></nav><h1>CleanSave Blog</h1><p>Guides for downloading and editing public videos safely and quickly.</p><div class=\"card\"><h2>How to download a public TikTok, Facebook or Instagram video</h2><p>Copy the public video link, paste it on the CleanSave homepage, tap Download, then choose the quality you need. Private or login-only videos are not supported.</p><a href=\"/\">Open the downloader \u2192</a></div><div class=\"card\"><h2>Edit videos privately in your browser</h2><p>Split, trim, compress, convert, add a watermark, extract MP3 audio or thumbnails without uploading your file to CleanSave.</p><a href=\"/#tools\">View free tools \u2192</a></div><footer>\u00a9 2026 CleanSave \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/dmca\">DMCA</a></footer></div></body></html>", "/faq": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>FAQ | CleanSave</title><meta name=\"description\" content=\"FAQ \u2014 CleanSave free video downloader and tools.\"><style>*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#17122b;background:#fbf9ff}.wrap{max-width:900px;margin:auto;padding:28px 20px 64px}nav{display:flex;gap:22px;align-items:center;padding:18px 0}nav a{color:#403a55;text-decoration:none;font-weight:750}.logo{font-size:24px;font-weight:900;color:#17122b}.logo b{color:#a21caf}h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.04em}h2{margin-top:34px}p,li{color:#625b76;line-height:1.7}.card{background:#fff;border:1px solid #eee5ff;border-radius:20px;padding:24px;margin:16px 0}a{color:#a21caf}footer{border-top:1px solid #eee5ff;padding-top:22px;color:#8b849e}</style></head><body><div class=\"wrap\"><nav><a class=\"logo\" href=\"/\">Clean<b>Save</b></a><a href=\"/\">Home</a><a href=\"/#tools\">All Tools</a><a href=\"/blog\">Blog</a><a href=\"/faq\">FAQ</a><a href=\"/contact\">Contact</a></nav><h1>Frequently Asked Questions</h1><h2>Which platforms are supported?</h2><p>Public TikTok, Facebook and Instagram videos.</p><h2>Is CleanSave free?</h2><p>Yes. No registration is required for public downloads up to 1080p and the free browser tools.</p><h2>Can I download private videos?</h2><p>No. Only download public content you own or have permission to save.</p><h2>Do tools upload my files?</h2><p>The free editing tools process files locally in your browser.</p><footer>\u00a9 2026 CleanSave \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/dmca\">DMCA</a></footer></div></body></html>", "/dmca": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>DMCA | CleanSave</title><meta name=\"description\" content=\"DMCA \u2014 CleanSave free video downloader and tools.\"><style>*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#17122b;background:#fbf9ff}.wrap{max-width:900px;margin:auto;padding:28px 20px 64px}nav{display:flex;gap:22px;align-items:center;padding:18px 0}nav a{color:#403a55;text-decoration:none;font-weight:750}.logo{font-size:24px;font-weight:900;color:#17122b}.logo b{color:#a21caf}h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.04em}h2{margin-top:34px}p,li{color:#625b76;line-height:1.7}.card{background:#fff;border:1px solid #eee5ff;border-radius:20px;padding:24px;margin:16px 0}a{color:#a21caf}footer{border-top:1px solid #eee5ff;padding-top:22px;color:#8b849e}</style></head><body><div class=\"wrap\"><nav><a class=\"logo\" href=\"/\">Clean<b>Save</b></a><a href=\"/\">Home</a><a href=\"/#tools\">All Tools</a><a href=\"/blog\">Blog</a><a href=\"/faq\">FAQ</a><a href=\"/contact\">Contact</a></nav><h1>DMCA / Copyright</h1><p>CleanSave does not host user videos. Editing tools process files locally in the visitor's browser, and the downloader retrieves public media from a link the visitor supplies.</p><h2>Rights concerns</h2><p>If you believe content accessible through CleanSave infringes your rights, contact the site owner through the <a href=\"/contact\">Contact page</a> with your name and contact details, a description of the work, the exact URL involved, and a statement that you are the rights holder or authorised to act for them.</p><footer>\u00a9 2026 CleanSave \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/dmca\">DMCA</a></footer></div></body></html>" };
+    let pg=pages[url.pathname];
+    if (url.pathname === "/blog" && !pg.includes("/guides/tiktok-downloader")) pg = pg.replace("</footer>", '<nav class="cs-guide-links" aria-label="CleanSave guides"><h2>CleanSave guides</h2><p><a href="/guides/tiktok-downloader">TikTok downloader guide</a> \u00b7 <a href="/guides/facebook-downloader">Facebook downloader guide</a> \u00b7 <a href="/guides/instagram-downloader">Instagram downloader guide</a> \u00b7 <a href="/guides/video-splitter">Video splitter guide</a> \u00b7 <a href="/guides/watermark">Watermark guide</a> \u00b7 <a href="/guides/troubleshooting">Troubleshooting</a></p></nav></footer>'); if(url.pathname==="/faq") pg=pg.replace("</footer>", "<p>CleanSave supports public TikTok, Facebook, Instagram and YouTube videos you own or have permission to save. Private or age-restricted videos are not supported.</p></footer>"); if(!pg.includes("/cookie-policy")) pg=pg.replace("</footer>", " · <a href=\"/cookie-policy\">Cookie Policy</a></footer>"); if(!pg.includes("rel=\"canonical\"")) pg=pg.replace("</head>", `<link rel="canonical" href="https://cleansaveapp.com${url.pathname}"></head>`); pg=addSocialMeta(pg,url.pathname); if(!pg.includes("cs-final-logo-css")){const flImg='<img class="cs-logo-img" src="/cs-final-logo.webp" alt="CleanSave — Download, Save, Enjoy" width="640" height="414">'; pg=pg.replace(/<body([^>]*)>/,'<body$1><div class="cs-final-brandbar"><a href="/" aria-label="CleanSave home">'+flImg+'</a></div>'); if(pg.includes("</footer>")) pg=pg.replace("</footer>",'<div class="cs-final-footlogo"><a href="/" aria-label="CleanSave home">'+flImg+'</a></div></footer>'); pg=pg.replace("</head>",'<link rel="icon" href="/favicon.ico?v=final-logo-20261226" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=final-logo-20261226"><style id="cs-final-logo-css">.cs-logo-img{height:90px;width:auto;max-width:200px;display:block;object-fit:contain}.cs-final-brandbar{background:#fff;padding:10px 16px;border-bottom:1px solid #f0e6ff}.cs-final-brandbar a{display:inline-block;background:#fff;border-radius:14px;padding:2px 8px}.cs-final-footlogo{padding:18px 16px 4px}.cs-final-footlogo a{display:inline-block;background:#fff;border-radius:14px;padding:4px 10px}footer .cs-logo-img,.cs-final-footlogo .cs-logo-img{height:122px;max-width:230px}@media(max-width:640px){.cs-logo-img{height:74px;max-width:160px}footer .cs-logo-img,.cs-final-footlogo .cs-logo-img{height:104px;max-width:200px}}</style></head>');} pg = csAdSenseContent(pg, url.pathname); return withHashCSP(secure(new Response(pg, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400" } }), url), url, { touch: true });
+  }
+  if (req.method === "GET" && ["/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"].includes(url.pathname)) return csFinalLogoResponse("icon");
+  if (req.method === "GET" && url.pathname === "/manifest.webmanifest") return secure(new Response("{\"name\": \"CleanSave\", \"short_name\": \"CleanSave\", \"description\": \"Free video downloader and tools\", \"id\": \"/\", \"start_url\": \"/?source=pwa\", \"scope\": \"/\", \"display\": \"standalone\", \"background_color\": \"#fbf9ff\", \"theme_color\": \"#7c3aed\", \"icons\": [{\"src\": \"/icon-192.png?v=logo1\", \"sizes\": \"192x192\", \"type\": \"image/png\", \"purpose\": \"any\"}, {\"src\": \"/icon-512.png?v=logo1\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"any\"}, {\"src\": \"/icon-maskable-512.png?v=logo1\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"maskable\"}]}", { headers: { "content-type": "application/manifest+json", "cache-control": "no-store" } }), url);
+  if (req.method === "GET" && url.pathname === "/offline") return withHashCSP(secure(new Response("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Offline | CleanSave</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#fbf9ff;color:#17122b;display:grid;place-items:center;min-height:100dvh;text-align:center;padding:24px}h1{font-size:34px}a{display:inline-block;margin-top:16px;padding:13px 22px;border-radius:12px;color:#fff;text-decoration:none;font-weight:850;background:linear-gradient(90deg,#7c3aed,#db2777)}</style></head><body><main><h1>You are offline</h1><p>CleanSave needs an internet connection to download videos. Your saved tools will work again when you reconnect.</p><a href=\"/\">Try again</a></main></body></html>", { headers: { "content-type": "text/html; charset=

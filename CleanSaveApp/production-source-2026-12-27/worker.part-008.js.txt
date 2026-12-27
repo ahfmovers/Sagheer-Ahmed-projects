@@ -1,0 +1,162 @@
+){\nvar panel=document.getElementById('cs-recovery');if(!panel)return;\nfunction show(code){panel.style.display='block';var why=document.getElementById('cs-rec-why');\n if(code==='IG_PRIVATE')why.textContent='Instagram has restricted this video for our server (age/audience-restricted, private, or withheld from servers), so no public download link exists. We never ask for your password or cookies, and we do not bypass restrictions. If it is your own video, or you have the creator\\u2019s permission, use one of these free options. Files you pick here are processed only in your browser \\u2014 nothing is uploaded.';\n else if(code)why.textContent='This video is restricted for our server ('+code.replace('_PRIVATE','').toLowerCase()+' private/restricted), so no public download link exists. We never ask for your password or cookies, and we do not bypass restrictions. If it is your own video, or you have the creator\\u2019s permission, use one of these free options. Files you pick here are processed only in your browser \\u2014 nothing is uploaded.';}\nwindow.__csRecoveryShow=show;\nvar of=window.fetch;\nwindow.fetch=function(){var args=arguments;var p=of.apply(this,args);\n try{var u=typeof args[0]==='string'?args[0]:(args[0]&&args[0].url)||'';\n  if(u.indexOf('/api/resolve')>-1){p.then(function(r){if(r.status===422){r.clone().json().then(function(d){if(d&&(d.restricted||d.recovery))show(d.code||'');}).catch(function(){});}}).catch(function(){});}}catch(e){}\n return p;};\nvar ph=document.getElementById('privHelp');if(ph&&ph.parentNode)ph.parentNode.insertBefore(panel,ph.nextSibling);\nif(ph&&window.MutationObserver){new MutationObserver(function(){if(ph.style.display!=='none'&&ph.offsetParent!==null)show('');}).observe(ph,{attributes:true,attributeFilter:['style']});}\nfunction fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';}\nfunction magicOk(buf){var b=new Uint8Array(buf);if(b.length<12)return false;\n var ftyp=String.fromCharCode(b[4],b[5],b[6],b[7])==='ftyp';\n var ebml=b[0]===0x1a&&b[1]===0x45&&b[2]===0xdf&&b[3]===0xa3;\n var riff=String.fromCharCode(b[0],b[1],b[2],b[3])==='RIFF';\n return ftyp||ebml||riff;}\nfunction present(file,out,status){var url=URL.createObjectURL(file);out.innerHTML='';\n var v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=url;v.setAttribute('aria-label','Imported video preview');out.appendChild(v);\n var a=document.createElement('a');a.className='cs-rec-btn';a.href=url;a.download=file.name;a.textContent='Save a copy ('+fmt(file.size)+')';out.appendChild(a);\n var tools=[['/video-converter','Converter'],['/video-trimmer','Trimmer'],['/video-splitter','Splitter'],['/video-to-mp3','Video to MP3'],['/video-to-gif','Video to GIF']];\n var p=document.createElement('p');p.className='cs-rec-status';p.textContent='Or open a free tool and pick this same file there: ';out.appendChild(p);\n tools.forEach(function(t,i){var l=document.createElement('a');l.href=t[0];l.textContent=t[1];p.appendChild(l);if(i<tools.length-1)p.appendChild(document.createTextNode(' \\u00b7 '));});\n v.addEventListener('loadedmetadata',function(){status.textContent='Ready: '+file.name+' \\u00b7 '+fmt(file.size)+' \\u00b7 '+Math.round(v.videoWidth)+'\\u00d7'+Math.round(v.videoHeight)+' \\u00b7 '+Math.round(v.duration)+'s. Processed locally, not uploaded.';});\n v.addEventListener('error',function(){status.textContent='File imported ('+fmt(file.size)+'), but this browser cannot preview its format. You can still save a copy or convert it in the Converter tool.';});}\nvar fi=document.getElementById('cs-rec-file');\nfi.addEventListener('change',function(){var f=fi.files&&fi.files[0];var st=document.getElementById('cs-rec-file-status');var out=document.getElementById('cs-rec-file-out');\n if(!f)return;\n if(f.size>300*1024*1024){st.textContent='That file is over 300 MB. Pick a smaller file or trim it first.';return;}\n if(!/\\.(mp4|mov|webm|mkv|m4v|avi)$/i.test(f.name)&&!(f.type||'').startsWith('video/')){st.textContent='That does not look like a video file. Pick an MP4, MOV or WebM video.';return;}\n f.slice(0,16).arrayBuffer().then(function(buf){if(!magicOk(buf)){st.textContent='That file\\u2019s contents do not look like a real video (header check failed). Pick the original video file.';return;}\n  st.textContent='Checking '+f.name+' \\u2026';present(f,out,st);}).catch(function(){st.textContent='Could not read that file. Try picking it again.';});});\nfunction zipEntries(buf){var dv=new DataView(buf);var u8=new Uint8Array(buf);var eocd=-1;\n for(var i=buf.byteLength-22;i>=0&&i>buf.byteLength-66000;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}\n if(eocd<0)throw new Error('notzip');\n var count=dv.getUint16(eocd+10,true);var off=dv.getUint32(eocd+16,true);var entries=[];\n for(var n=0;n<count;n++){if(dv.getUint32(off,true)!==0x02014b50)break;\n  var method=dv.getUint16(off+10,true);var csize=dv.getUint32(off+20,true);var usize=dv.getUint32(off+24,true);\n  var nlen=dv.getUint16(off+28,true);var elen=dv.getUint16(off+30,true);var clen=dv.getUint16(off+32,true);\n  var lho=dv.getUint32(off+42,true);\n  var name=new TextDecoder().decode(u8.subarray(off+46,off+46+nlen));\n  entries.push({name:name,method:method,csize:csize,usize:usize,lho:lho});\n  off+=46+nlen+elen+clen;}\n return entries;}\nfunction zipExtract(buf,e){var dv=new DataView(buf);var u8=new Uint8Array(buf);\n if(dv.getUint32(e.lho,true)!==0x04034b50)return Promise.reject(new Error('badentry'));\n var nlen=dv.getUint16(e.lho+26,true);var elen=dv.getUint16(e.lho+28,true);\n var start=e.lho+30+nlen+elen;var data=u8.subarray(start,start+e.csize);\n if(e.method===0)return Promise.resolve(new Blob([data]));\n if(e.method===8&&window.DecompressionStream){var ds=new DecompressionStream('deflate-raw');\n  return new Response(new Blob([data]).stream().pipeThrough(ds)).blob();}\n return Promise.reject(new Error('method'));}\nvar zi=document.getElementById('cs-rec-zip');\nzi.addEventListener('change',function(){var f=zi.files&&zi.files[0];var st=document.getElementById('cs-rec-zip-status');var out=document.getElementById('cs-rec-zip-out');\n if(!f)return;out.innerHTML='';\n if(f.size>500*1024*1024){st.textContent='That ZIP is over 500 MB. Export a smaller date range or media-only export, then try again.';return;}\n st.textContent='Reading export locally \\u2026';\n f.arrayBuffer().then(function(buf){var entries;\n  try{entries=zipEntries(buf);}catch(e){st.textContent='That is not a readable ZIP export. Pick the ZIP file Meta gave you, unmodified.';return;}\n  var media=entries.filter(function(e){return /\\.(mp4|mov|webm|m4v)$/i.test(e.name)&&e.usize>0;});\n  var photos=entries.filter(function(e){return /\\.(jpe?g|png|webp)$/i.test(e.name);}).length;\n  if(!media.length){st.textContent='No videos found in this export ('+entries.length+' files, '+photos+' photos). Re-export including your media/reels, higher quality.';return;}\n  st.textContent='Found '+media.length+' video(s) and '+photos+' photo(s) in your export. Pick one to preview and save \\u2014 all local.';\n  var ul=document.createElement('ul');out.appendChild(ul);\n  media.slice(0,50).forEach(function(e){var li=document.createElement('li');\n   var b=document.createElement('button');b.type='button';b.textContent='Open '+e.name.split('/').pop()+' ('+fmt(e.usize)+')';\n   b.addEventListener('click',function(){b.disabled=true;b.textContent='Opening \\u2026';\n    zipExtract(buf,e).then(function(blob){var file=new File([blob],e.name.split('/').pop(),{type:'video/mp4'});\n     present(file,out,st);b.disabled=false;b.textContent='Open '+e.name.split('/').pop()+' ('+fmt(e.usize)+')';})\n    .catch(function(){st.textContent='Could not extract '+e.name+' in this browser. Unzip it on your device and use option 1.';b.disabled=false;});});\n   li.appendChild(b);ul.appendChild(li);});\n  if(media.length>50){var p=document.createElement('p');p.className='cs-rec-status';p.textContent='Showing first 50 of '+media.length+' videos.';out.appendChild(p);}\n }).catch(function(){st.textContent='Could not read that ZIP. Try picking it again.';});});\nfunction apiCheck(){var pro=document.getElementById('cs-rec-pro').checked;var own=document.getElementById('cs-rec-own').checked;var con=document.getElementById('cs-rec-consent').checked;\n var st=document.getElementById('cs-rec-api-status');\n if(pro&&own&&con)st.textContent='You look eligible for Meta\\u2019s official route (professional account you own/manage + consent, Standard Access). Blocker: CleanSave\\u2019s Meta app is not yet approved/connected, so this cannot run yet. Options 1 and 2 work now.';\n else if(!pro)st.textContent='Personal accounts cannot use Meta\\u2019s API for this. Switch to a Business/Creator account first, or use options 1\\u20132.';\n else if(!own)st.textContent='Serving accounts you do not own/manage needs Meta App Review + Business Verification (Advanced Access) \\u2014 not available. Ask the creator to share the original file (option 4).';\n else st.textContent='Consent is required before any account connection. Options 1 and 2 need no account.';}\n['cs-rec-pro','cs-rec-own','cs-rec-consent'].forEach(function(id){document.getElementById(id).addEventListener('change',apiCheck);});\ndocument.getElementById('cs-rec-retry').addEventListener('click',function(){panel.style.display='none';\n var u=document.getElementById('url');if(u){u.value='';u.focus();u.scrollIntoView({behavior:'smooth',block:'center'});}});\n})();\n</script>\n";
+        html = html.includes("</body>") ? html.replace("</body>", csRecovery + "</body>") : html + csRecovery;
+      }
+      // batch1 P1: downloader mobile fit (all 4), WebM encoder args, photo-tools a11y.
+      if (["/youtube-video-downloader","/facebook-video-downloader","/instagram-reels-downloader","/tiktok-video-downloader"].includes(url.pathname) && !html.includes('id="cs-dl-mobile-fix"')) {
+        const dlCss = '<style id="cs-dl-mobile-fix">html,body{overflow-x:clip!important;max-width:100%!important}*,*::before,*::after{box-sizing:border-box}img,video{max-width:100%;height:auto}.download-card,.panel{max-width:100%!important}.download-form{display:flex;flex-wrap:wrap;max-width:100%}.input-wrap{min-width:0!important;flex:1 1 160px}.input-wrap input,#url{min-width:0!important;width:100%}.cs-da-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:100%}.cs-da-chips a{min-width:0;overflow-wrap:anywhere}.cs-start{display:inline-flex;max-width:100%}.reschips{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}.rchip{max-width:100%;overflow-wrap:anywhere}@media(max-width:640px){.download-btn{flex:1 1 100%}}</style>';
+        html = html.includes("</head>") ? html.replace("</head>", dlCss + "</head>") : dlCss + html;
+      }
+      if (["/video-converter","/video-splitter","/video-watermark"].includes(url.pathname)) {
+        // ffmpeg.wasm core has no libvpx-vp9/libopus (WebM always failed);
+        // vp8 (libvpx) + vorbis are in the core. No-op if markup differs.
+        html = html.split("libvpx-vp9").join("libvpx").split("libopus").join("libvorbis");
+      }
+      if (url.pathname === "/photo-tools") {
+        const labels = { file:"Choose a picture to edit", removeBg:"Remove background with AI", bgtol:"Background tolerance", bgfeather:"Edge feather", customBg:"Custom background colour", bgFile:"Upload a background picture", compareBg:"Show original picture for comparison", zoom:"Zoom", bri:"Brightness", con:"Contrast", sat:"Colour saturation", sharp:"Sharpness", smooth:"Smooth and denoise", compare:"Show original picture for comparison" };
+        for (const [id, label] of Object.entries(labels)) {
+          html = html.replace(new RegExp('<input(?![^>]*aria-label)([^>]*\\bid="' + id + '"[^>]*)>'), '<input aria-label="' + label + '"$1>');
+        }
+        html = html.replace(/<p class="small" id="bgStatus">/, '<p class="small" id="bgStatus" role="status" aria-live="polite">');
+      }
+      // P2 inbound guide links from relevant platform/tool pages (asset pages,
+      // worker-injected; guides were sitemap-only orphans).
+      const csGuideFor = { "/tiktok-video-downloader": ["/guides/tiktok-downloader", "Read the TikTok downloader guide"],
+        "/facebook-video-downloader": ["/guides/facebook-downloader", "Read the Facebook downloader guide"],
+        "/instagram-reels-downloader": ["/guides/instagram-downloader", "Read the Instagram downloader guide"],
+        "/video-splitter": ["/guides/video-splitter", "Read the video splitter guide"],
+        "/video-watermark": ["/guides/watermark", "Read the watermark guide"] }[url.pathname];
+      if (csGuideFor && !html.includes('href="' + csGuideFor[0] + '"')) {
+        const gl = '<p class="cs-guide-link"><a href="' + csGuideFor[0] + '">' + csGuideFor[1] + "</a></p>";
+        html = html.includes("</footer>") ? html.replace("</footer>", gl + "</footer>")
+          : html.includes("</body>") ? html.replace("</body>", gl + "</body>") : html + gl;
+      }
+      // P2.1 bookmarklet UX (REVIEW ONLY): clicking #bmLink on CleanSave itself
+      // is blocked by the hash CSP (a javascript: URL is never hash-allowed)
+      // and used to fail silently. Intercept that click with instructions and
+      // a copy-code button. Drag-to-bookmarks-bar is untouched: the href stays
+      // the javascript: code set by the home inline script and there is no
+      // dragstart handler. Injected before the final-HTML hashing below, so
+      // this script is auto-hashed into script-src -- no CSP change and no
+      // 'unsafe-inline' added. Home/YT only (the only pages with #bmLink).
+      if ((url.pathname === "/" || url.pathname === "/index.html" || url.pathname === "/youtube-video-downloader") &&
+          html.includes('id="bmLink"') && !html.includes('id="cs-p21-bookmarklet"')) {
+        const bmUx = `<script id="cs-p21-bookmarklet">
+(function(){
+ var bm=document.getElementById('bmLink');
+ if(!bm||document.getElementById('cs-bm-copy'))return;
+ var code=bm.getAttribute('href')||'';
+ var msg=document.createElement('p');
+ msg.id='cs-bm-msg';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
+ msg.style.cssText='margin:0;font-size:13px;line-height:1.55;color:#403a55';
+ var btn=document.createElement('button');
+ btn.type='button';btn.id='cs-bm-copy';btn.textContent='Copy bookmarklet code';
+ btn.style.cssText='margin:8px 0 0 8px;min-height:44px;padding:10px 14px;border:1px solid #d8b4fe;border-radius:11px;background:#faf5ff;color:#86198f;font:inherit;font-size:13px;font-weight:800;cursor:pointer;vertical-align:middle';
+ bm.parentNode.insertBefore(btn,bm.nextSibling);
+ bm.parentNode.insertBefore(msg,btn.nextSibling);
+ bm.title='Drag me to your bookmarks bar, then click the bookmark on your Facebook video tab';
+ bm.setAttribute('aria-describedby','cs-bm-msg');
+ function show(t){msg.style.margin='8px 0 0';msg.textContent=t;}
+ bm.addEventListener('click',function(e){
+  e.preventDefault();
+  show('Do not click it here -- clicking on CleanSave does nothing. Drag "CleanSave Private Helper" to your bookmarks bar, open your own video in a Facebook tab, then click the bookmark there. On mobile there is no bookmarks bar: use option 1 (make your post Public, then paste the link above) or option 2 (save it in the Facebook app or screen-record your own video, then upload it to our free tools). Desktop alternative: use "Copy bookmarklet code" and paste it as the URL/address of a new bookmark.');
+ });
+ function copied(){
+  show('Copied. Create a new bookmark and paste this code as its URL/address, then click that bookmark while your own video is open in a Facebook tab.');
+  btn.textContent='Copied';
+  setTimeout(function(){btn.textContent='Copy bookmarklet code';},2500);
+ }
+ function fallback(){
+  var ta=document.getElementById('cs-bm-code');
+  if(!ta){
+   ta=document.createElement('textarea');
+   ta.id='cs-bm-code';ta.readOnly=true;ta.rows=3;
+   ta.setAttribute('aria-label','Bookmarklet code');
+   ta.style.cssText='display:block;width:100%;box-sizing:border-box;margin:8px 0 0;border:1px solid #d8b4fe;border-radius:11px;padding:10px;font:inherit;font-size:12px';
+   msg.parentNode.insertBefore(ta,msg.nextSibling);
+  }
+  ta.value=code;ta.focus();ta.select();
+  try{ta.setSelectionRange(0,ta.value.length);}catch(e){}
+  var ok=false;
+  try{ok=document.execCommand('copy');}catch(e){}
+  if(ok){ta.parentNode.removeChild(ta);copied();}
+  else{show('Automatic copy was blocked. The bookmarklet code is selected below -- press Ctrl+C (or Cmd+C on Mac) to copy it, then paste it as the URL/address of a new bookmark.');}
+ }
+ btn.addEventListener('click',function(){
+  code=bm.getAttribute('href')||code;
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+   navigator.clipboard.writeText(code).then(copied,fallback);
+  }else{fallback();}
+ });
+})();
+</script>`;
+        html = html.includes("</body>") ? html.replace("</body>", bmUx + "</body>") : html + bmUx;
+      }
+      if (html.includes("paste.js") && !html.includes('id="cs-paste-css"')) {
+        const pst = '<style id="cs-paste-css">' + CS_PASTE_CSS +
+          ".pasteWrap>button.pasteBtn{height:44px!important;min-height:44px!important;max-height:44px!important}</style>";
+        html = html.includes("</head>") ? html.replace("</head>", pst + "</head>") : pst + html;
+      }
+      // P2 touch-target + focus-visible CSS: LAST style (after cs-new-theme),
+      // home/YT Block A + premium-tools Block B on every transformed page
+      // (premium.css is an asset; equivalent injected via worker transform).
+      if (!html.includes('id="cs-p2-touch"')) {
+        const tst = '<style id="cs-p2-touch">' + CS_P2_TOUCH_CSS + "</style>";
+        html = html.includes("</body>") ? html.replace("</body>", tst + "</body>") : html + tst;
+      }
+      html = csAdSenseContent(html, url.pathname);
+      const isAdmin = await labAuthorized(req, env);
+      if (isAdmin && !html.includes('id="cs-admin-tools"')) {
+        const adminTools = "<style>/* Admin UI: Admin Tools pill on the right, premium white dropdown */\n.cs-admin{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}\n.cs-dots{position:fixed;top:calc(12px + env(safe-area-inset-top));z-index:9999;height:42px;padding:0 16px;border-radius:999px;border:0;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-size:14px;font-weight:800;letter-spacing:.01em;line-height:1;cursor:pointer;box-shadow:0 10px 24px rgba(190,24,93,.32),inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;gap:8px;font-family:inherit}\n.cs-dots-right{right:12px}.cs-gear{font-size:17px;line-height:1}.cs-caret{font-size:12px;transition:transform .18s}\n.cs-dots[aria-expanded=\"true\"]{filter:brightness(1.06)}.cs-dots[aria-expanded=\"true\"] .cs-caret{transform:rotate(180deg)}\n.cs-menu{position:fixed;top:calc(62px + env(safe-area-inset-top));z-index:9999;width:min(250px,calc(100vw - 24px));background:rgba(255,255,255,.98);backdrop-filter:blur(16px);border:1px solid rgba(124,58,237,.10);border-radius:18px;box-shadow:0 20px 45px rgba(76,29,149,.20);overflow:hidden;color:#17203d;padding:8px;box-sizing:border-box}\n.cs-menu[hidden]{display:none}\n.cs-menu-right{right:12px}\n.cs-head{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid rgba(148,163,184,.16)}\n.cs-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.14)}\n.cs-title{color:#fff;font-size:13px;font-weight:800;letter-spacing:.02em}.cs-sub{font-size:11px;color:#94a3b8;margin-top:1px}\n.cs-actions{display:grid;grid-template-columns:1fr;gap:2px;padding:0}\n.cs-btn{appearance:none;border:0;background:transparent;color:#17203d;border-radius:12px;min-height:44px;padding:8px 10px;display:flex;align-items:center;justify-content:flex-start;gap:11px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;transition:.18s;width:100%;box-sizing:border-box;font-family:inherit;text-align:left}\n.cs-btn:hover{background:#f5f0ff}.cs-btn[aria-expanded=\"true\"]{background:#f1eaff}\n.cs-icon{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:50%;font-size:12px;line-height:1;color:#fff}\n.muse .cs-icon{background:linear-gradient(135deg,#7c3aed,#ec4899)}.browser .cs-icon{background:#2563eb}.scanner .cs-icon{background:#059669}.cs-icon.logout{background:linear-gradient(135deg,#e52b89,#7835ef);color:#fff;font-size:14px}.cs-logout{margin-top:6px;padding-top:6px;border-top:1px solid #f3e8ff}.cs-logout .cs-btn{color:#c2185b}.cs-logout .cs-btn:hover{background:#fdf2f8}\n.cs-panel{border-top:1px solid #ede9fe;padding:12px 8px 6px;max-height:min(58vh,520px);overflow:auto;color:#17203d}\n.cs-panel[hidden]{display:none}.cs-panel h2{font-size:15px;margin:0 0 4px;color:#17203d}.cs-panel p{font-size:12px;line-height:1.5;color:#64748b;margin:0 0 11px}\n.cs-row{display:flex;flex-direction:column;gap:8px}.cs-primary{min-height:40px}.cs-input,.cs-textarea{width:100%;background:#f8fafc;border:1px solid #e2e8f0;color:#17203d;border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;outline:none;box-sizing:border-box}\n.cs-input:focus,.cs-textarea:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.18)}\n.cs-primary{border:0;border-radius:11px;padding:0 15px;color:#fff;font-weight:850;cursor:pointer;background:linear-gradient(90deg,#7c3aed,#ec4899);white-space:nowrap}\n.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.cs-small{border:1px solid #e2e8f0;background:#f8fafc;color:#334155;border-radius:10px;min-height:38px;padding:8px;font-size:12px;font-weight:750;cursor:pointer;text-align:center}\n.cs-msg{min-height:17px;font-size:12px;color:#db2777;margin-top:8px}.cs-count{font-size:12px;color:#475569;font-weight:750;margin:8px 0}\n.cs-table{width:100%;border-collapse:collapse;font-size:12px}.cs-table th,.cs-table td{padding:8px 6px;border-top:1px solid #eef2ff;text-align:left;word-break:break-all}.cs-table a{color:#7c3aed;font-weight:800;text-decoration:none}\n</style>\n<div class=\"cs-admin\" id=\"cs-admin-tools\" aria-label=\"Admin Tools\">\n  <button class=\"cs-dots cs-dots-right\" id=\"csDotsRight\" type=\"button\" aria-expanded=\"false\" aria-controls=\"csMenuRight\" aria-label=\"Admin Tools menu\"><span class=\"cs-gear\">⚙</span>Admin Tools<span class=\"cs-caret\">▾</span></button>\n  <div class=\"cs-menu cs-menu-right\" id=\"csMenuRight\" hidden>\n    <nav class=\"cs-actions\" aria-label=\"Admin tools\">\n      <a class=\"cs-btn muse\" href=\"/lab#muse\"><span class=\"cs-icon\">✦</span>Muse</a>\n      <button class=\"cs-btn browser\" id=\"browserBtn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"browserPanel\"><span class=\"cs-icon\">◎</span>Browser</button>\n      <button class=\"cs-btn scanner\" id=\"scannerBtn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"scannerPanel\"><span class=\"cs-icon\">⌁</span>Scanner</button>\n      <form class=\"cs-logout\" method=\"POST\" action=\"/owner-logout\" style=\"margin:0\" aria-label=\"Logout\"><button class=\"cs-btn\" type=\"submit\"><span class=\"cs-icon logout\">⇥</span>Logout</button></form>\n    </nav>\n    <section class=\"cs-panel\" id=\"browserPanel\" hidden>\n      <h2>Browser</h2>\n      <p>Type only the inbox number. The full reusable.email address is built in.</p>\n      <div class=\"cs-row\">\n        <input class=\"cs-input\" id=\"browserNumber\" inputmode=\"numeric\" autocomplete=\"off\" placeholder=\"001\" aria-label=\"Inbox number\">\n        <button class=\"cs-primary\" id=\"openInbox\" type=\"button\">Open Inbox</button>\n      </div>\n      <div class=\"cs-msg\" id=\"browserMsg\" role=\"status\"></div>\n    </section>\n    <section class=\"cs-panel\" id=\"scannerPanel\" hidden>\n      <h2>Scanner</h2>\n      <p>Import your known MJP records, remove duplicates, organize them, and export to Excel. Messages are not opened or inspected.</p>\n      <textarea class=\"cs-textarea\" id=\"importText\" rows=\"4\" placeholder=\"001, 002, mjp101@reusable.email\"></textarea>\n      <div class=\"cs-grid\">\n        <button class=\"cs-small\" id=\"importBtn\" type=\"button\">Import Records</button>\n        <label class=\"cs-small\">Import File<input id=\"importFile\" type=\"file\" accept=\".txt,.csv,.tsv\" hidden></label>\n        <button class=\"cs-small\" id=\"candidatesBtn\" type=\"button\">Load 001–1000</button>\n        <button class=\"cs-small\" id=\"exportBtn\" type=\"button\">Export Excel (.xls)</button>\n        <button class=\"cs-small\" id=\"csScannerClear\" type=\"button\">Clear</button>\n      </div>\n      <input class=\"cs-input\" id=\"search\" type=\"search\" placeholder=\"Search number or email\">\n      <div class=\"cs-count\" id=\"count\">0 records</div>\n      <table class=\"cs-table\"><thead><tr><th>No.</th><th>Email</th><th>Status</th><th></th></tr></thead><tbody id=\"rows\"></tbody></table>\n      <div class=\"cs-msg\" id=\"scannerMsg\" role=\"status\"></div>\n    </section>\n  </div>\n</div>\n<script>\n(()=>{\nconst $=id=>document.getElementById(id);\nconst csMenus=[[$('csDotsRight'),$('csMenuRight')]];\nfunction csCloseMenus(except){csMenus.forEach(([b,m])=>{if(m!==except){m.hidden=true;b.setAttribute('aria-expanded','false')}})}\ncsMenus.forEach(([b,m])=>{b.onclick=e=>{e.stopPropagation();const show=m.hidden;csCloseMenus(m);m.hidden=!show;b.setAttribute('aria-expanded',String(show))}});\ndocument.addEventListener('click',e=>{if(!e.target.closest('.cs-admin'))csCloseMenus(null)});\nfunction toggle(panel,btn){const show=panel.hidden;[$('browserPanel'),$('scannerPanel')].forEach(p=>p.hidden=true);[$('browserBtn'),$('scannerBtn')].forEach(b=>b.setAttribute('aria-expanded','false'));panel.hidden=!show;btn.setAttribute('aria-expanded',String(show));}\n$('browserBtn').onclick=()=>toggle($('browserPanel'),$('browserBtn'));\n$('scannerBtn').onclick=()=>toggle($('scannerPanel'),$('scannerBtn'));\nconst fmt=v=>{const n=Number(v);return Number.isInteger(n)&&n>=1&&n<=1000?(n===1000?'1000':String(n).padStart(3,'0')):null};\nconst email=f=>'mjp'+f+'@reusable.email', url=f=>'https://reusable.email/'+email(f)+'/inbox';\nfunction openInbox(){const f=/^\\d{1,4}$/.test($('browserNumber').value.trim())?fmt($('browserNumber').value.trim()):null;if(!f){$('browserMsg').textContent='Enter a number from 001 to 1000.';return}$('browserNumber').value=f;$('browserMsg').textContent='Opening '+email(f)+' in a new tab.';window.open(url(f),'_blank','noopener,noreferrer')}\n$('openInbox').onclick=openInbox;$('browserNumber').addEventListener('keydown',e=>{if(e.key==='Enter')openInbox()});\nconst records=new Map();\nfunction add(v,status){const f=fmt(v);if(f&&(!records.has(f)||status==='Imported'))records.set(f,{n:f,email:email(f),status})}\nfunction visible(){const q=$('search').value.trim().toLowerCase();return[...records.values()].sort((a,b)=>a.n-b.n).filter(r=>!q||r.n.includes(q)||r.email.includes(q)||r.status.toLowerCase().includes(q))}\nfunction render(){const all=visible();const list=all.slice(0,100);$('count').textContent=records.size+' records'+(all.length!==records.size?' · '+all.length+' matching':'')+(all.length>list.length?' · showing first 100':'');$('rows').innerHTML=list.length?list.map(r=>'<tr><td>'+r.n+'</td><td>'+r.email+'</td><td>'+r.status+'</td><td><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"'+url(r.n)+'\">Open</a></td></tr>').join(''):'<tr><td colspan=\"4\">No records yet.</td></tr>'}\nfunction importText(t,label){const found=new Set();for(const m of String(t).matchAll(/(?:^|[\\s,;|])(?:mjp\\s*)?(\\d{1,4})(?:\\s*@reusable\\.email)?(?=$|[\\s,;|])/gi)){const f=fmt(m[1]);if(f)found.add(f)}found.forEach(f=>add(f,'Imported'));saveImported();render();$('scannerMsg').textContent=found.size?'Imported '+found.size+' unique record(s) from '+label+'.':'No valid MJP numbers found.'}\n$('importBtn').onclick=()=>importText($('importText').value,'text box');\n$('importFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>importText(t,f.name));e.target.value=''};\n$('candidatesBtn').onclick=()=>{for(let n=1;n<=1000;n++)add(n,'Candidate');render();$('scannerMsg').textContent='Loaded MJP001–MJP1000 as candidates. No messages were inspected.'};\n$('search').oninput=render;\n$('exportBtn').onclick=()=>{const list=visible();if(!list.length){$('scannerMsg').textContent='No records to export.';return}const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');const rows=list.map(r=>'<Row><Cell><Data ss:Type=\"String\">'+r.n+'</Data></Cell><Cell><Data ss:Type=\"String\">'+r.email+'</Data></Cell><Cell><Data ss:Type=\"String\">'+esc(r.status)+'</Data></Cell><Cell><Data ss:Type=\"String\">'+url(r.n)+'</Data></Cell></Row>').join('');const book='<?xml version=\"1.0\"?><?mso-application progid=\"Excel.Sheet\"?><Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\"><Worksheet ss:Name=\"Inbox Records\"><Table><Row><Cell><Data ss:Type=\"String\">Number</Data></Cell><Cell><Data ss:Type=\"String\">Email</Data></Cell><Cell><Data ss:Type=\"String\">Status</Data></Cell><Cell><Data ss:Type=\"String\">Inbox URL</Data></Cell></Row>'+rows+'</Table></Worksheet></Workbook>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([book],{type:'application/vnd.ms-excel'}));a.download='cleansave-inbox-records.xls';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};\nrender();\n\nfunction saveImported(){try{localStorage.setItem('cs-scanner-imported-records',JSON.stringify([...records.values()].filter(r=>r.status==='Imported').map(r=>r.n)))}catch(e){}}\n$('csScannerClear').onclick=()=>{records.clear();$('importText').value='';$('search').value='';saveImported();render();$('scannerMsg').textContent='Scanner results cleared.'};\ntry{JSON.parse(localStorage.getItem('cs-scanner-imported-records')||'[]').forEach(n=>add(n,'Imported'))}catch(e){}\nrender();\n})();\n</script>\n";
+        html = html.includes("</body>") ? html.replace("</body>", adminTools + "</body>") : html + adminTools;
+        h.set("x-cleansave-admin", "1");
+        h.set("x-robots-tag", "noindex, nofollow, noarchive");
+      }
+      h.set("cache-control", isAdmin ? "no-store, must-revalidate" : "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400");
+      // P2 hash CSP computed on final HTML (incl. admin fragment when present).
+      const csHashes = await hashInline(html);
+      if (html.includes("paste.js")) csHashes.css.push(await csHashB64(CS_PASTE_CSS));
+      h.set("content-security-policy", cspFor(url.pathname, csHashes.js, [...new Set(csHashes.css)]));
+      h.delete("content-length");
+      h.delete("etag");
+      return new Response(html, { status: 200, headers: h });
+    }
+    if (url.pathname === "/sw.js" || url.pathname === "/manifest.webmanifest" || url.pathname === "/admin-manifest.webmanifest" || url.pathname === "/" || /\.html$/.test(url.pathname) || !/\.[a-z0-9]+$/i.test(url.pathname)) {
+      h.set("cache-control", "no-store, must-revalidate");
+      changed = true;
+    }
+    if (url.pathname === "/sw.js") {
+      h.set("service-worker-allowed", "/");
+      changed = true;
+    }
+    if (isLab || url.pathname === loginPath(env) || url.pathname === "/admin-manifest.webmanifest") {
+      h.set("x-robots-tag", "noindex, nofollow, noarchive");
+      h.set("cache-control", "no-store");
+      changed = true;
+    }
+    if (req.method === "GET" && r.status === 200 && isHtml)
+      return withHashCSP(new Response(r.body, { status: r.status, headers: h }), url);
+    return changed ? new Response(r.body, { status: r.status, headers: h }) : r;
+  }
+  return secure(new Response("Not found", { status: 404 }));
+}
+__name(handle, "handle");
+export {
+  PUBLIC_MAX_QUALITY,
+  capVariants,
+  contentDisposition,
+  decodeEntities,
+  worker_default as default,
+  extract,
+  fbSurfaces,
+  fbVideoIds,
+  parseTkhdDimensions,
+  probeVariantDimensions,
+  probeVariantSizes,
+  qualityOf,
+  sanitizeFilename
+};
+//# sourceMappingURL=worker.js.map
+
+
+
+

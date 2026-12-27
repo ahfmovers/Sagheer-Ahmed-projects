@@ -1,0 +1,72 @@
+{
+  "desktop-1280": {
+    "logos": [
+      {
+        "cls": "cs-logo-img",
+        "natural": [
+          640,
+          414
+        ],
+        "rendered": [
+          139.1,
+          90
+        ],
+        "x": 58,
+        "y": 6,
+        "complete": true
+      },
+      {
+        "cls": "cs-logo-img",
+        "natural": [
+          640,
+          414
+        ],
+        "rendered": [
+          188.6,
+          122
+        ],
+        "x": 58,
+        "y": 2167,
+        "complete": true
+      }
+    ],
+    "scrollW": 1280,
+    "innerW": 1280,
+    "title": "CleanSave — Free Online Video Downloader for TikTok, Facebook, Instagram & YouTube"
+  },
+  "mobile-390": {
+    "logos": [
+      {
+        "cls": "cs-logo-img",
+        "natural": [
+          640,
+          414
+        ],
+        "rendered": [
+          114.4,
+          74
+        ],
+        "x": 66,
+        "y": 6,
+        "complete": true
+      },
+      {
+        "cls": "cs-logo-img",
+        "natural": [
+          640,
+          414
+        ],
+        "rendered": [
+          160.8,
+          104
+        ],
+        "x": 14,
+        "y": 2257,
+        "complete": true
+      }
+    ],
+    "scrollW": 390,
+    "innerW": 390,
+    "title": "CleanSave — Free Online Video Downloader for TikTok, Facebook, Instagram & YouTube"
+  }
+}

@@ -1,0 +1,16 @@
+# SHA-256 manifest — CleanSave production source package, 27 Dec 2026
+# Verify: sha256sum -c SHA256SUMS.txt   (run inside this folder)
+# This manifest lists every packaged file except itself.
+# Reconstructed worker.js sha256: eec3fcb56b5255f31e96fee8fe1a0c3c4db8ae36b159bc7bc89a8795e34be0e6
+b823c5d55d3828265139c6939d0211f7334bd13dbe6c7bcb50082d348cdf0a5f  CONFIG-SUMMARY.md
+fb2e8cf103c6c9515b9ebdfbe4787049963f70304dedc167b4b1ddd6b5ebee28  README.md
+80669d96300edaa5c199133237d86bb5e41d7975cfdacfd58d2d55758506a687  SECRET-SCAN.md
+40c5dff2d2c830b1a352b3add517872040df509a49094f988545808d9135ad7a  SOURCE-ASSET-PARITY.md
+fd4c60ca17f56f9341392fb437a80a440fbaa9a5dc9d1dd67b6097a1bcd6d737  worker.part-001.js.txt
+b33963b7196064a5d3d056b0a55f0e05c37e7ba9d8b125e559ac4a7a6acd103f  worker.part-002.js.txt
+7a98d8f09cfd09559577628f7740e5eb0f23e18eb9189fe547863deb7f3bf637  worker.part-003.js.txt
+0f6955f1dc8d3c0cc9ae3a254346677604142f29bddce5348d73b4a11498d2e4  worker.part-004.js.txt
+56cc0008d8855a7f588a6ca5feaa3556c77ef166febb6b9fcc8d96e5739f30df  worker.part-005.js.txt
+c2ae2f9833ae94f052d692a547b2c74fc311b78a5544d6d857f048ec820e8534  worker.part-006.js.txt
+8bfb8be61fcd4d1f8f9356c761b3ee9abe4df657ea7a9dd53f00cccc944a988a  worker.part-007.js.txt
+4d5c8bd3c7b27f54b01a1fdba71f7da75a07e46c70f43ae5aaa9baccb0729e8d  worker.part-008.js.txt

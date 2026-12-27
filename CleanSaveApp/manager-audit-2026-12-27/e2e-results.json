@@ -1,0 +1,895 @@
+{
+ "started_utc": "2026-12-27T06:39:14.681348+00:00",
+ "finished_utc": "2026-12-27T06:43:18.299898+00:00",
+ "base": "https://cleansaveapp.com",
+ "method": "POST /api/resolve -> token /api/download (full file) -> ffprobe; media deleted after probe; tokens not recorded",
+ "results": [
+  {
+   "platform": "facebook",
+   "url": "https://www.facebook.com/reel/2288203735376232/",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "STOP! Video download karna hai bina ads ke? \ud83d\ude31 CleanSave try karo \u2014 TikTok, Facebook aur Instagram public videos, no ads,",
+   "variant": {
+    "label": "360p \u00b7 360\u00d7640",
+    "quality": 360,
+    "width": 360,
+    "height": 640,
+    "size": 1242513,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 1242513,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 360,
+      "height": 640
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "61.541016",
+     "size": "1242513"
+    }
+   },
+   "metadata": {
+    "bytes": 1242513,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 360,
+    "height": 640,
+    "duration_s": 61.541
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "facebook",
+   "url": "https://www.facebook.com/reel/1696280765329796/",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "HUM SAB ALLAH KE MOHTAJ HAIN \ud83e\udd32\ud83e\udd0d Surah Fatir 35:15-17 \u2014 Aye logo, tum sab Allah ke mohtaj ho, aur Allah hi be-niyaz, tama",
+   "variant": {
+    "label": "360p \u00b7 360\u00d7640",
+    "quality": 360,
+    "width": 360,
+    "height": 640,
+    "size": 3943592,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 3943592,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 360,
+      "height": 640
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "71.700000",
+     "size": "3943592"
+    }
+   },
+   "metadata": {
+    "bytes": 3943592,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 360,
+    "height": 640,
+    "duration_s": 71.7
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "facebook",
+   "url": "https://www.facebook.com/reel/3254732211389305/",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "Surah Ya-Sin ayat 1-12 \u2014 by the wise Qur\u2019an, on a straight path. Listen, repeat and reflect. Follow, like and share for ",
+   "variant": {
+    "label": "360p \u00b7 360\u00d7640",
+    "quality": 360,
+    "width": 360,
+    "height": 640,
+    "size": 4392373,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 4392373,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 360,
+      "height": 640
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "144.500000",
+     "size": "4392373"
+    }
+   },
+   "metadata": {
+    "bytes": 4392373,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 360,
+    "height": 640,
+    "duration_s": 144.5
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kitchenresturaint/video/7723242069229194497",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "Check out Kitchen And Restaurant\u2019s video.",
+   "variant": {
+    "label": "576p \u00b7 576\u00d71024",
+    "quality": 576,
+    "width": 576,
+    "height": 1024,
+    "size": 4413801,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 4413801,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     },
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 576,
+      "height": 1024
+     }
+    ],
+    "format": {
+     "duration": "33.800000",
+     "size": "4413801"
+    }
+   },
+   "metadata": {
+    "bytes": 4413801,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 576,
+    "height": 1024,
+    "duration_s": 33.8
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@discovery/video/7166508391266045230",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "121.1K likes, 2367 comments. \u201c#NASA\u2019s Artemis I has successfully launched from the Kennedy Space Center at 1:47am ET, a ",
+   "variant": {
+    "label": "576p \u00b7 576\u00d71024",
+    "quality": 576,
+    "width": 576,
+    "height": 1024,
+    "size": 4857995,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 4857995,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 576,
+      "height": 1024
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "59.070000",
+     "size": "4857995"
+    }
+   },
+   "metadata": {
+    "bytes": 4857995,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 576,
+    "height": 1024,
+    "duration_s": 59.07
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nbcchicago/video/7623927089581788430",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "729 likes, 11 comments. \u201cNASA's long-awaited Artemis II mission launched four astronauts on a planned 10-day journey aro",
+   "variant": {
+    "label": "720p \u00b7 720\u00d71280",
+    "quality": 720,
+    "width": 720,
+    "height": 1280,
+    "size": 3686291,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 3686291,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     },
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+     }
+    ],
+    "format": {
+     "duration": "98.325011",
+     "size": "3686291"
+    }
+   },
+   "metadata": {
+    "bytes": 3686291,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 98.325
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DhEj4E2vDun/",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "Sagheer Ahmed on Instagram: \"STOP! Video download karna hai bina ads ke? \ud83d\ude31 CleanSave try karo \u2014 TikTok, Facebook aur Ins",
+   "variant": {
+    "label": "720p \u00b7 720\u00d71280",
+    "quality": 720,
+    "width": 720,
+    "height": 1280,
+    "size": 2910823,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 2910823,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "61.647574",
+     "size": "2910823"
+    }
+   },
+   "metadata": {
+    "bytes": 2910823,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 61.648
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DhUOXsPM3x-/",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "Sagheer Ahmed on Instagram: \"Surah Al-Baqarah ki aakhri ayat (285-286) \u2014 Amanar Rasul. Rabbana wa la tuhammilna ma la ta",
+   "variant": {
+    "label": "720p \u00b7 720\u00d71280",
+    "quality": 720,
+    "width": 720,
+    "height": 1280,
+    "size": 11812634,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 11812634,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "88.304082",
+     "size": "11812634"
+    }
+   },
+   "metadata": {
+    "bytes": 11812634,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 88.304
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/Dfc1mYxFevS/",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 422,
+     "error": "Instagram does not give our server a public video file for this post. It may be age/audience-restricted (only a logged-in account that passes Instagram age check can play it), private, deleted, or login-walled \u2014 we never ask for your password or cookies. Use Private Video Help below, save your own video in the Instagram app and upload the file to our free tools, or copy the link again from the original post.",
+     "code": "IG_PRIVATE",
+     "variants": 0
+    }
+   ],
+   "result": "FAIL resolve"
+  },
+  {
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 422,
+     "error": "YouTube is asking this server to sign in (bot check), so this video could not be loaded right now. Wait a few minutes and try again, or upload your own file in our free tools. Only download videos you own or have permission for.",
+     "code": "YT_PRIVATE",
+     "variants": 0
+    },
+    {
+     "attempt": 2,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 3
+    }
+   ],
+   "title": "Me at the zoo",
+   "variant": {
+    "label": "240p MP4 (sound added on your device)",
+    "quality": 240,
+    "width": 320,
+    "height": 240,
+    "size": 742369,
+    "needsMux": true,
+    "dimsVerified": false,
+    "index": 0
+   },
+   "download_http": 502,
+   "download_bytes": 147,
+   "result": "FAIL download",
+   "download_head": "{\"error\":\"This video could not be downloaded right now (source returned 403). Wait a few seconds and tap Download again, or paste the link again.\"}"
+  },
+  {
+   "platform": "youtube",
+   "url": "https://youtu.be/35l5UYqahKw",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 422,
+     "error": "YouTube could not load this video right now (This video is not available). This is usually temporary \u2014 wait a few seconds and tap Download again. If it keeps failing, the video may be private, age-restricted or removed. Only download videos you own or have permission for \\u2014 or upload your own file in our free tools.",
+     "code": "YT_PRIVATE",
+     "variants": 0
+    },
+    {
+     "attempt": 2,
+     "http": 422,
+     "error": "YouTube could not load this video right now (This video is not available). This is usually temporary \u2014 wait a few seconds and tap Download again. If it keeps failing, the video may be private, age-restricted or removed. Only download videos you own or have permission for \\u2014 or upload your own file in our free tools.",
+     "code": "YT_PRIVATE",
+     "variants": 0
+    },
+    {
+     "attempt": 3,
+     "http": 422,
+     "error": "YouTube could not load this video right now (This video is not available). This is usually temporary \u2014 wait a few seconds and tap Download again. If it keeps failing, the video may be private, age-restricted or removed. Only download videos you own or have permission for \\u2014 or upload your own file in our free tools.",
+     "code": "YT_PRIVATE",
+     "variants": 0
+    }
+   ],
+   "result": "FAIL resolve"
+  },
+  {
+   "platform": "youtube",
+   "url": "https://www.youtube.com/shorts/k5Z7sFwFF7Q",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 5
+    }
+   ],
+   "title": "Become a NASA Astronaut!",
+   "variant": {
+    "label": "426p MP4 (sound added on your device)",
+    "quality": 426,
+    "width": 240,
+    "height": 426,
+    "size": 2494678,
+    "needsMux": true,
+    "dimsVerified": false,
+    "index": 2
+   },
+   "download_http": 200,
+   "download_bytes": 1465691,
+   "audio_http": 200,
+   "audio_bytes": 1028987,
+   "mux_rc": 0,
+   "mux_err": "",
+   "mux_bytes": 2524638,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 240,
+      "height": 426
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "63.529796",
+     "size": "2524638"
+    }
+   },
+   "metadata": {
+    "bytes": 2524638,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 240,
+    "height": 426,
+    "duration_s": 63.53
+   },
+   "has_video": true,
+   "has_audio": true,
+   "result": "PASS playable",
+   "media_deleted": true
+  }
+ ],
+ "supplemental_results": [
+  {
+   "platform": "instagram-retry",
+   "url": "https://www.instagram.com/reel/Dfc1mYxFevS/",
+   "mode": "low",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 422,
+     "error": "Instagram does not give our server a public video file for this post. It may be age/audience-restricted (only a logged-in account that passes Instagram age check can play it), private, deleted, or login-walled \u2014 we never ask for your password or cookies. Use Private Video Help below, save your own video in the Instagram app and upload the file to our free tools, or copy the link again from the original post.",
+     "code": "IG_PRIVATE",
+     "variants": 0
+    },
+    {
+     "attempt": 2,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "NASA on Instagram: \"Apply to become an astronaut! We've opened applications to join NASA's astronaut corps, who will exp",
+   "variant": {
+    "label": "720p \u00b7 720\u00d71280",
+    "quality": 720,
+    "width": 720,
+    "height": 1280,
+    "size": 12241227,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 12241227,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "63.572042",
+     "size": "12241227"
+    }
+   },
+   "metadata": {
+    "bytes": 12241227,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 63.572
+   },
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "youtube-retry",
+   "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+   "mode": "low",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 3
+    }
+   ],
+   "title": "Me at the zoo",
+   "variant": {
+    "label": "240p MP4 (sound added on your device)",
+    "quality": 240,
+    "width": 320,
+    "height": 240,
+    "size": 742369,
+    "needsMux": true,
+    "dimsVerified": false,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 433081,
+   "audio_http": 200,
+   "audio_bytes": 309288,
+   "mux_rc": 0,
+   "mux_err": "",
+   "mux_bytes": 744413,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 320,
+      "height": 240
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "19.063583",
+     "size": "744413"
+    }
+   },
+   "metadata": {
+    "bytes": 744413,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 320,
+    "height": 240,
+    "duration_s": 19.064
+   },
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "youtube-retry",
+   "url": "https://youtu.be/35l5UYqahKw",
+   "mode": "low",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 7
+    }
+   ],
+   "title": "Minecraft Spiral World Generator",
+   "variant": {
+    "label": "360p MP4 (sound added on your device)",
+    "quality": 360,
+    "width": 640,
+    "height": 360,
+    "size": 1948598,
+    "needsMux": true,
+    "dimsVerified": false,
+    "index": 3
+   },
+   "download_http": 200,
+   "download_bytes": 1345047,
+   "audio_http": 200,
+   "audio_bytes": 603551,
+   "mux_rc": 0,
+   "mux_err": "",
+   "mux_bytes": 1965610,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "37.244807",
+     "size": "1965610"
+    }
+   },
+   "metadata": {
+    "bytes": 1965610,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 640,
+    "height": 360,
+    "duration_s": 37.245
+   },
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "youtube-alt",
+   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "mode": "low",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 7
+    }
+   ],
+   "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
+   "variant": {
+    "label": "360p MP4 (sound added on your device)",
+    "quality": 360,
+    "width": 640,
+    "height": 360,
+    "size": 11840368,
+    "needsMux": true,
+    "dimsVerified": false,
+    "index": 3
+   },
+   "download_http": 200,
+   "download_bytes": 8390921,
+   "audio_http": 200,
+   "audio_bytes": 1114112,
+   "mux_rc": 0,
+   "mux_err": "[in#1/mov,mp4,m4a,3gp,3g2,mj2 @ 0x5d4c8bab3480] stream 0, offset 0x1100e2: partial file\n",
+   "mux_bytes": 9516517,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "213.040000",
+     "size": "9516517"
+    }
+   },
+   "metadata": {
+    "bytes": 9516517,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 640,
+    "height": 360,
+    "duration_s": 213.04
+   },
+   "result": "PASS playable",
+   "media_deleted": true
+  },
+  {
+   "platform": "facebook-highest",
+   "url": "https://www.facebook.com/reel/2288203735376232/",
+   "mode": "high",
+   "resolve_attempts": [
+    {
+     "attempt": 1,
+     "http": 200,
+     "error": null,
+     "code": null,
+     "variants": 1
+    }
+   ],
+   "title": "STOP! Video download karna hai bina ads ke? \ud83d\ude31 CleanSave try karo \u2014 TikTok, Facebook aur Instagram public videos, no ads,",
+   "variant": {
+    "label": "360p \u00b7 360\u00d7640",
+    "quality": 360,
+    "width": 360,
+    "height": 640,
+    "size": 1242513,
+    "needsMux": false,
+    "dimsVerified": true,
+    "index": 0
+   },
+   "download_http": 200,
+   "download_bytes": 1242513,
+   "probe_raw": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 360,
+      "height": 640
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio"
+     }
+    ],
+    "format": {
+     "duration": "61.541016",
+     "size": "1242513"
+    }
+   },
+   "metadata": {
+    "bytes": 1242513,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 360,
+    "height": 640,
+    "duration_s": 61.541
+   },
+   "result": "PASS playable",
+   "media_deleted": true
+  }
+ ],
+ "supplemental_finished_utc": "2026-12-27T06:49:20.195888+00:00",
+ "note": "Main run 2026-12-27 ~10:38-10:43 Asia/Dubai; supplemental retries/highest-variant check ~10:43-10:49 Asia/Dubai. Tokens never recorded. Downloaded media deleted after ffprobe."
+}
