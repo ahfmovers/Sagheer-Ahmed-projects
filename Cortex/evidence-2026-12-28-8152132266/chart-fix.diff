@@ -1,0 +1,56 @@
+# Chart label-clipping fix — reconstructed unified diff (2026-12-28)
+# Source: ~/workspace/ts-spaces/cortex-signal-dashboard
+# There is NO .git directory in that tree, so this is not `git diff` output.
+# It is reconstructed from (a) the regression description in
+# tests/chart-label-clipping.test.ts ("first CandleChart time-axis label
+# ('06:50:00', start-anchored at x=0) clipped by 5px on desktop; mobile
+# clean", manager comment 8148242005) and (b) the current shipped source,
+# copied verbatim in CandleChart-App.tsx.excerpt.txt (App.tsx lines 53-102).
+# Presentation only. No signal/strategy/server change is in this diff.
+# Files in the fix:
+#   1. client/src/App.tsx            (modified, hunk below)
+#   2. tests/chart-label-clipping.test.ts  (new file, 100 lines / 4243 bytes,
+#      copied verbatim alongside this diff as chart-label-clipping.test.ts)
+
+--- a/client/src/App.tsx
++++ b/client/src/App.tsx
+@@ -58,6 +58,10 @@ function CandleChart({ candles, pair, horizon, feedTs }: {
+   // Larger label type + wider price gutter so axis text stays legible when
+   // the 720-wide viewBox is scaled down to a ~350px phone screen.
+   const W = 720, H = 300, padR = 118, padT = 12, padB = 30;
++  // Keep axis glyphs off the viewBox edges: a start-anchored first time
++  // label at x=0 clipped 5px on desktop (audit 2026-12-28). Presentation
++  // only — no signal/strategy change.
++  const labelInset = 8;
+   const hi = Math.max(...candles.map((c) => c.high));
+   const lo = Math.min(...candles.map((c) => c.low));
+   const span = hi - lo || hi * 0.001 || 1;
+@@ -94,7 +98,7 @@ function CandleChart({ candles, pair, horizon, feedTs }: {
+       {timeTicks.map((i) => {
+         const c = candles[i]; if (!c) return null;
+         const anchor = i === 0 ? "start" : i === candles.length - 1 ? "end" : "middle";
+-        const x = i === 0 ? 0 : i === candles.length - 1 ? W - padR : i * step;
++        const x = i === 0 ? labelInset : i === candles.length - 1 ? W - padR : i * step;
+         return <text key={i} x={x} y={H - 8} textAnchor={anchor} fill="#9a8f74" fontSize="19" fontFamily="ui-monospace, monospace">{fmtTime(c.ts)}</text>;
+       })}
+     </svg>
+
+--- /dev/null
++++ b/tests/chart-label-clipping.test.ts
+@@ -0,0 +1,100 @@
++# New regression test file (5 tests). Full verbatim copy:
++# chart-label-clipping.test.ts in this evidence folder.
++# sha256 62b368a16244ead7695299b492d7f0ffe1e5922e2f1b6ff199e9521a6acef3b8
++# It parses W/H/padR/padT/padB/labelInset and fontSize from the shipped
++# App.tsx CandleChart source and asserts, at fontSize 19 with a
++# conservative 0.6em monospace advance:
++#   - labelInset >= 6 (clears the observed 5px desktop overflow);
++#   - first time label is inset ("i === 0 ? labelInset :"), never
++#     start-anchored at x=0 ("i === 0 ? 0 :" absent), glyph extent
++#     [8, 8 + 8 chars * 11.4] = [8, 99.2] inside viewBox width 720;
++#   - middle (middle-anchored) and last (end-anchored at W-padR=602)
++#     time labels inside the viewBox for every candle count 3..240;
++#   - price labels at x = W-padR+6 = 608, worst case 9 chars * 11.4 =
++#     102.6, right edge 710.6 < 720;
++#   - vertical baselines: price y+7 and time y=H-8 keep glyphs inside
++#     viewBox height 300 (ascent 0.8em, descent allowance 0.25em).

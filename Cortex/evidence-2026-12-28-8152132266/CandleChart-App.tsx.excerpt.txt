@@ -1,0 +1,50 @@
+function CandleChart({ candles, pair, horizon, feedTs }: {
+  candles: { ts: number; open: number; high: number; low: number; close: number }[];
+  pair: string; horizon: number; feedTs: number | null;
+}) {
+  if (candles.length === 0) return <p className="py-10 text-center text-sm text-[var(--dim)]">No candles — feed unavailable for this pair right now.</p>;
+  // Larger label type + wider price gutter so axis text stays legible when
+  // the 720-wide viewBox is scaled down to a ~350px phone screen.
+  const W = 720, H = 300, padR = 118, padT = 12, padB = 30;
+  // Keep axis glyphs off the viewBox edges: a start-anchored first time
+  // label at x=0 clipped 5px on desktop (audit 2026-12-28). Presentation
+  // only — no signal/strategy change.
+  const labelInset = 8;
+  const hi = Math.max(...candles.map((c) => c.high));
+  const lo = Math.min(...candles.map((c) => c.low));
+  const span = hi - lo || hi * 0.001 || 1;
+  const y = (v: number) => padT + ((hi - v) / span) * (H - padT - padB);
+  const step = (W - padR) / candles.length;
+  const bw = Math.max(2, step * 0.62);
+  const ticks = [hi, lo + span * 0.75, lo + span * 0.5, lo + span * 0.25, lo];
+  const timeTicks = [0, Math.floor(candles.length / 2), candles.length - 1];
+  const last = candles[candles.length - 1];
+  const chartLabel = `${pairName(pair)} ${horizon}m candlestick chart, ${candles.length} candles, high ${fmtPrice(hi)}, low ${fmtPrice(lo)}, last close ${fmtPrice(last?.close ?? null)}, feed ${fmtTime(feedTs)} Dubai`;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={chartLabel}>
+      {ticks.map((t, i) => (
+        <g key={i}>
+          <line x1={0} x2={W - padR} y1={y(t)} y2={y(t)} stroke="#2a2517" strokeDasharray="3 4" />
+          <text x={W - padR + 6} y={y(t) + 7} fill="#9a8f74" fontSize="19" fontFamily="ui-monospace, monospace">{fmtPrice(t)}</text>
+        </g>
+      ))}
+      {candles.map((c, i) => {
+        const x = i * step + step / 2;
+        const prev = candles[i - 1];
+        const up = c.close > c.open || (c.close === c.open && prev !== undefined && c.close >= prev.close);
+        const col = up ? "#22c55e" : "#ef4444";
+        return (
+          <g key={c.ts}>
+            <line x1={x} x2={x} y1={y(c.high)} y2={y(c.low)} stroke={col} strokeWidth="1" />
+            <rect x={x - bw / 2} width={bw} y={y(Math.max(c.open, c.close))} height={Math.max(1.5, Math.abs(y(c.open) - y(c.close)))} fill={col} />
+          </g>
+        );
+      })}
+      {timeTicks.map((i) => {
+        const c = candles[i]; if (!c) return null;
+        const anchor = i === 0 ? "start" : i === candles.length - 1 ? "end" : "middle";
+        const x = i === 0 ? labelInset : i === candles.length - 1 ? W - padR : i * step;
+        return <text key={i} x={x} y={H - 8} textAnchor={anchor} fill="#9a8f74" fontSize="19" fontFamily="ui-monospace, monospace">{fmtTime(c.ts)}</text>;
+      })}
+    </svg>
+  );

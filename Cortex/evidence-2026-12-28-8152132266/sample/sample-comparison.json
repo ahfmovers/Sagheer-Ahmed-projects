@@ -1,0 +1,857 @@
+{
+ "generatedAtUtc": "2026-12-28T13:44:54.794687Z",
+ "generatedAtDubai": "2026-12-28T17:44:54+04:00",
+ "scope": "Small permitted zero-cost sample only; no signup/key/spend, no production change, no scraping bypass. One request per endpoint in this run (plus one earlier probe of 3 JSON endpoints).",
+ "yahooBaseline": {
+  "file": "../cortex-8148242005/fresh-scan-5m.json",
+  "scanStartedIso": "2026-12-28T11:14:36.453000Z",
+  "catalog": 188,
+  "coverage": {
+   "stale": 117,
+   "fresh": 71
+  },
+  "marketStatusCounts": {
+   "OPEN_STALE_FEED_FAILURE_SUSPECT": 117,
+   "OPEN_FRESH": 70,
+   "INCOMPLETE_CANDLES": 1
+  },
+  "note": "Yahoo scan was ~2.5h before this sample fetch; price diffs are indicative only, not same-instant."
+ },
+ "freshnessBarSec": 60,
+ "candleIntervalSec": 300,
+ "sources": {
+  "frankfurter_v2_blended": {
+   "url": "https://api.frankfurter.dev/v2/rates?base=USD",
+   "status": 200,
+   "fetchedAtUtc": "2026-12-28T13:44:51.315829Z",
+   "latencyMs": 889,
+   "httpDate": "Mon, 28 Dec 2026 13:44:52 GMT",
+   "lastModified": null,
+   "bytes": 12635,
+   "kind": "daily blended central-bank reference rates (Frankfurter calculation, not official fixing)",
+   "perCurrencyDate": true,
+   "currenciesReturned": 200,
+   "catalogCurrenciesPresent": "37/37",
+   "missingCatalogCurrencies": [],
+   "catalogPairsDerivableViaCross": "188/188",
+   "catalogCurrencyValueDates": [
+    "2026-12-28"
+   ]
+  },
+  "frankfurter_v2_ecb": {
+   "url": "https://api.frankfurter.dev/v2/rates?base=USD&providers=ecb",
+   "status": 200,
+   "fetchedAtUtc": "2026-12-28T13:44:52.014438Z",
+   "latencyMs": 698,
+   "httpDate": "Mon, 28 Dec 2026 13:44:52 GMT",
+   "lastModified": null,
+   "bytes": 1889,
+   "kind": "ECB daily reference via Frankfurter, cross via USD",
+   "perCurrencyDate": true,
+   "currenciesReturned": 30,
+   "catalogCurrenciesPresent": "28/37",
+   "missingCatalogCurrencies": [
+    "AED",
+    "BDT",
+    "COP",
+    "EGP",
+    "MAD",
+    "PEN",
+    "PKR",
+    "SAR",
+    "TWD"
+   ],
+   "catalogPairsDerivableViaCross": "145/188",
+   "catalogCurrencyValueDates": [
+    "2026-12-24"
+   ]
+  },
+  "ecb_direct_xml": {
+   "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+   "status": 200,
+   "fetchedAtUtc": "2026-12-28T13:44:53.832519Z",
+   "latencyMs": 1818,
+   "httpDate": "Mon, 28 Dec 2026 13:44:54 GMT",
+   "lastModified": "Thu, 24 Dec 2026 14:56:32 GMT",
+   "bytes": 1546,
+   "kind": "ECB euro reference rates, EUR base converted to USD base for comparison",
+   "referenceDate": "2026-12-24",
+   "currenciesReturned": 30,
+   "catalogCurrenciesPresent": "28/37",
+   "missingCatalogCurrencies": [
+    "AED",
+    "BDT",
+    "COP",
+    "EGP",
+    "MAD",
+    "PEN",
+    "PKR",
+    "SAR",
+    "TWD"
+   ],
+   "catalogPairsDerivableViaCross": "145/188",
+   "catalogCurrencyValueDates": [
+    "2026-12-24"
+   ]
+  },
+  "exchangerate_api_open": {
+   "url": "https://open.er-api.com/v6/latest/USD",
+   "status": 200,
+   "fetchedAtUtc": "2026-12-28T13:44:54.794289Z",
+   "latencyMs": 961,
+   "httpDate": "Mon, 28 Dec 2026 13:44:55 GMT",
+   "lastModified": null,
+   "bytes": 2975,
+   "kind": "open-access daily, attribution required, no redistribution (full table not stored)",
+   "timeLastUpdateUtc": "Mon, 28 Dec 2026 00:02:31 +0000",
+   "timeLastUpdateUnix": 1798416151,
+   "timeNextUpdateUtc": "Tue, 29 Dec 2026 00:23:41 +0000",
+   "currenciesReturned": 166,
+   "catalogCurrenciesPresent": "37/37",
+   "missingCatalogCurrencies": [],
+   "catalogPairsDerivableViaCross": "188/188",
+   "catalogCurrencyValueDates": [
+    "2026-12-28"
+   ],
+   "ageSecAtFetch": 49343.8
+  }
+ },
+ "samplePairs": [
+  {
+   "pair": "EURUSD",
+   "yahoo": {
+    "price": 1.0685,
+    "feedIso": "2026-12-28T11:13:42Z",
+    "ageSecAtYahooScan": 60.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T11:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 1.06940434,
+     "legDates": {
+      "EUR": "2026-12-28",
+      "USD": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.0846
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 1.06949584,
+     "legDates": {
+      "EUR": "2026-12-24",
+      "USD": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": 0.0932
+    },
+    "ecb_direct_xml": {
+     "rate": 1.0695,
+     "legDates": {
+      "EUR": "2026-12-24",
+      "USD": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": 0.0936
+    },
+    "exchangerate_api_open": {
+     "rate": 1.06982651,
+     "legDates": {
+      "EUR": "2026-12-28",
+      "USD": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.1241
+    }
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "yahoo": {
+    "price": 1.2775,
+    "feedIso": "2026-12-28T11:13:42Z",
+    "ageSecAtYahooScan": 60.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T11:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 1.27833101,
+     "legDates": {
+      "GBP": "2026-12-28",
+      "USD": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.065
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 1.27749815,
+     "legDates": {
+      "GBP": "2026-12-24",
+      "USD": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.0001
+    },
+    "ecb_direct_xml": {
+     "rate": 1.27750305,
+     "legDates": {
+      "GBP": "2026-12-24",
+      "USD": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": 0.0002
+    },
+    "exchangerate_api_open": {
+     "rate": 1.27876257,
+     "legDates": {
+      "GBP": "2026-12-28",
+      "USD": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.0988
+    }
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "yahoo": {
+    "price": 162.726,
+    "feedIso": "2026-12-28T11:14:39Z",
+    "ageSecAtYahooScan": 3.2,
+    "marketStatus": "OPEN_FRESH",
+    "lastCandleIso": "2026-12-28T11:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 162.13,
+     "legDates": {
+      "USD": "2026-12-28",
+      "JPY": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.3663
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 161.95,
+     "legDates": {
+      "USD": "2026-12-24",
+      "JPY": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.4769
+    },
+    "ecb_direct_xml": {
+     "rate": 161.9541842,
+     "legDates": {
+      "USD": "2026-12-24",
+      "JPY": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.4743
+    },
+    "exchangerate_api_open": {
+     "rate": 161.920312,
+     "legDates": {
+      "USD": "2026-12-28",
+      "JPY": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.4951
+    }
+   }
+  },
+  {
+   "pair": "AUDUSD",
+   "yahoo": {
+    "price": 0.6502,
+    "feedIso": "2026-12-28T11:13:42Z",
+    "ageSecAtYahooScan": 60.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T11:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 0.65082981,
+     "legDates": {
+      "AUD": "2026-12-28",
+      "USD": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.0969
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 0.65167807,
+     "legDates": {
+      "AUD": "2026-12-24",
+      "USD": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": 0.2273
+    },
+    "ecb_direct_xml": {
+     "rate": 0.65165732,
+     "legDates": {
+      "AUD": "2026-12-24",
+      "USD": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": 0.2241
+    },
+    "exchangerate_api_open": {
+     "rate": 0.6510014,
+     "legDates": {
+      "AUD": "2026-12-28",
+      "USD": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.1233
+    }
+   }
+  },
+  {
+   "pair": "USDINR",
+   "yahoo": {
+    "price": 93.495,
+    "feedIso": "2026-12-28T10:04:56Z",
+    "ageSecAtYahooScan": 4186.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T10:00:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 92.92,
+     "legDates": {
+      "USD": "2026-12-28",
+      "INR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.615
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 92.89,
+     "legDates": {
+      "USD": "2026-12-24",
+      "INR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.6471
+    },
+    "ecb_direct_xml": {
+     "rate": 92.89434315,
+     "legDates": {
+      "USD": "2026-12-24",
+      "INR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.6424
+    },
+    "exchangerate_api_open": {
+     "rate": 92.997585,
+     "legDates": {
+      "USD": "2026-12-28",
+      "INR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.532
+    }
+   }
+  },
+  {
+   "pair": "USDPEN",
+   "yahoo": {
+    "price": 3.4866,
+    "feedIso": "2026-12-28T05:47:02Z",
+    "ageSecAtYahooScan": 19660.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T05:45:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 3.4897,
+     "legDates": {
+      "USD": "2026-12-28",
+      "PEN": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.0889
+    },
+    "frankfurter_v2_ecb": {
+     "rate": null,
+     "legDates": {
+      "USD": "2026-12-24",
+      "PEN": null
+     },
+     "effectiveValueDateOlderLeg": null,
+     "calendarAgeDaysAtFetch": null,
+     "diffPctVsYahooPrice": null
+    },
+    "ecb_direct_xml": {
+     "rate": null,
+     "legDates": {
+      "USD": "2026-12-24",
+      "PEN": null
+     },
+     "effectiveValueDateOlderLeg": null,
+     "calendarAgeDaysAtFetch": null,
+     "diffPctVsYahooPrice": null
+    },
+    "exchangerate_api_open": {
+     "rate": 3.491443,
+     "legDates": {
+      "USD": "2026-12-28",
+      "PEN": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.1389
+    }
+   }
+  },
+  {
+   "pair": "AUDZAR",
+   "yahoo": {
+    "price": 11.6181,
+    "feedIso": "2026-12-28T11:10:42Z",
+    "ageSecAtYahooScan": 240.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T11:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 11.55287992,
+     "legDates": {
+      "AUD": "2026-12-28",
+      "ZAR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.5614
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 11.56754643,
+     "legDates": {
+      "AUD": "2026-12-24",
+      "ZAR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.4351
+    },
+    "ecb_direct_xml": {
+     "rate": 11.56720692,
+     "legDates": {
+      "AUD": "2026-12-24",
+      "ZAR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.438
+    },
+    "exchangerate_api_open": {
+     "rate": 11.55151862,
+     "legDates": {
+      "AUD": "2026-12-28",
+      "ZAR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.5731
+    }
+   }
+  },
+  {
+   "pair": "USDZAR",
+   "yahoo": {
+    "price": 17.8778,
+    "feedIso": "2026-12-28T11:14:40Z",
+    "ageSecAtYahooScan": 2.2,
+    "marketStatus": "OPEN_FRESH",
+    "lastCandleIso": "2026-12-28T11:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 17.751,
+     "legDates": {
+      "USD": "2026-12-28",
+      "ZAR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.7093
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 17.7504,
+     "legDates": {
+      "USD": "2026-12-24",
+      "ZAR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.7126
+    },
+    "ecb_direct_xml": {
+     "rate": 17.75044413,
+     "legDates": {
+      "USD": "2026-12-24",
+      "ZAR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.7124
+    },
+    "exchangerate_api_open": {
+     "rate": 17.74423,
+     "legDates": {
+      "USD": "2026-12-28",
+      "ZAR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.7471
+    }
+   }
+  },
+  {
+   "pair": "EURPEN",
+   "yahoo": {
+    "price": 3.7276,
+    "feedIso": "2026-12-28T06:15:45Z",
+    "ageSecAtYahooScan": 17937.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T06:15:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 3.73190033,
+     "legDates": {
+      "EUR": "2026-12-28",
+      "PEN": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.1154
+    },
+    "frankfurter_v2_ecb": {
+     "rate": null,
+     "legDates": {
+      "EUR": "2026-12-24",
+      "PEN": null
+     },
+     "effectiveValueDateOlderLeg": null,
+     "calendarAgeDaysAtFetch": null,
+     "diffPctVsYahooPrice": null
+    },
+    "ecb_direct_xml": {
+     "rate": null,
+     "legDates": {
+      "EUR": "2026-12-24",
+      "PEN": null
+     },
+     "effectiveValueDateOlderLeg": null,
+     "calendarAgeDaysAtFetch": null,
+     "diffPctVsYahooPrice": null
+    },
+    "exchangerate_api_open": {
+     "rate": 3.73523827,
+     "legDates": {
+      "EUR": "2026-12-28",
+      "PEN": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.2049
+    }
+   }
+  },
+  {
+   "pair": "USDTHB",
+   "yahoo": {
+    "price": 34.02,
+    "feedIso": "2026-12-28T11:14:26Z",
+    "ageSecAtYahooScan": 16.2,
+    "marketStatus": "INCOMPLETE_CANDLES",
+    "lastCandleIso": "2026-12-28T10:40:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 34.028,
+     "legDates": {
+      "USD": "2026-12-28",
+      "THB": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.0235
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 33.91,
+     "legDates": {
+      "USD": "2026-12-24",
+      "THB": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.3233
+    },
+    "ecb_direct_xml": {
+     "rate": 33.91023843,
+     "legDates": {
+      "USD": "2026-12-24",
+      "THB": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.3226
+    },
+    "exchangerate_api_open": {
+     "rate": 34.003827,
+     "legDates": {
+      "USD": "2026-12-28",
+      "THB": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.0475
+    }
+   }
+  },
+  {
+   "pair": "USDTWD",
+   "yahoo": {
+    "price": 33.056,
+    "feedIso": "2026-12-28T11:13:48Z",
+    "ageSecAtYahooScan": 54.2,
+    "marketStatus": "OPEN_FRESH",
+    "lastCandleIso": "2026-12-28T11:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 33.048,
+     "legDates": {
+      "USD": "2026-12-28",
+      "TWD": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.0242
+    },
+    "frankfurter_v2_ecb": {
+     "rate": null,
+     "legDates": {
+      "USD": "2026-12-24",
+      "TWD": null
+     },
+     "effectiveValueDateOlderLeg": null,
+     "calendarAgeDaysAtFetch": null,
+     "diffPctVsYahooPrice": null
+    },
+    "ecb_direct_xml": {
+     "rate": null,
+     "legDates": {
+      "USD": "2026-12-24",
+      "TWD": null
+     },
+     "effectiveValueDateOlderLeg": null,
+     "calendarAgeDaysAtFetch": null,
+     "diffPctVsYahooPrice": null
+    },
+    "exchangerate_api_open": {
+     "rate": 33.04747,
+     "legDates": {
+      "USD": "2026-12-28",
+      "TWD": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.0258
+    }
+   }
+  },
+  {
+   "pair": "USDKRW",
+   "yahoo": {
+    "price": 1339.33,
+    "feedIso": "2026-12-28T11:14:29Z",
+    "ageSecAtYahooScan": 13.2,
+    "marketStatus": "OPEN_FRESH",
+    "lastCandleIso": "2026-12-28T11:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 1337.23,
+     "legDates": {
+      "USD": "2026-12-28",
+      "KRW": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.1568
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 1334.75,
+     "legDates": {
+      "USD": "2026-12-24",
+      "KRW": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.342
+    },
+    "ecb_direct_xml": {
+     "rate": 1334.7545582,
+     "legDates": {
+      "USD": "2026-12-24",
+      "KRW": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.3416
+    },
+    "exchangerate_api_open": {
+     "rate": 1333.804212,
+     "legDates": {
+      "USD": "2026-12-28",
+      "KRW": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.4126
+    }
+   }
+  },
+  {
+   "pair": "USDMYR",
+   "yahoo": {
+    "price": 4.1645,
+    "feedIso": "2026-12-28T10:08:49Z",
+    "ageSecAtYahooScan": 3953.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T10:05:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 4.159,
+     "legDates": {
+      "USD": "2026-12-28",
+      "MYR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.1321
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 4.159,
+     "legDates": {
+      "USD": "2026-12-24",
+      "MYR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.1321
+    },
+    "ecb_direct_xml": {
+     "rate": 4.15904628,
+     "legDates": {
+      "USD": "2026-12-24",
+      "MYR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": -0.131
+    },
+    "exchangerate_api_open": {
+     "rate": 4.159219,
+     "legDates": {
+      "USD": "2026-12-28",
+      "MYR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": -0.1268
+    }
+   }
+  },
+  {
+   "pair": "EURIDR",
+   "yahoo": {
+    "price": 19702.0,
+    "feedIso": "2026-12-28T10:35:41Z",
+    "ageSecAtYahooScan": 2341.2,
+    "marketStatus": "OPEN_STALE_FEED_FAILURE_SUSPECT",
+    "lastCandleIso": "2026-12-28T10:35:00Z"
+   },
+   "sources": {
+    "frankfurter_v2_blended": {
+     "rate": 19703.77499733,
+     "legDates": {
+      "EUR": "2026-12-28",
+      "IDR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.009
+    },
+    "frankfurter_v2_ecb": {
+     "rate": 19709.73882912,
+     "legDates": {
+      "EUR": "2026-12-24",
+      "IDR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": 0.0393
+    },
+    "ecb_direct_xml": {
+     "rate": 19709.66,
+     "legDates": {
+      "EUR": "2026-12-24",
+      "IDR": "2026-12-24"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-24",
+     "calendarAgeDaysAtFetch": 4,
+     "diffPctVsYahooPrice": 0.0389
+    },
+    "exchangerate_api_open": {
+     "rate": 19726.37706998,
+     "legDates": {
+      "EUR": "2026-12-28",
+      "IDR": "2026-12-28"
+     },
+     "effectiveValueDateOlderLeg": "2026-12-28",
+     "calendarAgeDaysAtFetch": 0,
+     "diffPctVsYahooPrice": 0.1237
+    }
+   }
+  }
+ ],
+ "verdict": "No fresh (intraday/5m/<=60s) no-key feed found among permitted endpoints sampled. All are daily reference rates: ECB/Frankfurter-ECB value date 2026-12-24 at fetch; Frankfurter v2 blended catalog currencies dated 2026-12-28 but date-only, no intraday timestamp, blended/carry-forward; ExchangeRate-API open last update 2026-12-28 00:02:31 UTC (~13.7h old at fetch), next update ~24h later. None can supply 5m candles or prove <=60s freshness, so none can un-stale Cortex pairs. Coverage via cross-rates is broad for blended/open (incl. PEN/INR/ZAR/TWD if present) but daily-only; ECB-only misses PEN/TWD/PKR/BDT/COP/EGP/MAD/SAR/AED-type exotics (see missing lists).",
+ "limitations": [
+  "Daily reference/mid rates, no bid/ask, no OHLC/5m candles, no intraday timestamps (Frankfurter/ECB date only).",
+  "ECB publishes ~16:00 CET working days from ~14:10 CET concertation; 25-26 Dec TARGET holidays + weekend explain 24 Dec date on 28 Dec morning/afternoon UTC. ECB discourages transaction use.",
+  "Frankfurter v2 blended = Frankfurter calculation across central banks, each fixing at own local time, 14-day carry-forward in blend; not an official fixing, legs can have different dates.",
+  "ExchangeRate-API open: attribution link required, no redistribution, rate-limited, once-daily; full table intentionally not stored.",
+  "Cross-derived pair (e.g. AUDZAR = USDZAR/USDAUD) is arithmetic from two daily legs, not a traded quote; cannot validate Yahoo intraday price or candle completeness."
+ ]
+}
