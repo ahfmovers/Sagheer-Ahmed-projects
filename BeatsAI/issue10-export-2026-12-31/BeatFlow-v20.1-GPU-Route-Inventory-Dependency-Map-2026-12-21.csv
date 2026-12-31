@@ -1,0 +1,13 @@
+route,provider,quota_group,model,status,endpoint
+1,ModelScope,modelscope,ACE-Step 1.5 turbo,proven,ace-step-ace-step-v1-5.ms.show
+2,ModelScope,modelscope,Qwen AudioGen licence unclear,proven,qwen-audio-audiogen-demo.ms.show
+3,Hugging Face ZeroGPU,hf-zerogpu,ACE-Step 1.5 johnblick,proven,johnblick187-tk-ace-step.hf.space
+4,Hugging Face ZeroGPU,hf-zerogpu,HeartMuLa official,proven,heartmula-heartmula.hf.space
+5,Hugging Face ZeroGPU,hf-zerogpu,ACE-Step 1.5 Dlayy duplicate host,unproven,dlayy-ace-step-15-demo.hf.space
+6,Hugging Face ZeroGPU,hf-zerogpu,ACE-Step 1.5 yfc-daniel,unproven,yfc-daniel-ace-step-1-5-demo.hf.space
+7,Hugging Face ZeroGPU,hf-zerogpu,ACE-Step jam victor,unproven,victor-ace-step-jam.hf.space
+8,Hugging Face ZeroGPU,hf-zerogpu,ACE-Step turbo timefractal,unproven,timefractal-ace-step-turbo-music-gen.hf.space
+9,Hugging Face ZeroGPU,hf-zerogpu,DiffRhythm2 CC BY-NC encoder,blocked-licence,aslp-lab-diffrhythm2.hf.space
+10,Hugging Face ZeroGPU,hf-zerogpu,ACE-Step v1 ACE-Music,unproven,ace-music-ace-step.hf.space
+11,Hugging Face ZeroGPU,hf-zerogpu,HeartMuLa mirror,unproven,projectlosangeles-heartmula.hf.space
+12,Hugging Face ZeroGPU,hf-zerogpu,ACE-Step jam clone webnowa,unproven,webnowa-ace-step-jam.hf.space

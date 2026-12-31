@@ -1,0 +1,442 @@
+{
+  "exportedAtDubai": "2026-12-27 08:52",
+  "sourceTask": "GitHub Issue #10 comment 8112273848",
+  "registryCount": 343,
+  "preservedDeduplicatedInventory282": {
+    "recurringFreeCommercial": 1,
+    "recurringFreeCommercialSinging": 0,
+    "limitedFreeQuota": 4,
+    "trialsCreditsGrants": 193,
+    "paidOnly": 24,
+    "prohibitedNoncommercial": 60,
+    "note": "26 Dec inventory preserved; row-level gaps not fabricated; additions 338-343 are disabled/unverified and do not increase customer capacity"
+  },
+  "dedupeBy": {
+    "provider": {
+      "distinct": 307,
+      "multiEntryGroups": {
+        "acemusic.ai": [
+          "ace-music-hosted",
+          "ace-music-api"
+        ],
+        "cloudflare": [
+          "cloudflare-workers-ai",
+          "cloudflare-for-startups"
+        ],
+        "fal": [
+          "fal-startup",
+          "fal-research-grants"
+        ],
+        "google": [
+          "google-flow-music",
+          "google-momentum-india",
+          "google-cloud-research-credits",
+          "google-startups-accelerator-menat"
+        ],
+        "hugging face community space": [
+          "hf-frabell2000-acee",
+          "hf-iconbench-melvo-ace"
+        ],
+        "hugging face zerogpu": [
+          "hf-johnblick",
+          "hf-heartmula",
+          "hf-dlayy",
+          "hf-yfc",
+          "hf-victor",
+          "hf-timefractal",
+          "hf-diffrhythm2",
+          "hf-ace-music-v1",
+          "hf-heartmula-mirror",
+          "hf-webnowa",
+          "hf-ace-official-v15",
+          "hf-wangyi",
+          "hf-naratapes",
+          "hf-earthaioa",
+          "hf-montedev",
+          "hf-killingme",
+          "hf-digest0r",
+          "hf-wasigonzi",
+          "hf-davidshiko",
+          "hf-jeffhsu",
+          "hf-townbox-flash-lab",
+          "hf-jacfreeman-flash",
+          "hf-protomota-pitchmod"
+        ],
+        "lambda (us)": [
+          "lambda-credits",
+          "lambda-research-grant"
+        ],
+        "modal": [
+          "modal-starter",
+          "modal-academic"
+        ],
+        "modelscope": [
+          "ms-ace",
+          "ms-qwen"
+        ],
+        "nebius": [
+          "nebius-builder",
+          "nebius-ai-lift"
+        ],
+        "nsf access (us)": [
+          "nsf-access",
+          "nsf-access-explore"
+        ],
+        "ovhcloud": [
+          "ovh-trial",
+          "ovh-fast-forward-ai"
+        ],
+        "tencent cloud (china/global)": [
+          "tencent-cloud-startup",
+          "tencent-rtc-startups"
+        ]
+      },
+      "missing": 0
+    },
+    "domain": {
+      "distinct": 255,
+      "multiEntryGroups": {
+        "acemusic.ai": [
+          "ace-music-hosted",
+          "ace-music-api"
+        ],
+        "auteo.ai": [
+          "auteo-yue2-free",
+          "magic-hour-music-free"
+        ],
+        "costbench.com": [
+          "mubert-free",
+          "aiva-free"
+        ],
+        "femaleswitch.com": [
+          "ai-singapore-100-experiments",
+          "seoul-ai-hub-residency"
+        ],
+        "globalfounderstack.com": [
+          "shenzhen-opc-compute",
+          "hongkong-hkstp-ideation"
+        ],
+        "grantedai.com": [
+          "nsf-access",
+          "ovh-fast-forward-ai",
+          "amd-hpc-fund-cluster"
+        ],
+        "huggingface.co": [
+          "geode-android-acestep",
+          "girish-webgpu-onnx",
+          "hf-davidshiko",
+          "minimax-music3-selfhost",
+          "ace-music-v1-flash",
+          "magenta-realtime2",
+          "hf-timmy2433",
+          "soulx-singer-hf",
+          "hf-jeffhsu",
+          "hf-minijbro-cpu",
+          "hf-mashwood-ace",
+          "hf-frabell2000-acee",
+          "hf-iconbench-melvo-ace",
+          "hf-laion-gold-showcase",
+          "hf-bastienn-singing-bridge",
+          "hf-townbox-flash-lab",
+          "hf-jacfreeman-flash",
+          "google-tpu-research-cloud",
+          "laion-ace-25hz-weights",
+          "songpress-webgpu",
+          "laion-ace-flowdpo-weights",
+          "hf-lanston-cpu",
+          "hc1984-pocket-studio-webgpu",
+          "hf-protomota-pitchmod"
+        ],
+        "linkedin.com": [
+          "aiand-japan-startup",
+          "nerve-india-msme",
+          "yotta-shakti-studio-credits"
+        ],
+        "modelscope.cn": [
+          "modelscope-notebook",
+          "modelscope-amd-notebook-100h"
+        ],
+        "perq.sh": [
+          "deepinfra-deepstart",
+          "shadeform-tensordock",
+          "thunder-compute-student",
+          "infercom-free-credits"
+        ],
+        "startupcreditperks.com": [
+          "oracle-startup-growth",
+          "nebius-ai-lift"
+        ],
+        "startupcredits.fyi": [
+          "akamai-rise",
+          "nvidia-inception",
+          "nhn-cloud-startup",
+          "naver-greenhouse",
+          "telekom-techboost",
+          "indiaai-compute",
+          "livekit-startup-program",
+          "grok-for-startups",
+          "zai-startups",
+          "canada-ai-compute-access-fund"
+        ],
+        "that.promo": [
+          "e2b-hobby",
+          "krova-cloud-credit"
+        ],
+        "thegrantindex.com": [
+          "novita-startup",
+          "sheraa-sef27-pitch",
+          "google-cloud-research-credits",
+          "aws-cloud-credit-research",
+          "google-startups-accelerator-menat"
+        ]
+      },
+      "missing": 37
+    },
+    "quotaGroup": {
+      "distinct": 302,
+      "multiEntryGroups": {
+        "hf-zerogpu": [
+          "hf-johnblick",
+          "hf-heartmula",
+          "hf-dlayy",
+          "hf-yfc",
+          "hf-victor",
+          "hf-timefractal",
+          "hf-diffrhythm2",
+          "hf-ace-music-v1",
+          "hf-heartmula-mirror",
+          "hf-webnowa",
+          "hf-ace-official-v15",
+          "hf-wangyi",
+          "hf-naratapes",
+          "hf-earthaioa",
+          "hf-montedev",
+          "hf-killingme",
+          "hf-digest0r",
+          "hf-wasigonzi",
+          "hf-davidshiko",
+          "minimax-music3-selfhost",
+          "hf-timmy2433",
+          "soulx-singer-hf",
+          "hf-jeffhsu",
+          "ruach-yue2-rs",
+          "hf-mashwood-ace",
+          "hf-frabell2000-acee",
+          "hf-iconbench-melvo-ace",
+          "localsongai-browser",
+          "hf-bastienn-singing-bridge",
+          "hf-townbox-flash-lab",
+          "hf-jacfreeman-flash",
+          "hf-community-gpu-grant",
+          "hf-protomota-pitchmod"
+        ],
+        "modelscope": [
+          "ms-ace",
+          "ms-qwen",
+          "modelscope-xgpu-hosting"
+        ],
+        "nebius": [
+          "nebius-builder",
+          "nebius-ai-lift"
+        ],
+        "nsf-access": [
+          "nsf-access",
+          "nsf-access-explore"
+        ],
+        "visitor-device": [
+          "lite-ondevice",
+          "songpress-webgpu",
+          "hc1984-pocket-studio-webgpu"
+        ],
+        "wavespeed": [
+          "wavespeed-ace15",
+          "linkstart-ace-step-online"
+        ]
+      },
+      "missing": 2
+    },
+    "infrastructure": {
+      "distinct": 215,
+      "multiEntryGroups": {
+        "fal serverless gpu": [
+          "fal-research-grants",
+          "chroma-awards-fal-credit"
+        ],
+        "hf zerogpu shared": [
+          "hf-timmy2433",
+          "hf-bastienn-singing-bridge"
+        ],
+        "hosted": [
+          "replicate-try-free",
+          "ace-music-api",
+          "wavespeed-ace15",
+          "nscale-credit",
+          "acestep-io-hosted",
+          "segmind-ace-step",
+          "nereo-starter-credits",
+          "mureka-api",
+          "auteo-yue2-free",
+          "magic-hour-music-free",
+          "neume-free",
+          "mubert-free",
+          "aiva-free",
+          "beatmusic-api",
+          "musicapi-ai",
+          "muzeec-suno-api",
+          "siliconflow-free",
+          "boomy-free",
+          "runway-builders-ace",
+          "soundgen-free",
+          "bitsong-ai-pilot",
+          "aiode-open-platform",
+          "brev-ai-free",
+          "daydream-free",
+          "mirelo-free",
+          "elevenlabs-startup-grants",
+          "soundful-free",
+          "vocuno-free",
+          "creatune-free",
+          "doremi-free"
+        ],
+        "hosted inference (gpu type unpublished)": [
+          "runware-startup",
+          "wiro-startups"
+        ],
+        "hosted unknown": [
+          "piapi-ace-step",
+          "aisong-io-free",
+          "tinymusic-free",
+          "soundraw-api",
+          "speechma-free-web",
+          "uberduck-free",
+          "aimusicapi-org-trial",
+          "musicraft-lyria4-free",
+          "aimusicgen-app-free"
+        ],
+        "hosted voice api": [
+          "hakim-ai-startup",
+          "deepgram-startup-program"
+        ],
+        "hosted, undisclosed": [
+          "soundverse-free",
+          "raomusic-free",
+          "ketchup-ai-free",
+          "prismposter-free",
+          "makeasong-free",
+          "wordsintomusic-paid",
+          "eroq-music-one-free",
+          "elevenmusic-free"
+        ],
+        "hosted, unpublished": [
+          "songluna-free",
+          "tunolo-free",
+          "tad-ai-free",
+          "60db-music-free-beta"
+        ],
+        "none": [
+          "lite-ondevice",
+          "deepinfra-deepstart",
+          "render-startups",
+          "railway-trial",
+          "dubai-chamber-datadog",
+          "sheraa-sef27-pitch"
+        ],
+        "none - hosted llm inference": [
+          "grok-for-startups",
+          "zai-startups"
+        ],
+        "none published": [
+          "seoul-ai-hub-residency",
+          "khalifa-fund-nexus"
+        ],
+        "none stated": [
+          "novita-startup",
+          "livekit-startup-program"
+        ],
+        "nvidia h100/h200 reported": [
+          "fpt-startup-innovation",
+          "pakistan-nastp-moitt-gpu"
+        ],
+        "unknown": [
+          "ms-ace",
+          "ms-qwen",
+          "hf-johnblick",
+          "hf-heartmula",
+          "hf-dlayy",
+          "hf-yfc",
+          "hf-victor",
+          "hf-timefractal",
+          "hf-diffrhythm2",
+          "hf-ace-music-v1",
+          "hf-heartmula-mirror",
+          "hf-webnowa",
+          "hf-ace-official-v15",
+          "hf-wangyi",
+          "ace-music-hosted",
+          "hf-naratapes",
+          "modal-starter",
+          "paperspace-free",
+          "lightning-ai",
+          "cloudflare-workers-ai",
+          "openrouter-lyria",
+          "google-flow-music",
+          "suno-free",
+          "udio-free",
+          "elevenlabs-music",
+          "stability-audio",
+          "aimusicapi-trial",
+          "fal-startup",
+          "baseten-signup",
+          "acecloud-trial",
+          "amd-dev-cloud",
+          "ovh-trial",
+          "anyscale-credit",
+          "cerebrium-credit",
+          "databricks-free",
+          "sagemaker-studio-lab",
+          "hf-earthaioa",
+          "runpod-starter",
+          "e2e-networks",
+          "nebius-builder",
+          "denvr-ascend",
+          "heartmula-hosted",
+          "kie-music-api",
+          "giky-ace-turbo",
+          "atlas-cloud-free-credits",
+          "cavn-ai-free",
+          "songapi-sandbox",
+          "beijing-opc-compute",
+          "ai-singapore-100-experiments",
+          "changzhou-compute-voucher",
+          "krova-cloud-credit",
+          "hf-community-gpu-grant",
+          "songpress-webgpu",
+          "laion-ace-flowdpo-weights",
+          "google-cloud-research-credits",
+          "aws-cloud-credit-research",
+          "bangladesh-ict-startup-grant-2026",
+          "pakistan-startup-fund-ignite",
+          "google-startups-accelerator-menat",
+          "hf-protomota-pitchmod"
+        ],
+        "unknown hosted": [
+          "veena-studio-free",
+          "tunesplit-free"
+        ],
+        "zero-a10g": [
+          "hf-montedev",
+          "hf-killingme",
+          "hf-digest0r",
+          "hf-wasigonzi",
+          "hf-davidshiko"
+        ],
+        "zero-a10g presumed": [
+          "hf-townbox-flash-lab",
+          "hf-jacfreeman-flash"
+        ]
+      },
+      "missing": 3
+    }
+  },
+  "customerEligible": 0
+}
