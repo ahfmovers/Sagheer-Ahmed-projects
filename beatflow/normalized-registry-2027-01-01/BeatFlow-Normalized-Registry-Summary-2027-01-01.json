@@ -1,0 +1,48 @@
+{
+ "summary": {
+  "rows": 393,
+  "unique_stable_ids": 393,
+  "duplicate_ids": [],
+  "added_392_to_393": [
+   "genbox-song-forge-free"
+  ],
+  "removed_392_to_393": [],
+  "enabled_in_registry": 1,
+  "operator_evidenced_rows": 258,
+  "distinct_operators_evidenced_only": 247,
+  "quota_evidenced_rows": 240,
+  "distinct_quota_groups_evidenced_only": 225,
+  "distinct_failure_domains_evidenced_only": 225,
+  "verification_counts": {
+   "VERIFIED": 5,
+   "UNVERIFIED": 115,
+   "LICENCE_BLOCKED": 33,
+   "UNAVAILABLE": 207,
+   "DECLINED_NO_CREDITS": 2,
+   "DECLINED_NO_FREE_CREDITS": 1,
+   "UNSET": 25,
+   "candidate backup lead only - same HF quota presumed, schema/CORS/adapter unverified": 1,
+   "unavailable - Wuhan incorporation gate, secondary source only": 1,
+   "GENERATION-VERIFIED 24 Dec 2026 (backend MP3 24.93s); TERMS-VERIFIED 25 Dec 2026: Free = testing/personal only, NOT legally verified for customer/monetized use": 1,
+   "candidate backup lead only - same HF quota presumed": 1,
+   "UNAVAILABLE - region/eligibility gated, beta ended": 1
+  },
+  "runtime_counts": {
+   "GENERATION_EVIDENCED": 23,
+   "NOT_RUNTIME_TESTED": 231,
+   "NO_GENERATION_EVIDENCE": 138,
+   "GENERATION_VERIFIED": 1
+  },
+  "customer_eligible": 0,
+  "gap_to_50": 46
+ },
+ "snapshots": {
+  "337": "no local registry file with 337 rows found; count from manager/evidence history only",
+  "343": "provider-registry-backup-before-manager-8113669201-2026-12-27.json",
+  "344": "no local file; 343+UCloud addition reported 27 Dec",
+  "368": "provider-registry-backup-before-musgen-2026-12-29-1736.json",
+  "387": "no local file; reported 30 Dec 14:02, then 389/392 additions",
+  "392": "issue10-export-2026-12-31/provider-registry-392-2026-12-31.json + backup-before-2026-12-31-1102",
+  "393": "current v21-multi-source/provider-registry.json = 392 + genbox-song-forge-free"
+ }
+}
