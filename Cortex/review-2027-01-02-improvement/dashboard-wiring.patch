@@ -1,0 +1,39 @@
+# Review-only wiring patch for cortex-signal-dashboard (NOT applied live).
+# Apply via artifact builder only after owner approval. V3-V6 untouched.
+
+--- server/src/actions.ts (getDashboard handler)
+-      const isOwner = !!ctx.viewer?.isOwner;
++      const isOwner = !!ctx.viewer?.isOwner;
++      // Dedicated scheduled space_action identity may refresh/settle;
++      // anonymous and signed-in non-owner viewers never write.
++      const isScheduledService = (ctx.viewer as { scheduledService?: boolean } | null)?.scheduledService === true;
++      const canRefresh = isOwner || isScheduledService;
+-      const settlementDue = isOwner && isSettlementDueSoon(await pendingEvalTs(ctx), now);
+-      if (isOwner && (!cacheFresh || args.force || settlementDue)) {
++      const settlementDue = canRefresh && isSettlementDueSoon(await pendingEvalTs(ctx), now);
++      if (canRefresh && (!cacheFresh || args.force || settlementDue)) {
+# Owner-only data (favorites/settings/paper/export) stays isOwner-gated.
+# If the runtime exposes no scheduledService marker, add a dedicated
+# privileged refreshScan action callable only by the scheduler instead;
+# do NOT accept a client-supplied flag (spoofable).
+
+--- client/src/App.tsx
+-          <h1 ...>CORTEX</h1>
++          <h1 ...>QTex</h1>
+-              Cortex again — the header will show
++              QTex again — the header will show
+-            Sign in to Muse with the owner account, reopen Cortex, and the Admin Panel
++            Sign in to Muse with the owner account, reopen QTex, and the Admin Panel
+-            internal feed; ... so Cortex shows no OTC pairs
++            internal feed; ... so QTex shows no OTC pairs
+-            Yahoo Finance's free feed — the same source family as the existing Cortex engine.
++            Yahoo Finance's free feed — the same source family as the existing QTex engine.
+
+--- client/index.html
+-    <title>Cortex Signal Dashboard</title>
++    <title>QTex (Quotex) Signal Dashboard</title>
+
+# Scheduler (automation gate, owner approval): quotex-signal-scan-minute
+# from interval@1h anonymous getDashboard -> dedicated scheduled identity,
+# 45m during 04:00-23:00 Dubai Mon-Fri (26 runs/day, fits 28 budget).
+# Slug and cron ids unchanged.
