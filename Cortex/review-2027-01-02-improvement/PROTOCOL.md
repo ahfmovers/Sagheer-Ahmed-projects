@@ -46,7 +46,7 @@ session, beats breakeven prospectively.
   (200 cap − 172 other = 28 budget → 45m interval, 26 runs/day over a
   19h market window; 1-minute agent polling honestly does not fit),
   QTex branding constants, holdout eligibility/cluster/Wilson/verdict.
-- `qtex-improvement.test.ts`: 13 pass / 0 fail (bun test, 2027-01-02).
+- `qtex-improvement.test.ts`: 23 pass / 0 fail after 8305664666 corrections (bun test, 2027-01-02).
 - `dashboard-wiring.patch`: exact wiring for the live dashboard source
   (actions.ts refresh gate + scheduled identity, App.tsx/index.html
   QTex branding). Review-only; NOT applied live, NOT merged.
@@ -59,3 +59,32 @@ at 45m market-window cadence, verify a scheduled tick actually advances
 `fetchedAt` with fresh/stale counts, start holdout counting from zero.
 Until then: nothing merged, deployed, or live-wired; no spend, no real
 trades, paper/demo NOT APPROVED.
+
+## Corrections from manager review 8305664666 (2 Jan 2027, review-only)
+
+1. **Cluster union**: `clusterize()` is now union-find over every
+   overlapping shared-currency pair. A bridging row merges two existing
+   clusters; connected chains are one cluster. Regression test included
+   (EURUSD + GBPJPY bridged by EURGBP = 1 cluster, previously split).
+2. **Verdict counts clusters, not rows**: `holdoutVerdict(rows)` takes
+   settled rows, clusterizes them, and exactly one deterministic
+   representative per cluster (earliest, then pair A–Z) feeds the Wilson
+   calculation. The ≥100 gate is on independent **decided clusters**.
+   DRAW representatives are reported and excluded from decided;
+   UNRESOLVED representatives are reported, excluded from decided, and
+   bounded worst-case (counted as losses) — the claim must survive
+   that bound. Raw rows and total clusters are reported beside decided.
+3. **Payout validation per settled outcome**: actual payout (profit %
+   of stake) must be finite, >0, ≤100 on every decided representative.
+   Missing/invalid payout blocks any claim and makes expectancy
+   unavailable (never imputed from 80%). Required threshold is the
+   stricter of preregistered 55.6% and the breakeven implied by the
+   lowest actual payout among decided representatives, so a low-payout
+   sample cannot pass on the 80% assumption. Expectancy is computed
+   from actual payouts.
+
+Tests after correction: **23 pass / 0 fail** (bun test, 61 expect calls).
+Hypothesis and eligibility unchanged and still preregistered; V3–V6
+frozen. Still review-only: dashboard wiring patch NOT applied, no
+scheduler identity/cadence change, no merge, no deploy, paper/demo
+NOT APPROVED, no spend, no trades.
